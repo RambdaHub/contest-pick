@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""공모전 수집기: 위비티 + 콘테스트코리아 + 소통24 -> data/contests.json
+"""공모전 수집기: 위비티(해외 포함) + 콘테스트코리아 + 소통24 + Kaggle -> data/contests.json
 
 원칙
 - robots.txt를 먼저 읽고, 허용된 주소만 요청 간격을 두고 순서대로 요청한다.
 - 공고 본문은 저장하지 않는다. 제목·주최·기간·상금 같은 사실 정보와 원문 링크,
   AI 사용 규정이 적힌 짧은 문구(70자 이내)만 저장한다.
+- 약관이 자동 접근을 금지하는 사이트(링커리어, Devpost)는 수집하지 않는다.
+  Kaggle은 웹페이지를 읽지 않고, 본인 토큰이 있을 때만 공식 API를 쓴다.
 - 한 사이트가 실패하면 그 사이트의 기존 데이터를 유지하고,
   모두 실패하면 기존 JSON을 건드리지 않은 채 종료 코드 1로 끝낸다.
 
@@ -28,6 +30,7 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode, urljoin, urlparse
 from urllib.robotparser import RobotFileParser
+from zoneinfo import ZoneInfo
 
 import requests
 from bs4 import BeautifulSoup
@@ -42,12 +45,19 @@ RETRIES = 2
 MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
 KDF_ITER = 600_000     # 비밀번호 대입 공격을 느리게 만드는 반복 횟수
 OCR_LIMIT = 25         # 사이트별 하루 포스터 문자 인식 상한
-DETAIL_VERSION = 5     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
+DETAIL_VERSION = 6     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
 # 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
 WEVITY_PAGES = 5
 WEVITY_CATEGORIES = [25, 1, 23, 2, 10, 20]
+# 해외 공고: (gub, cidx). 28은 분야별 '해외', 38은 주최사별 '해외'. 진행 중인 글이 첫 쪽 앞에 모여 있다.
+WEVITY_GLOBAL = [(1, 28), (3, 38)]
+# Kaggle 공식 API: 한 쪽에 약 20건. 시크릿이 없으면 건너뛴다.
+KAGGLE_PAGES = 2
+KAGGLE_SKIP = {"getting started", "gettingstarted"}    # 마감이 사실상 없는 연습용 대회
+# 외화 1단위의 달러 가치(2026-12-29 환율로 계산한 참고값). 표에 없는 통화는 환산하지 않는다.
+USD_PER = {"USD": 1.0, "EUR": 1.067, "JPY": 0.00615, "CNY": 0.150}
 # 콘테스트코리아: 전체 목록 + 네이밍·슬로건 분야 + 통합검색
 CK_PAGES = 5
 CK_NAMING = "030210001"
@@ -61,10 +71,10 @@ NOT_CONTEST = {"대외활동/서포터즈", "봉사활동", "취업/창업"}
 
 # 상세 본문에 이 단어가 있으면 단어만 keywords에 기록한다(본문은 저장하지 않음).
 BODY_TERMS = {
-    "슬로건": r"슬로건", "네이밍": r"네이밍|명칭\s*공모", "캐치프레이즈": r"캐치프레이즈",
-    "표어": r"표어", "정책제안": r"정책\s*(제안|아이디어)", "아이디어": r"아이디어",
-    "AI": r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능", "생성형": r"생성형",
-    "숏폼": r"숏폼|쇼츠|릴스", "이미지": r"이미지", "수기": r"수기(?!간)|체험담",
+    "슬로건": r"슬로건|\bslogans?\b|\btaglines?\b", "네이밍": r"네이밍|명칭\s*공모|\bnaming\b", "캐치프레이즈": r"캐치프레이즈",
+    "표어": r"표어", "정책제안": r"정책\s*(제안|아이디어)", "아이디어": r"아이디어|\bideathon\b",
+    "AI": r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능|\b[Aa]rtificial [Ii]ntelligence\b", "생성형": r"생성형|\b[Gg]enerative\b",
+    "숏폼": r"숏폼|쇼츠|릴스|\b[Ss]hort-?form\b", "이미지": r"이미지", "수기": r"수기(?!간)|체험담",
     "웹소설": r"웹\s*소설", "홍보": r"홍보", "면접": r"(대면|오프라인|현장)\s*면접|면접\s*(심사|전형|평가)",
 }
 
@@ -74,6 +84,10 @@ log = logging.getLogger("scraper")
 # ───────────── 공통 도구 ─────────────
 class ParseError(RuntimeError):
     """페이지는 받았지만 기대한 구조가 아닐 때."""
+
+
+class SkipSource(RuntimeError):
+    """설정이 없어 이번 실행에서 건너뛰는 사이트. 실패로 세지 않는다."""
 
 
 def today() -> date:
@@ -108,6 +122,93 @@ def parse_won(text: str) -> int | None:
     return int(won + small(rest)) or None
 
 
+CURRENCY = [                                           # 앞에서부터 먼저 맞는 것을 쓴다
+    ("USD", r"US\s*\$|USD|미국?\s*달러|달러"), ("EUR", r"€|EUR|유로"), ("GBP", r"£|GBP|파운드"),
+    ("JPY", r"JPY|円|엔화|엔(?![가-힣])"), ("CNY", r"CNY|RMB|위안"), ("TWD", r"NT\s*\$|TWD"),
+    ("KRW", r"₩|KRW|원(?![가-힣])"), ("USD", r"(?<![A-Za-z])\$"),
+]
+MONEY = re.compile(
+    r"(?P<pre>US\s*\$|NT\s*\$|USD|EUR|GBP|JPY|CNY|RMB|TWD|KRW|[$€£₩])?\s*(?P<num>\d[\d,]*(?:\.\d+)?)\s*"
+    r"(?P<mul>[KkMm](?![A-Za-z])|천만|백만|만|천)?\s*(?P<post>US\s*\$|USD|EUR|GBP|JPY|CNY|RMB|TWD|KRW|미국?\s*달러|달러|유로|파운드|엔|위안|원)?",
+    re.I)
+
+
+def parse_money(text: str) -> tuple[float | None, str]:
+    """'$50,000', '10K USD', '5천 유로' -> (금액, 통화). 통화 표시가 없으면 (None, '')."""
+    for m in MONEY.finditer(text or ""):
+        mark = m["pre"] or m["post"]
+        if not mark:
+            continue
+        code = next((c for c, pat in CURRENCY if re.search(pat, mark, re.I)), "")
+        mul = {"k": 1e3, "m": 1e6, "천만": 1e7, "백만": 1e6, "만": 1e4, "천": 1e3}.get((m["mul"] or "").lower(), 1)
+        value = float(m["num"].replace(",", "")) * mul
+        if code and value > 0:
+            return value, code
+    return None, ""
+
+
+def to_usd(value: float | None, currency: str) -> int | None:
+    return round(value * USD_PER[currency]) if value and currency in USD_PER else None
+
+
+# EST·PST처럼 고정된 표기와, 서머타임을 따르는 ET·PT를 구분한다.
+ZONES = {"UTC": 0, "GMT": 0, "Z": 0, "EST": -5, "EDT": -4, "CST": -6, "CDT": -5, "PST": -8, "PDT": -7, "CET": 1, "CEST": 2,
+         "BST": 1, "IST": 5.5, "JST": 9, "KST": 9, "ET": "America/New_York", "PT": "America/Los_Angeles"}
+
+
+def zone(name: str):
+    z = ZONES[name.upper()]
+    return ZoneInfo(z) if isinstance(z, str) else timezone(timedelta(hours=z))
+
+
+def to_kst(iso: str, default_zone: str = "UTC") -> datetime:
+    """'2027-01-31T23:59:00Z' -> 한국시간. 시간대 표시가 없으면 default_zone으로 본다."""
+    d = datetime.fromisoformat(re.sub(r"(\.\d{1,6})\d*", r"\1", iso.strip()).replace("Z", "+00:00"))
+    return (d if d.tzinfo else d.replace(tzinfo=zone(default_zone))).astimezone(KST)
+
+
+def local_deadline(day: str, lines: list[str]) -> datetime | None:
+    """본문의 마감 문장에 '11:59 PM PST'처럼 시각과 시간대가 있으면 목록의 마감일과 합쳐 한국시간으로 바꾼다."""
+    pat = re.compile(r"(\d{1,2}):(\d{2})\s*(AM|PM)?\s*\(?\s*(" + "|".join(k for k in ZONES if k != "Z") + r")\b", re.I)
+    found = set()
+    for line in lines:
+        if not re.search(r"deadline|due|until|clos|submi|마감|접수|까지", line, re.I):
+            continue
+        for h, mi, ap, z in pat.findall(line):
+            h = int(h) % 12 + (12 if ap.upper() == "PM" else 0) if ap else int(h)
+            if h < 24:
+                found.add((h, int(mi), z.upper()))
+    if len(found) != 1:                                # 없거나 여러 개면 추측하지 않는다
+        return None
+    h, mi, z = found.pop()
+    y, m, d = map(int, day.split("-"))
+    return datetime(y, m, d, h, mi, tzinfo=zone(z)).astimezone(KST)
+
+
+def detect_lang(text: str) -> str:
+    """한글 비율이 낮으면 영문 공고로 본다."""
+    ko, en = len(re.findall(r"[가-힣]", text or "")), len(re.findall(r"[A-Za-z]", text or ""))
+    return "en" if en >= 10 and ko / (ko + en) < 0.2 else "ko"
+
+
+def eligibility_note(text: str) -> str:
+    """참가할 수 있는 나라를 요약한다. 영화제 이름의 International 같은 말은 근거로 쓰지 않는다."""
+    t = text or ""
+    if re.search(r"\b(?:(?-i:US|U\.S\.|USA)|United States|American)\s*(?:residents?|citizens?)?\s*only\b|"
+                 r"(?:only|limited|restricted)\s+(?:open\s+)?to\s+(?:legal\s+)?(?:residents|citizens)\s+of\s+the\s+(?:US|U\.S\.|United States)|미국\s*거주자만", t, re.I):
+        return "미국 거주자만"
+    if re.search(r"\b(?:(?-i:EU)|European Union)\s*(?:residents?|citizens?|countries)?\s*only\b|EU\s*거주자만", t, re.I):
+        return "EU 거주자만"
+    limited = re.search(r"(?:countries|regions?|territor\w+|residents?)[^.]{0,40}(?:excluded|not eligible|ineligible|prohibited)|"
+                        r"void where prohibited|excluding residents|국가\s*제한|일부\s*국가[^.]{0,10}제외", t, re.I)
+    world = re.search(r"\bworldwide\b|open to (?:all|anyone|everyone|international)|"
+                      r"international (?:participants?|applicants?|entrants?|entries|submissions?|students?|artists?)|"
+                      r"(?:any|all) (?:countr|nationalit)|전\s*세계|국적\s*(?:제한\s*없|불문|무관|상관\s*없)|내\s*[·,・]?\s*외국인|국내외", t, re.I)
+    if limited:
+        return "국가 제한 있음"
+    return "전 세계 가능" if world else ""
+
+
 def find_dates(text: str) -> list[date]:
     out = []
     for y, m, d in re.findall(r"(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})", text or ""):
@@ -140,9 +241,10 @@ def title_host_hash(c: dict) -> str:
 class Fetcher:
     """robots.txt 확인 + 요청 간격 + 재시도."""
 
-    def __init__(self, base: str):
+    def __init__(self, base: str, auth: dict | None = None):
         self.base = base
         self.s = requests.Session()
+        self.auth = auth or {}                         # 공식 API 인증 헤더. robots.txt 요청에는 보내지 않는다.
         self.s.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "ko-KR,ko;q=0.9"})
         self.last = 0.0
         self.delay = DELAY
@@ -163,6 +265,7 @@ class Fetcher:
         else:                                          # 확인할 수 없으면 수집하지 않는다
             raise PermissionError(f"robots.txt 확인 실패 (HTTP {r.status_code})")
         self.delay = max(DELAY, float(self.robots.crawl_delay(USER_AGENT) or 0))
+        self.s.headers.update(self.auth)
 
     def _raw(self, url: str) -> requests.Response:
         wait = self.last + self.delay - time.monotonic()
@@ -197,6 +300,10 @@ def new_item(**kw) -> dict:
         deadlineEstimated=True, target="", prizeText="", prizeTotal=None, prizeFirst=None,
         prizeIsCap=False, fee="", keywords=[], url="", alt=[], detailed=0,
         tasks=[], onsite=False, ocr=False,    # 본문에서 읽은 할 일 / 현장·활동형 여부 / 포스터를 읽었는지
+        region="domestic", currency="KRW",    # 국내(domestic)·해외(global) / 상금 통화
+        prize_usd=None,                      # 외화 상금의 달러 환산값. prizeTotal은 항상 원화만 넣는다
+        eligibility_note="", lang="ko",      # 참가 국가 요약 / 공고 언어(ko·en)
+        deadline_at="",                      # 마감 시각을 아는 경우의 한국시간(ISO). deadline과 같은 날
         ai="", aiNote="", bodyLen=0,         # ai: ban(금지·제한) | ok(허용 명시) | ""(언급 없음)
     )
     base.update(kw)
@@ -213,10 +320,11 @@ def text_lines(el) -> list[str]:
 
 AI_WORD = r"(?:(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형|챗\s*GPT|Chat\s*GPT|미드저니)"
 AI_NO = (r"(?:보조\s*(?:용도|수단|도구)?\s*(?:로|으로)만|금지|불가|제외|제한(?!\s*(?:없|이\s*없))|실격|탈락|취소|반려|불인정|무효|감점|안\s*됩|안\s*되|수\s*없|"
-         r"(?:허용|인정|허가|접수|심사)(?:하지|되지|하지는|되지는)\s*않|(?:사용|활용|이용)(?:하지|되지)\s*(?:않|마|말))")
-AI_YES = r"(?:(?<!불)가능|허용|무방|권장|환영|필수|자유|제한\s*(?:없|이\s*없)|수\s*있)"
+         r"(?:허용|인정|허가|접수|심사)(?:하지|되지|하지는|되지는)\s*않|(?:사용|활용|이용)(?:하지|되지)\s*(?:않|마|말)|"
+         r"(?i:not (?:be )?(?:allowed|permitted|accepted|eligible)|prohibit|forbid|disallow|disqualif|ineligible|\bbanned\b|(?:must|may|can) ?not\b))")
+AI_YES = r"(?:(?<!불)가능|허용|무방|권장|환영|필수|자유|제한\s*(?:없|이\s*없)|수\s*있|(?i:\ballowed|\bpermitted|encourage|\bwelcome|(?:may|can|must) (?:be )?use))"
 # '미표기 시 실격', '저작권 침해 시 취소'처럼 조건이 붙은 문장은 AI 사용 자체를 막는 것이 아니다.
-AI_IF = r"무단|(?:참여|참가|지원)\s*할?\s*수\s*없|미\s*(?:표기|기재|명시|고지|제출|표시)|(?:밝히|명시|표기|기재|고지|표시|제출|공개)하?지\s*않|침해|표절|도용|허위"
+AI_IF = r"무단|(?:참여|참가|지원)\s*할?\s*수\s*없|미\s*(?:표기|기재|명시|고지|제출|표시)|(?:밝히|명시|표기|기재|고지|표시|제출|공개)하?지\s*않|침해|표절|도용|허위|(?i:undisclosed|(?:fail\w*|without) (?:to )?disclos|infring|plagiari)"
 
 
 def ai_policy(lines: list[str]) -> tuple[str, str]:
@@ -234,9 +342,9 @@ def ai_policy(lines: list[str]) -> tuple[str, str]:
             near = part[max(0, word.start() - 5):word.end() + 60]
             near = re.split(r"실존|초상|타인|제3자", near)[0]   # 이 뒤의 금지는 AI가 아닌 다른 대상에 관한 것
             before = part[max(0, word.start() - 25):word.start()]
-            if (re.search(AI_NO, near) or re.search(r"(?:금지|불가|제외)\s*[:(\-]", before)) and not re.search(AI_IF, near):
+            if (re.search(AI_NO, near) or re.search(r"(?:금지|불가|제외)\s*[:(\-]|(?i:\bno|\bwithout|\bnon)[\s\-]*$", before)) and not re.search(AI_IF, before + near):
                 return "ban", note                     # 금지 문구가 하나라도 있으면 금지로 본다
-            if re.search(AI_YES, near) and not verdict[0]:
+            if (re.search(AI_YES, near) or re.search(r"(?i:(?:may|can|must) use)[^.]{0,15}$", before)) and not verdict[0]:
                 verdict = ("ok", note)
             elif not verdict[1]:
                 verdict = ("", note)                   # 언급은 있으나 판정하기 어려움: 문구만 보여준다
@@ -255,6 +363,15 @@ TASKS = {
     "퀴즈·설문": r"퀴즈|설문|투표",
     "데이터·개발": r"데이터\s*분석|웹\s*서비스|앱\s*개발|프로그램\s*개발|프로토타입|챗봇",
 }
+# 영문 공고용: 'submit a short film'처럼 행동이 앞에 온다.
+TASKS_EN = {
+    "의견·아이디어": r"ideas?|proposals?|pitch", "문구·이름": r"slogans?|taglines?|names?",
+    "글쓰기": r"essays?|stor(?:y|ies)|novels?|poems?|articles?|scripts?|screenplays?",
+    "이미지·디자인": r"logos?|posters?|designs?|illustrations?|images?|artworks?|photos?|photographs?",
+    "영상": r"videos?|films?|animations?|movies?", "음악": r"songs?|music|tracks?",
+    "데이터·개발": r"apps?|software|prototypes?|models?|agents?|websites?|predictions?|code",
+}
+DO_EN = r"(?:submit|create|upload|design|write|build|develop|make|produce|enter)\w*"
 DO = r"(?:제출|작성|제작|응모|공모|접수|보내|제보|출품|업로드|창작|개발|찾아|찾기|신고|알려|남겨|참여)"
 LABEL = r"(?:공모|응모|참여|모집|제출|과제)\s*(?:분야|내용|주제|방법|부문|작품|과제|물)"
 ONSITE = (r"오디션|현장\s*(?:참여|참석|심사|경연|평가)|대면\s*(?:심사|평가|회의|면접|활동)|면접|발대식|오프라인\s*(?:활동|모임|참석|교육)|"
@@ -267,7 +384,8 @@ def find_tasks(lines: list[str]) -> list[str]:
         near = re.compile(rf"(?:{word}).{{0,30}}{DO}|{LABEL}.{{0,40}}(?:{word})", re.I)
         if name.startswith("오류"):                    # '맞춤법 오류는 수정될 수 있음' 같은 안내문을 거른다
             near = re.compile(rf"(?:{word}).{{0,20}}(?:찾|제보|신고|발견|알려|제안)")
-        if any(near.search(x) for x in lines):
+        en = re.compile(rf"\b{DO_EN}\b.{{0,30}}\b(?:{TASKS_EN[name]})\b", re.I) if name in TASKS_EN else None
+        if any(near.search(x) or (en and en.search(x)) for x in lines):
             out.append(name)
     return out
 
@@ -276,12 +394,14 @@ def analyze(lines: list[str], ocr_lines: list[str] | None = None) -> dict:
     """공고 본문(+포스터에서 읽은 글자)을 분석한다. 본문 자체는 결과에 넣지 않는다."""
     if ocr_lines:
         # 문자 인식 결과는 띄어쓰기가 들쭉날쭉하므로 붙여 쓴 줄도 함께 검사한다.
-        fixed = [re.sub(r"(?<![A-Za-z])A[lI1|](?![A-Za-z])", "AI", x) for x in ocr_lines]
-        lines = lines + fixed + [re.sub(r"\s", "", x) for x in fixed]
+        # 영문 줄은 붙이면 단어 경계가 사라지고 Al(사람 이름 등)을 AI로 바꿀 수 있어 그대로 둔다.
+        fixed = [x if detect_lang(x) == "en" else re.sub(r"(?<![A-Za-z])A[lI1|](?![A-Za-z])", "AI", x) for x in ocr_lines]
+        lines = lines + fixed + [re.sub(r"\s", "", x) for x in fixed if detect_lang(x) == "ko"]
     text = clean(" ".join(lines))
     ai, note = ai_policy(lines)
     return dict(keywords=body_keywords(text), fee=body_fee(text), ai=ai, aiNote=note, bodyLen=len(text),
-                tasks=find_tasks(lines), onsite=bool(re.search(ONSITE, text)), ocr=bool(ocr_lines))
+                tasks=find_tasks(lines), onsite=bool(re.search(ONSITE, text)), ocr=bool(ocr_lines),
+                eligibility_note=eligibility_note(text))
 
 
 def read_poster(data: bytes) -> list[str]:
@@ -314,6 +434,9 @@ def body_fee(text: str) -> str:
     for m in re.finditer(r"(?:참가비|참가\s*비용|참가료|접수비|접수료|출품료|출품비|응모료|응모비|심사비)([^0-9]{0,15})(\d[\d,]*\s*(?:만|천)?\s*원)([^.\n]{0,12})", text):
         if not re.search(r"무료|없|지원|면제|지급", m[1] + m[3]) and parse_won(m[2]):
             return "유료"
+    m = re.search(r"\b(?:entry|registration|submission|participation) fees?\b([^.\n]{0,15}?)(?:US\s*)?[$€£]\s*[1-9]", text, re.I)
+    if m and not re.search(r"\bno\b|free|waive", text[max(0, m.start() - 8):m.end()], re.I):
+        return "유료"
     return ""
 
 
@@ -329,7 +452,14 @@ BADGE = {"SPECIAL", "IDEA", "신규", "HOT", "NEW", "BEST"}
 def wevity_list_urls() -> list[str]:
     urls = [WEVITY + "?" + urlencode(dict(c="find", s=1, gub=1, gp=p)) for p in range(1, WEVITY_PAGES + 1)]
     urls += [WEVITY + "?" + urlencode(dict(c="find", s=1, mode="ing", gub=1, cidx=c, gp=1)) for c in WEVITY_CATEGORIES]
+    # 접수중(mode=ing) 화면에는 마감임박 글이 빠지므로 해외 쪽은 전체 화면을 읽는다.
+    urls += [WEVITY + "?" + urlencode(dict(c="find", s=1, gub=g, cidx=c, gp=1)) for g, c in WEVITY_GLOBAL]
     return urls
+
+
+def wevity_is_global(url: str) -> bool:
+    q = parse_qs(urlparse(url).query)
+    return (int(q.get("gub", ["0"])[0]), int(q.get("cidx", ["0"])[0])) in WEVITY_GLOBAL
 
 
 def wevity_url(ix: str) -> str:
@@ -367,8 +497,11 @@ def parse_wevity_list(html: bytes | str, base_day: date) -> list[dict]:
             organ = cells[idx + 1] if idx is not None and idx + 1 < len(cells) else None
         host = re.sub(r"^주최사?\s*:\s*", "", clean(organ.get_text(" "))) if organ else ""
 
-        if not title or (fields and set(fields) <= NOT_CONTEST):
+        kinds = set(fields) - {"해외"}
+        if not title or (kinds and kinds <= NOT_CONTEST):
             continue
+        if fields and not kinds and re.search(RECRUIT + r"|인턴|봉사단|장학생|지원\s*사업", title) and "공모" not in title:
+            continue                                   # 분야가 '해외'뿐인 채용·봉사·장학 모집
         # D-n으로 추정한 마감일. 상세 페이지의 실제 날짜로 다시 덮어쓴다.
         items.append(new_item(
             id=f"wv-{ix}", source="위비티", title=title, host=host, fields=fields,
@@ -427,6 +560,14 @@ def parse_wevity_detail(html: bytes | str) -> dict:
     if gift := re.search(r"기프티콘|상품권|커피\s*쿠폰|모바일\s*쿠폰", body):
         text.append(gift[0])
     out["prizeText"] = " · ".join(x for x in text if x)
+    # 본문에 외화 상금이 있고 원화 금액을 정확히 모르면 외화 기준으로 표시한다.
+    if out["prizeIsCap"] or not out["prizeTotal"]:
+        for m in re.finditer(r"총\s*상금|총\s*시상금|total prizes?|prize (?:pool|money)|grand prize", body, re.I):
+            value, code = parse_money(body[m.end():m.end() + 40])
+            if code and code != "KRW":
+                out.update(currency=code, prize_usd=to_usd(value, code), prizeTotal=None, prizeFirst=None, prizeIsCap=False,
+                           prizeText=f"{code} {value:,.0f}")
+                break
     out["_lines"], out["_images"] = lines, poster_urls(box, WEVITY)
     return out
 
@@ -608,17 +749,82 @@ def parse_sotong_detail(html: bytes | str) -> dict:
     return out
 
 
+# ───────────── Kaggle (공식 API) ─────────────
+KAGGLE = "https://www.kaggle.com/"
+KAGGLE_KIND = {"featured": "기업 대회", "research": "연구", "recruitment": "채용", "playground": "연습", "masters": "마스터"}
+
+
+def kaggle_auth() -> dict:
+    """저장소 시크릿에서 인증 헤더를 만든다. 값은 로그에 남기지 않는다."""
+    token = os.environ.get("KAGGLE_API_TOKEN", "").strip()
+    user, key = os.environ.get("KAGGLE_USERNAME", "").strip(), os.environ.get("KAGGLE_KEY", "").strip()
+    if token:
+        return {"Authorization": f"Bearer {token}"}
+    if user and key:
+        return {"Authorization": "Basic " + base64.b64encode(f"{user}:{key}".encode()).decode()}
+    raise SkipSource("Kaggle 시크릿이 없어 건너뜁니다.")
+
+
+def kaggle_list_urls() -> list[str]:
+    return [KAGGLE + "api/v1/competitions/list?" + urlencode(dict(group="general", sortBy="latestDeadline", page=p))
+            for p in range(1, KAGGLE_PAGES + 1)]
+
+
+def parse_kaggle_list(data: bytes | str, base_day: date) -> list[dict]:
+    rows = json.loads(data)
+    if isinstance(rows, dict):
+        rows = rows.get("competitions")
+    if not isinstance(rows, list):
+        raise ParseError("Kaggle API: 대회 목록 형식이 다름")
+
+    items = []
+    for r in rows:
+        def g(name):                                   # API 버전에 따라 titleNullable처럼 이름이 다를 수 있다
+            return r.get(name) if r.get(name) is not None else r.get(name + "Nullable")
+        slug = str(g("ref") or g("url") or "").rstrip("/").split("/")[-1]
+        title, end, kind = clean(g("title")), g("deadline"), str(g("category") or "")
+        if not re.fullmatch(r"[\w-]+", slug) or not title or not end or kind.lower() in KAGGLE_SKIP:
+            continue
+        due = to_kst(str(end))                         # API의 마감 시각은 UTC
+        if due.date() < base_day:
+            continue
+        start = to_kst(str(g("enabledDate"))).date().isoformat() if g("enabledDate") else None
+        reward = clean(str(g("reward") or ""))
+        value, code = parse_money(reward)
+        tags = [clean(t.get("name") or t.get("nameNullable")) for t in g("tags") or [] if isinstance(t, dict)]
+        about = " ".join([title, clean(g("description")), *tags])
+        info = analyze([about])
+        ai_like = re.search(r"\bAI\b|\bLLM|agent|language model|generative|deep learning|neural|computer vision|nlp", about, re.I)
+        note = info["eligibility_note"]
+        items.append(new_item(
+            id=f"kg-{slug.lower()}", source="Kaggle", title=title, host=clean(g("organizationName")) or "Kaggle",
+            fields=["AI/ML" if ai_like else "ML/Data", KAGGLE_KIND.get(kind.lower(), kind or "기타")],
+            start=start, deadline=due.date().isoformat(), deadline_at=due.isoformat(timespec="minutes"),
+            deadlineEstimated=False, prizeText=reward if value else {"knowledge": "상금 없음(학습용)", "kudos": "상금 없음"}.get(reward.lower(), reward),
+            currency=code or "USD", prize_usd=to_usd(value, code),
+            # Kaggle 약관상 제재 대상 등 일부 지역은 참가할 수 없고, 대회별로 추가 제한이 있을 수 있다.
+            eligibility_note=note if note and note != "전 세계 가능" else "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+            region="global", lang=detect_lang(about), url=f"{KAGGLE}competitions/{slug}",
+            keywords=info["keywords"], ai=info["ai"], aiNote=info["aiNote"] if info["ai"] else "", bodyLen=info["bodyLen"],
+            tasks=["데이터·개발"], detailed=DETAIL_VERSION,
+        ))
+    return items
+
+
 # ───────────── 수집·병합 ─────────────
 SOURCES = [
-    dict(name="위비티", base=WEVITY, urls=wevity_list_urls, parse=parse_wevity_list, detail=parse_wevity_detail),
+    dict(name="위비티", base=WEVITY, urls=wevity_list_urls, parse=parse_wevity_list, detail=parse_wevity_detail,
+         is_global=wevity_is_global),
     dict(name="콘테스트코리아", base=CK, urls=ck_list_urls, parse=parse_ck_list, detail=parse_ck_detail),
     # 진행 중인 공모가 한두 건뿐인 날도 있어 최소 건수를 두지 않는다(목록이 비면 해석 단계에서 실패 처리).
     dict(name="소통24", base=SOTONG, urls=sotong_list_urls, parse=parse_sotong_list, detail=parse_sotong_detail,
          detail_url=lambda c: sotong_url(c["id"][3:], "epilogueNewView"), min=0, keep=is_simple_task),
+    dict(name="Kaggle", base=KAGGLE, urls=kaggle_list_urls, parse=parse_kaggle_list, detail=None, auth=kaggle_auth, min=0),
 ]
 DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
                "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed",
-               "ai", "aiNote", "bodyLen", "tasks", "onsite", "ocr")
+               "ai", "aiNote", "bodyLen", "tasks", "onsite", "ocr",
+               "currency", "prize_usd", "eligibility_note", "lang", "deadline_at")   # region은 목록에서 정한다
 
 
 def is_open(c: dict, day: date) -> bool:
@@ -627,14 +833,16 @@ def is_open(c: dict, day: date) -> bool:
 
 def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     """한 사이트를 수집한다. 목록을 제대로 읽지 못하면 예외를 던진다."""
-    f = Fetcher(src["base"])
+    f = Fetcher(src["base"], src["auth"]() if "auth" in src else None)
     found: dict[str, dict] = {}
     errors = 0
     urls = src["urls"]()
     for url in urls:
         try:
             for c in src["parse"](f.get(url), day):
-                found.setdefault(c["id"], c)
+                first = found.setdefault(c["id"], c)
+                if "is_global" in src and src["is_global"](url):
+                    first["region"] = "global"         # 국내 목록에서 먼저 봤어도 해외 분야에 있으면 해외
         except PermissionError:
             raise
         except Exception as e:                          # 한 페이지 실패는 건너뛴다
@@ -646,7 +854,12 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     # 뒤 페이지로 밀려난 기존 글도 마감 전까지는 유지한다.
     for cid, prev in old.items():
         if prev["source"] == src["name"]:
-            found.setdefault(cid, prev)
+            cur = found.setdefault(cid, prev)
+            if prev.get("region") == "global":
+                cur["region"] = "global"
+    if not src["detail"]:                              # 목록만으로 정보가 다 있는 사이트(Kaggle)
+        log.info("[%s] 목록 %d건", src["name"], len(found))
+        return list(found.values())
 
     merged_before = {a["id"] for c in old.values() for a in c.get("alt", [])
                      if c.get("detailed") == DETAIL_VERSION}
@@ -669,7 +882,9 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
             info = src["detail"](f.get(
                 src["detail_url"](c) if "detail_url" in src else c["url"].replace("gbn=view&", "gbn=viewok&")))
             lines, images, ocr_lines = info.pop("_lines"), info.pop("_images"), []
-            if len(" ".join(lines)) < 250 and posters < OCR_LIMIT:      # 내용이 포스터에만 있는 공고
+            # 내용이 포스터에만 있는 공고. 영문은 같은 내용도 글자 수가 더 많아 기준을 높인다.
+            short = 400 if detect_lang(" ".join(lines)) == "en" else 250
+            if len(" ".join(lines)) < short and posters < OCR_LIMIT:
                 for url in images:
                     if urlparse(url).netloc.removeprefix("www.") != urlparse(src["base"]).netloc.removeprefix("www."):
                         continue                       # robots.txt를 확인한 사이트의 이미지만 받는다
@@ -681,6 +896,9 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
             found_in_body = analyze(lines, ocr_lines)
             info["fee"] = info.get("fee") or found_in_body.pop("fee")
             c.update({**found_in_body, **info})
+            c["lang"] = detect_lang(" ".join([c["title"], *lines, *ocr_lines]))
+            if c["region"] == "global" and (due := local_deadline(c["deadline"], lines)):
+                c["deadline"], c["deadline_at"] = due.date().isoformat(), due.isoformat(timespec="minutes")
             c["detailed"] = DETAIL_VERSION
             fails = 0
         except Exception as e:
@@ -693,6 +911,17 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     return [c for c in found.values() if src.get("keep", lambda _: True)(c)]
 
 
+def native_key(c: dict) -> str:
+    """출처 도메인 + 원문 ID. 주소의 다른 부분이 바뀌거나 국내·해외 목록에 함께 있어도 같은 글로 본다."""
+    return f"{urlparse(c['url']).netloc.removeprefix('www.')}#{c['id'].split('-', 1)[-1]}"
+
+
+def host_parts(host: str) -> set[str]:
+    """'(주)아캐인 (ARKAIN)' -> {'아캐인', 'arkain'}. 병기된 이름 중 하나만 같아도 같은 주최로 본다."""
+    text = re.sub(r"\((?:주|재|사)\)|㈜", " ", host or "")
+    return {p for p in (norm(x) for x in re.split(r"[/,()×&|]", text)) if len(p) >= 2}
+
+
 def similar(a: dict, b: dict) -> bool:
     """서로 다른 사이트에 조금 다른 제목으로 올라온 같은 공모전인지(마감일이 같고 제목·주최가 비슷)."""
     if a["source"] == b["source"] or a["deadline"] != b["deadline"]:
@@ -701,18 +930,18 @@ def similar(a: dict, b: dict) -> bool:
     ha, hb = norm(a["host"]), norm(b["host"])
     if min(len(ta), len(tb)) < 6 or not ha or not hb:
         return False
-    host_ok = ha in hb or hb in ha or difflib.SequenceMatcher(None, ha, hb).ratio() >= 0.5
+    host_ok = ha in hb or hb in ha or bool(host_parts(a["host"]) & host_parts(b["host"])) or difflib.SequenceMatcher(None, ha, hb).ratio() >= 0.5
     title_ok = ta in tb or tb in ta or difflib.SequenceMatcher(None, ta, tb).ratio() >= 0.8
     return host_ok and title_ok
 
 
 def dedupe(items: list[dict]) -> list[dict]:
-    """1) URL  2) 제목+주최 해시  3) 제목·마감일이 같은 글  4) 다른 사이트의 비슷한 글"""
+    """먼저 출처 도메인+원문 ID로 거른 뒤, 1) URL  2) 제목+주최 해시  3) 제목·마감일이 같은 글  4) 다른 사이트의 비슷한 글"""
     out: list[dict] = []
     seen: dict[str, dict] = {}
     for c in items:
-        keys = [c["url"], title_host_hash(c)]
-        if len(norm(c["title"])) >= 6:
+        keys = [native_key(c), c["url"], title_host_hash(c)]
+        if len(norm(c["title"])) >= (12 if c["lang"] == "en" else 6):   # 영문은 AI Challenge 같은 짧은 제목이 흔하다
             keys.append(f"{norm(c['title'])}@{c['deadline']}")
         twin = next((seen[k] for k in keys if k in seen), None)
         if twin is None:
@@ -722,7 +951,14 @@ def dedupe(items: list[dict]) -> list[dict]:
             out.append(c)
         elif twin["id"] != c["id"]:
             twin["alt"].append(dict(id=c["id"], source=c["source"], url=c["url"]))
-            for k in ("prizeText", "prizeTotal", "prizeFirst", "target", "start", "fee"):
+            if twin["region"] != c["region"]:
+                twin["region"] = "global"
+            fill = ["target", "start", "fee", "eligibility_note"]
+            if not twin["prizeText"]:                  # 상금은 통화까지 한 묶음으로 옮겨 원화·외화가 섞이지 않게 한다
+                twin.update({k: c[k] for k in ("prizeText", "prizeTotal", "prizeFirst", "prizeIsCap", "currency", "prize_usd")})
+            elif twin["currency"] == c["currency"]:
+                fill += ["prizeTotal", "prizeFirst", "prize_usd"]
+            for k in fill:
                 twin[k] = twin.get(k) or c.get(k)
             if c["fee"] == "유료":
                 twin["fee"] = "유료"
@@ -814,6 +1050,9 @@ def main() -> int:
         try:
             items += collect(src, old_by_id, day)
             ok += 1
+        except SkipSource as e:
+            log.info("[%s] %s", src["name"], e)
+            items += [c for c in old_by_id.values() if c["source"] == src["name"]]
         except Exception as e:
             log.error("[%s] 수집 실패, 기존 데이터를 유지합니다: %s", src["name"], e)
             items += [c for c in old_by_id.values() if c["source"] == src["name"]]

@@ -32,6 +32,9 @@ jobs:
         run: python scraper.py
         env:
           APP_PASSWORD: ${{ secrets.APP_PASSWORD }}   # 있으면 데이터를 암호화한다
+          KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}   # 없으면 Kaggle은 건너뛴다
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}     # 예전 방식(kaggle.json)을 쓸 때만
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
 
       - name: 변경사항이 있으면 커밋·푸시
         run: |
