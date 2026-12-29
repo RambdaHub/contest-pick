@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T13:59:21+09:00",
- "count": 142,
+ "updatedAt": "2026-12-29T14:07:56+09:00",
+ "count": 141,
  "contests": [
   {
    "id": "ck-202612090011",
@@ -1472,34 +1472,6 @@
    "bodyLen": 1003
   },
   {
-   "id": "ck-202612220026",
-   "source": "콘테스트코리아",
-   "title": "VIVID RE:PLAY 2.5 AI 영상 공모전",
-   "host": "(주)아캐인 (ARKAIN)",
-   "fields": [
-    "사진·영상·영화제"
-   ],
-   "start": "2026-12-21",
-   "deadline": "2027-01-11",
-   "deadlineEstimated": false,
-   "target": "중학생, 고등학생, 대학생, 대학원생, 일반인, 해당자",
-   "prizeText": "",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026",
-   "alt": [],
-   "detailed": 0,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 0
-  },
-  {
    "id": "wv-112965",
    "source": "위비티",
    "title": "왕건카레 AI 숏폼 공모전",
@@ -1596,6 +1568,11 @@
      "id": "wv-112993",
      "source": "위비티",
      "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993"
+    },
+    {
+     "id": "ck-202612220026",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026"
     }
    ],
    "detailed": 5,
@@ -1862,7 +1839,13 @@
     "홍보"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110750",
-   "alt": [],
+   "alt": [
+    {
+     "id": "st-da99e9a3053a4baa9203d03972465487",
+     "source": "소통24",
+     "url": "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do?menu_id=527&bbs_id=da99e9a3053a4baa9203d03972465487&pagetype=bbs"
+    }
+   ],
    "detailed": 5,
    "tasks": [
     "의견·아이디어"
