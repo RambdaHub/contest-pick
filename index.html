@@ -456,6 +456,7 @@ function theme(){if(db.theme)document.documentElement.dataset.theme=db.theme;els
 let tt;function toast(msg,undo){clearTimeout(tt);const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button>실행 취소</button>':''}`;t.hidden=false;if(undo)t.querySelector('button').onclick=()=>{undo();t.hidden=true};tt=setTimeout(()=>t.hidden=true,undo?5000:2600)}
 
 /* ───────── AI 프롬프트 ───────── */
+const PROMPT_HEAD='@공모전-신청';                             // 복사되는 모든 프롬프트의 첫 줄
 function prompt(e){
   const c=e.c,txt=[c.title,...(c.fields.length<4?c.fields:[])].join(' '),h=[txt,...c.keywords].join(' ');
   const has=(...k)=>k.some(x=>SYN[x].test(txt)), any=(...k)=>k.some(x=>SYN[x].test(h));
@@ -501,7 +502,9 @@ function prompt(e){
 4. 1순위 아이디어의 제출용 제목 3개와 요약 300자를 써 주세요.`;
   }
   const L=(k,v)=>v?`- ${k}: ${v}\n`:'';
-  return`당신은 ${role}입니다. 아래 공모전에 낼 제 응모작의 아이디어와 초안을 도와주세요.
+  return`${PROMPT_HEAD}
+
+당신은 ${role}입니다. 아래 공모전에 낼 제 응모작의 아이디어와 초안을 도와주세요.
 
 [공모전 정보]
 ${L('제목',c.title)}${L('주최',c.host)}${L('분야',c.fields.join(', '))}${L(c.start?'접수기간':'마감일',[c.start,c.deadline].filter(Boolean).join(' ~ '))}${L('참가 자격',c.target)}${L('시상',c.prizeText)}${L('공고에서 확인된 키워드',c.keywords.filter(k=>k!=='면접').join(', '))}${L('공고의 AI 관련 문구',vague(c)?'':c.aiNote)}${L('원문',c.url)}
