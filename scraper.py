@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import json
 import logging
@@ -35,7 +36,8 @@ USER_AGENT = "ContestPickBot/1.0 (personal, non-commercial; once a day)"
 DELAY = 2.5            # 요청 사이 간격(초). robots.txt의 Crawl-delay가 더 길면 그 값을 쓴다.
 TIMEOUT = 20
 RETRIES = 2
-MAX_DETAILS = 60       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
+MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
+DETAIL_VERSION = 2     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
 # 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
@@ -54,7 +56,7 @@ BODY_TERMS = {
     "슬로건": r"슬로건", "네이밍": r"네이밍|명칭\s*공모", "캐치프레이즈": r"캐치프레이즈",
     "표어": r"표어", "정책제안": r"정책\s*(제안|아이디어)", "아이디어": r"아이디어",
     "AI": r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능", "생성형": r"생성형",
-    "숏폼": r"숏폼|쇼츠|릴스", "이미지": r"이미지", "수기": r"수기|체험담",
+    "숏폼": r"숏폼|쇼츠|릴스", "이미지": r"이미지", "수기": r"수기(?!간)|체험담",
     "웹소설": r"웹\s*소설", "홍보": r"홍보", "면접": r"(대면|오프라인|현장)\s*면접|면접\s*(심사|전형|평가)",
 }
 
@@ -80,7 +82,7 @@ def soup_of(content: bytes | str) -> BeautifulSoup:
 
 def parse_won(text: str) -> int | None:
     """'1천만원', '1억 5천만 원', '200만원', '1,000,000원' -> 원 단위 정수(첫 금액)."""
-    m = re.search(r"\d[\d.억만천백십]*원", re.sub(r"[,\s]", "", text or ""))
+    m = re.search(r"\d[\d.억만천백십]*원|\d[\d.천백십]*억", re.sub(r"[,\s]", "", text or ""))
     if not m:
         return None
 
@@ -90,7 +92,7 @@ def parse_won(text: str) -> int | None:
             total += float(num) * {"천": 1000, "백": 100, "십": 10, "": 1}[unit]
         return total
 
-    rest, won = m[0][:-1], 0.0
+    rest, won = m[0].removesuffix("원"), 0.0
     for mark, unit in (("억", 100_000_000), ("만", 10_000)):
         if mark in rest:
             head, rest = rest.split(mark, 1)
@@ -177,7 +179,7 @@ def new_item(**kw) -> dict:
     base = dict(
         id="", source="", title="", host="", fields=[], start=None, deadline=None,
         deadlineEstimated=True, target="", prizeText="", prizeTotal=None, prizeFirst=None,
-        prizeIsCap=False, fee="", keywords=[], url="", alt=[], detailed=False,
+        prizeIsCap=False, fee="", keywords=[], url="", alt=[], detailed=0,
     )
     base.update(kw)
     return base
@@ -279,10 +281,13 @@ def parse_wevity_detail(html: bytes | str) -> dict:
     out["prizeTotal"], out["prizeFirst"] = parse_won(total), parse_won(first)
     # '1천만원이하', '3천만원~1천만원'은 구간이므로 본문의 정확한 총상금이 있으면 그 값을 쓴다.
     out["prizeIsCap"] = bool(out["prizeTotal"] and re.search(r"이하|~", total))
-    exact = re.search(r"총\s*상금[^0-9]{0,12}([\d,.]+\s*(?:억|천만|백만|십만|만)?[\d,\s천백십만]*원)", body)
-    if exact and (won := parse_won(exact[1])) and (out["prizeIsCap"] or not out["prizeTotal"]):
-        out["prizeTotal"], out["prizeIsCap"], total = won, False, clean(exact[1])
-    text = [f"총 {total}" if total else "", f"1등 {first}" if first else ""]
+    # 단, 본문 영역에 정보표가 섞여 구간 표기가 다시 잡힐 수 있으므로 '이하/이상/~'가 붙은 금액은 건너뛴다.
+    if out["prizeIsCap"] or not out["prizeTotal"] or "이상" in total:
+        for m in re.finditer(r"총\s*상금[^0-9]{0,12}(\d[\d,.\s억천백십만]*원)(?!\s*(?:이하|이상|~))", body):
+            if won := parse_won(m[1]):
+                out["prizeTotal"], out["prizeIsCap"], total = won, False, clean(m[1])
+                break
+    text = [(f"총 {total}" if re.search(r"\d", total) else total) if total else "", f"1등 {first}" if first else ""]
     if gift := re.search(r"기프티콘|상품권|커피\s*쿠폰|모바일\s*쿠폰", body):
         text.append(gift[0])
     out["prizeText"] = " · ".join(x for x in text if x)
@@ -440,7 +445,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
         if cid in merged_before:                       # 이미 다른 글과 합쳐진 중복
             continue
         prev = old.get(cid)
-        if prev and prev.get("detailed"):
+        if prev and prev.get("detailed") == DETAIL_VERSION:
             gap = abs((date.fromisoformat(prev["deadline"]) - date.fromisoformat(c["deadline"])).days)
             if gap <= 1:                               # 이미 받은 상세 정보 재사용
                 c.update({k: prev[k] for k in DETAIL_KEYS if k in prev})
@@ -452,7 +457,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
         try:
             # 위비티의 gbn=view는 조회수 처리 후 gbn=viewok로 이동하므로 최종 주소를 바로 연다.
             c.update(src["detail"](f.get(c["url"].replace("gbn=view&", "gbn=viewok&"))))
-            c["detailed"] = True
+            c["detailed"] = DETAIL_VERSION
             fails = 0
         except Exception as e:
             log.warning("[%s] 상세 실패: %s (%s)", src["name"], c["title"], e)
@@ -464,8 +469,21 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     return list(found.values())
 
 
+def similar(a: dict, b: dict) -> bool:
+    """서로 다른 사이트에 조금 다른 제목으로 올라온 같은 공모전인지(마감일이 같고 제목·주최가 비슷)."""
+    if a["source"] == b["source"] or a["deadline"] != b["deadline"]:
+        return False
+    ta, tb = (re.sub(r"공모전?$|콘테스트$", "", norm(x["title"])) for x in (a, b))
+    ha, hb = norm(a["host"]), norm(b["host"])
+    if min(len(ta), len(tb)) < 6 or not ha or not hb:
+        return False
+    host_ok = ha in hb or hb in ha or difflib.SequenceMatcher(None, ha, hb).ratio() >= 0.5
+    title_ok = ta in tb or tb in ta or difflib.SequenceMatcher(None, ta, tb).ratio() >= 0.8
+    return host_ok and title_ok
+
+
 def dedupe(items: list[dict]) -> list[dict]:
-    """1) URL  2) 제목+주최 해시  3) 사이트가 달라도 제목·마감일이 모두 같으면 같은 공모전으로 본다."""
+    """1) URL  2) 제목+주최 해시  3) 제목·마감일이 같은 글  4) 다른 사이트의 비슷한 글"""
     out: list[dict] = []
     seen: dict[str, dict] = {}
     for c in items:
@@ -473,6 +491,8 @@ def dedupe(items: list[dict]) -> list[dict]:
         if len(norm(c["title"])) >= 6:
             keys.append(f"{norm(c['title'])}@{c['deadline']}")
         twin = next((seen[k] for k in keys if k in seen), None)
+        if twin is None:
+            twin = next((x for x in out if similar(x, c)), None)
         if twin is None:
             c = {**c, "alt": []}
             out.append(c)

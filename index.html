@@ -186,7 +186,7 @@ const KEY='contestpick.v1', DATA_URL='data/contests.json', PAGE=40;
 const SYN={
   '슬로건':/슬로건/,'네이밍':/네이밍|명칭|이름\s*(짓기|공모)|브랜드명/,'캐치프레이즈':/캐치프레이즈|캐치\s*프레이즈/,'표어':/표어/,
   '정책제안':/정책\s*(제안|공모|아이디어)|제안\s*공모|국민\s*제안/,'아이디어':/아이디어/,'AI':/(?:^|[^A-Za-z])AI(?![A-Za-z])|인공지능/i,
-  '생성형':/생성형|AIGC/i,'숏폼':/숏폼|숏\s*폼|쇼츠|릴스/,'이미지':/이미지|포스터/,'수기':/수기|체험담|사례\s*공모/,'웹소설':/웹\s*소설/,'홍보':/홍보/};
+  '생성형':/생성형|AIGC/i,'숏폼':/숏폼|숏\s*폼|쇼츠|릴스/,'이미지':/이미지|포스터/,'수기':/수기(?!간)|체험담|사례\s*공모/,'웹소설':/웹\s*소설/,'홍보':/홍보/};
 // audience: 참가 대상에 관한 제외어 → 일반인도 참여 가능하면 적용하지 않음
 const BAN={
   '대학생 한정':{audience:true,re:/대학\s*\(?원?\)?\s*생/},'고등학생':{audience:true,re:/고등학생|고교생|중고생|중·고/},
@@ -223,9 +223,9 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){if(!wa
 
 /* ───────── 데이터 정규화 ───────── */
 function won(text){
-  const m=String(text||'').replace(/[,\s]/g,'').match(/\d[\d.억만천백십]*원/); if(!m)return null;
+  const m=String(text||'').replace(/[,\s]/g,'').match(/\d[\d.억만천백십]*원|\d[\d.천백십]*억/); if(!m)return null;
   const small=p=>[...p.matchAll(/(\d+(?:\.\d+)?)([천백십]?)/g)].reduce((a,x)=>a+x[1]*({천:1e3,백:100,십:10}[x[2]]||1),0);
-  let r=m[0].slice(0,-1),v=0;
+  let r=m[0].replace('원',''),v=0;
   for(const[k,u]of[['억',1e8],['만',1e4]])if(r.includes(k)){const i=r.indexOf(k);v+=small(r.slice(0,i))*u;r=r.slice(i+1)}
   return Math.round(v+small(r))||null;
 }
@@ -271,7 +271,7 @@ function banHits(c,el){
   return db.set.bans.filter(b=>{
     if(!b.on)return false; const r=BAN[b.k];
     if(!r)return litRe(b.k).test([c.title,c.target,...(c.fields.length<4?c.fields:[])].join(' '));
-    if(r.audience)return el!=='open'&&r.re.test(c.title+' '+c.target);
+    if(r.audience)return el!=='open'&&r.re.test(c.title+' '+(/기타/.test(c.target)?'':c.target)); // '대학생, 기타'는 한정이라고 단정할 수 없어 제목만 본다
     if(r.not&&r.not.test(c.title))return false;
     return r.re.test(c.title)||(r.kw&&c.keywords.includes(r.kw));
   }).map(b=>b.k);
@@ -291,8 +291,8 @@ function evaluate(c){
   hits.slice(0,4).forEach(h=>tags.push([h[0],'']));
   const ep={open:20,unknown:8,limited:0}[el]; why.push([{open:'누구나 참여 가능',unknown:'참가 자격 미확인',limited:'참가 자격 제한'}[el],ep]);
   if(el==='open')tags.push(['제한없음','']);
-  const pp=a==null?4:a>=1e7?15:a>=5e6?12:a>=3e6?10:a>=1e6?8:a>=3e5?5:3;
-  why.push([a==null?'상금 미확인':c.prizeIsCap?'상금(1등 기준 추정)':'상금 '+man(a),pp]);
+  const none=a==null&&c.prizeText==='없음', pp=none?0:a==null?4:a>=1e7?15:a>=5e6?12:a>=3e6?10:a>=1e6?8:a>=3e5?5:3;
+  why.push([none?'상금 없음':a==null?'상금 미확인':c.prizeIsCap?'상금(1등 기준 추정)':'상금 '+man(a),pp]);
   if(a>=5e6)tags.push(['고액상금','']); else if(isSmall(c))tags.push(['소액·경품','plain']);
   const notYet=c.start&&diff(c.start)>0;
   const dp=d==null?5:d<0?0:d<3?3:notYet?6:d<7?7:d<=60?10:6;
@@ -355,7 +355,7 @@ function ddayHtml(e){
   return`<span class="dday${e.d<=3?' hot':''}">${e.d?'D-'+e.d:'D-DAY'}</span>`;
 }
 function prizeHtml(c){
-  if(c.prizeTotal&&!c.prizeIsCap)return`총 ${man(c.prizeTotal)}${c.prizeFirst&&c.prizeFirst!==c.prizeTotal?` · 1등 ${man(c.prizeFirst)}`:''}`;
+  if(c.prizeTotal&&!c.prizeIsCap&&!/이상/.test(c.prizeText))return`총 ${man(c.prizeTotal)}${c.prizeFirst&&c.prizeFirst!==c.prizeTotal?` · 1등 ${man(c.prizeFirst)}`:''}`;
   return esc(c.prizeText)||(c.prizeFirst?`1등 ${man(c.prizeFirst)}`:'원문 확인');
 }
 function card(e){
