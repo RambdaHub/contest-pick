@@ -1,71 +1,14 @@
-name: 공모전 수집 및 배포
-
-on:
-  schedule:
-    - cron: "0 0 * * *"      # UTC 00:00 = 한국시간 오전 9:00
-  workflow_dispatch:          # Actions 탭에서 직접 실행
-  push:
-    branches: [main]
-    paths: [index.html, scraper.py, .github/workflows/update.yml]
-
-concurrency:
-  group: contest-pick
-  cancel-in-progress: false
-
+name: probe
+on: {push: {branches: [probe-sotong]}}
+permissions: {contents: read}
 jobs:
-  update:
+  p:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      contents: write
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.13"
-      - run: pip install "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "cryptography>=43"
-
-      - name: 공모전 수집
-        run: python scraper.py
-        env:
-          APP_PASSWORD: ${{ secrets.APP_PASSWORD }}   # 있으면 데이터를 암호화한다
-
-      - name: 변경사항이 있으면 커밋·푸시
-        run: |
-          git add -A data
-          if git diff --cached --quiet; then
-            echo "변경 없음"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "data: 공모전 목록 갱신 $(TZ=Asia/Seoul date +%F)"
-          git pull --rebase origin main
-          git push origin HEAD:main
-
-  # GITHUB_TOKEN으로 푸시한 커밋은 Pages 자동 빌드를 깨우지 않으므로 여기서 직접 배포한다.
-  # 수집이 실패해도 기존 데이터로 배포는 계속한다.
-  deploy:
-    needs: update
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
       - run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r data _site/ 2>/dev/null || echo "아직 수집된 데이터 없음"
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: _site
-      - id: deployment
-        uses: actions/deploy-pages@v5
+          UA="ContestPickBot/1.0 (personal, non-commercial; once a day)"
+          curl -sS -A "$UA" -c c.txt -o list.html -w 'LIST %{http_code} %{size_download}\n' 'https://modu.go.kr/front/epilogue/epilogueNewListPage.do?pagetype=bbs&menu_id=527'
+          echo ==JS; grep -n -i -A45 'function loadEpilogueNewList' list.html | head -90
+          echo ==AJAX; grep -n -i -E 'url *:|\.load\(|csrf' list.html | head -30
+          echo ==FORM; grep -n -i -E '<form|type="hidden"' list.html | head -40
