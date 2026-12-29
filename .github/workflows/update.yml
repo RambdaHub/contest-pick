@@ -7,8 +7,25 @@ jobs:
     timeout-minutes: 5
     steps:
       - run: |
+          pip -q install beautifulsoup4
           UA="ContestPickBot/1.0 (personal, non-commercial; once a day)"
           for b in adc1f1357b9341c29b608ef08f46cc4e da99e9a3053a4baa9203d03972465487; do
-          curl -sS -A "$UA" -o v.html -w 'VIEW %{http_code} %{size_download}\n' "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do?menu_id=527&bbs_id=$b&pagetype=bbs"
-          n=$(grep -n '기관명' v.html | head -1 | cut -d: -f1); echo "at $n"
-          sed -n "$((n-14)),$((n+75))p" v.html | grep -v '^[[:space:]]*$' | cut -c1-1500; sleep 3; done
+          curl -sS -A "$UA" -o v.html "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do?menu_id=527&bbs_id=$b&pagetype=bbs"
+          python3 - <<'PY'
+          import re
+          from bs4 import BeautifulSoup
+          s=BeautifulSoup(open('v.html',encoding='utf-8'),'html.parser')
+          [x.decompose() for x in s(['script','style'])]
+          print('VIEW')
+          def show(e,d=0):
+              for c in e.find_all(recursive=False):
+                  t=re.sub(r'\s+',' ',c.get_text(' ')).strip()
+                  if d<9 and len(t)>5: print(' '*d+c.name,c.get('id',''),'.'.join(c.get('class',[])),len(t),t[:70]); 
+                  if len(t)>80 and d<9: show(c,d+1)
+          for t in s.find_all(string=re.compile('【')): print('T',[p.name+'.'+'.'.join(p.get('class',[]))+'#'+p.get('id','') for p in list(t.parents)[:9]])
+          m=s.find(id=re.compile('content')) or s.body
+          for x in s.select('[class*=view],[class*=bbs_v],[class*=detail]'): 
+              t=re.sub(r'\s+',' ',x.get_text(' ')).strip()
+              if len(t)>60: print('C',x.name,x.get('id',''),'.'.join(x.get('class',[])),len(t),t[:300])
+          PY
+          sleep 3; done
