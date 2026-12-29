@@ -53,9 +53,8 @@ WEVITY_PAGES = 5
 WEVITY_CATEGORIES = [25, 1, 23, 2, 10, 20]
 # 해외 공고: (gub, cidx). 28은 분야별 '해외', 38은 주최사별 '해외'. 진행 중인 글이 첫 쪽 앞에 모여 있다.
 WEVITY_GLOBAL = [(1, 28), (3, 38)]
-# Kaggle 공식 API: 한 쪽에 약 20건. 시크릿이 없으면 건너뛴다.
-KAGGLE_PAGES = 2
-KAGGLE_SKIP = {"getting started", "gettingstarted"}    # 마감이 사실상 없는 연습용 대회
+# Kaggle 공식 API: 한 쪽에 20건. 진행 중인 대회가 끝나면 멈추므로 아래 숫자는 안전 상한이다.
+KAGGLE_GROUPS = {"general": 15, "community": 90}        # 공식 대회 / 학교·개인이 여는 커뮤니티 대회
 # 외화 1단위의 달러 가치(2026-12-29 환율로 계산한 참고값). 표에 없는 통화는 환산하지 않는다.
 USD_PER = {"USD": 1.0, "EUR": 1.067, "JPY": 0.00615, "CNY": 0.150}
 # 콘테스트코리아: 전체 목록 + 네이밍·슬로건 분야 + 통합검색
@@ -525,7 +524,7 @@ def kaggle_brief(about: str, tags: list[str], judged: bool) -> list[str]:
         (r"tabular|classification|regression", "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요."),
     ]
     first = next((text for pat, text in kinds if re.search(pat, t)), "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.")
-    return [first, *([] if judged else ["제출물은 점수로 자동 채점해요."]), *(["원문 소개: " + shorten(about, 60)] if about else [])]
+    return [first, *([] if judged else ["제출물은 점수로 자동 채점해요."]), *([("소개: " if detect_lang(about) == "ko" and re.search(r"[가-힣]", about) else "원문 소개: ") + shorten(about, 60)] if about else [])]
 
 
 def hand_briefs() -> dict[str, list[str]]:
@@ -887,7 +886,9 @@ def parse_sotong_detail(html: bytes | str) -> dict:
 
 # ───────────── Kaggle (공식 API) ─────────────
 KAGGLE = "https://www.kaggle.com/"
-KAGGLE_KIND = {"featured": "기업 대회", "research": "연구", "recruitment": "채용", "playground": "연습", "masters": "마스터"}
+KAGGLE_KIND = {"featured": "기업 대회", "research": "연구", "recruitment": "채용", "playground": "연습", "masters": "마스터",
+               "getting started": "입문", "gettingstarted": "입문", "community": "커뮤니티"}
+KAGGLE_REWARD = {"knowledge": "상금 없음(학습용)", "kudos": "상금 없음", "nonmonetary": "상금 없음"}
 
 
 def kaggle_auth() -> dict:
@@ -902,8 +903,8 @@ def kaggle_auth() -> dict:
 
 
 def kaggle_list_urls() -> list[str]:
-    return [KAGGLE + "api/v1/competitions/list?" + urlencode(dict(group="general", sortBy="latestDeadline", page=p))
-            for p in range(1, KAGGLE_PAGES + 1)]
+    return [KAGGLE + "api/v1/competitions/list?" + urlencode(dict(group=g, sortBy="latestDeadline", page=p))
+            for g, pages in KAGGLE_GROUPS.items() for p in range(1, pages + 1)]
 
 
 def parse_kaggle_list(data: bytes | str, base_day: date) -> list[dict]:
@@ -919,9 +920,12 @@ def parse_kaggle_list(data: bytes | str, base_day: date) -> list[dict]:
             return r.get(name) if r.get(name) is not None else r.get(name + "Nullable")
         slug = str(g("ref") or g("url") or "").rstrip("/").split("/")[-1]
         title, end, kind = clean(g("title")), g("deadline"), str(g("category") or "")
-        if not re.fullmatch(r"[\w-]+", slug) or not title or not end or kind.lower() in KAGGLE_SKIP:
+        if not re.fullmatch(r"[\w-]+", slug) or not title or not end:
             continue
-        due = to_kst(str(end))                         # API의 마감 시각은 UTC
+        try:
+            due = to_kst(str(end))                     # API의 마감 시각은 UTC
+        except (ValueError, OverflowError):            # 9999년처럼 다룰 수 없는 날짜
+            continue
         if due.date() < base_day:
             continue
         start = to_kst(str(g("enabledDate"))).date().isoformat() if g("enabledDate") else None
@@ -940,10 +944,11 @@ def parse_kaggle_list(data: bytes | str, base_day: date) -> list[dict]:
             id=f"kg-{slug.lower()}", source="Kaggle", title=title, host=clean(g("organizationName")) or "Kaggle",
             fields=["AI/ML" if ai_like else "ML/Data", KAGGLE_KIND.get(kind.lower(), kind or "기타")],
             start=start, deadline=due.date().isoformat(), deadline_at=due.isoformat(timespec="minutes"),
-            deadlineEstimated=False, prizeText=reward if value else {"knowledge": "상금 없음(학습용)", "kudos": "상금 없음"}.get(reward.lower(), reward),
+            deadlineEstimated=False, prizeText=reward.replace("Usd", "USD") if value else KAGGLE_REWARD.get(reward.lower(), re.sub(r"(?i)^swag$", "기념품", reward)),
             currency=code or "USD", prize_usd=to_usd(value, code),
             # Kaggle 약관상 제재 대상 등 일부 지역은 참가할 수 없고, 대회별로 추가 제한이 있을 수 있다.
-            eligibility_note=note if note and note != "전 세계 가능" else "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+            eligibility_note="대회마다 다름(수업·모임 전용일 수 있음)" if kind.lower() == "community" else
+            note if note and note != "전 세계 가능" else "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
             region="global", lang=detect_lang(about), url=f"{KAGGLE}competitions/{slug}",
             keywords=info["keywords"], ai=info["ai"], aiNote=info["aiNote"] if info["ai"] else "", bodyLen=info["bodyLen"],
             tasks=["데이터·개발"], detailed=DETAIL_VERSION,
@@ -959,7 +964,8 @@ SOURCES = [
     # 진행 중인 공모가 한두 건뿐인 날도 있어 최소 건수를 두지 않는다(목록이 비면 해석 단계에서 실패 처리).
     dict(name="소통24", base=SOTONG, urls=sotong_list_urls, parse=parse_sotong_list, detail=parse_sotong_detail,
          detail_url=lambda c: sotong_url(c["id"][3:], "epilogueNewView"), min=0, keep=is_simple_task),
-    dict(name="Kaggle", base=KAGGLE, urls=kaggle_list_urls, parse=parse_kaggle_list, detail=None, auth=kaggle_auth, min=0),
+    dict(name="Kaggle", base=KAGGLE, urls=kaggle_list_urls, parse=parse_kaggle_list, detail=None, auth=kaggle_auth, min=0,
+         paged=lambda url: parse_qs(urlparse(url).query)["group"][0]),
 ]
 DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
                "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed",
@@ -977,9 +983,15 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     found: dict[str, dict] = {}
     errors = 0
     urls = src["urls"]()
+    ended = set()                                      # 진행 중인 글이 끝난 목록은 다음 쪽을 받지 않는다
     for url in urls:
+        if "paged" in src and src["paged"](url) in ended:
+            continue
         try:
-            for c in src["parse"](f.get(url), day):
+            rows = src["parse"](f.get(url), day)
+            if "paged" in src and not rows:
+                ended.add(src["paged"](url))
+            for c in rows:
                 first = found.setdefault(c["id"], c)
                 if "is_global" in src and src["is_global"](url):
                     first["region"] = "global"         # 국내 목록에서 먼저 봤어도 해외 분야에 있으면 해외
@@ -993,7 +1005,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
 
     # 뒤 페이지로 밀려난 기존 글도 마감 전까지는 유지한다.
     for cid, prev in old.items():
-        if prev["source"] == src["name"]:
+        if prev["source"] == src["name"] and (src["detail"] or errors):   # Kaggle은 전체를 다 읽었으면 사라진 대회를 지운다
             cur = found.setdefault(cid, prev)
             if prev.get("region") == "global":
                 cur["region"] = "global"
@@ -1081,12 +1093,17 @@ def dedupe(items: list[dict]) -> list[dict]:
     out: list[dict] = []
     seen: dict[str, dict] = {}
     for c in items:
+        if c["source"] == "Kaggle":                    # 이름이 같은 수업용 대회가 많아 원문 ID로만 비교한다
+            if native_key(c) not in seen:
+                out.append({**c, "alt": []})
+                seen[native_key(c)] = out[-1]
+            continue
         keys = [native_key(c), c["url"], title_host_hash(c)]
         if len(norm(c["title"])) >= (12 if c["lang"] == "en" else 6):   # 영문은 AI Challenge 같은 짧은 제목이 흔하다
             keys.append(f"{norm(c['title'])}@{c['deadline']}")
         twin = next((seen[k] for k in keys if k in seen), None)
         if twin is None:
-            twin = next((x for x in out if similar(x, c)), None)
+            twin = next((x for x in out if x["source"] != "Kaggle" and similar(x, c)), None)
         if twin is None:
             c = {**c, "alt": []}
             out.append(c)
