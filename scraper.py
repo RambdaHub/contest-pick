@@ -1,0 +1,544 @@
+#!/usr/bin/env python3
+"""공모전 수집기: 위비티 + 콘테스트코리아 -> data/contests.json
+
+원칙
+- robots.txt를 먼저 읽고, 허용된 주소만 요청 간격을 두고 순서대로 요청한다.
+- 공고 본문은 저장하지 않는다. 제목·주최·기간·상금 같은 사실 정보와 원문 링크만 저장한다.
+- 한 사이트가 실패하면 그 사이트의 기존 데이터를 유지하고,
+  모두 실패하면 기존 JSON을 건드리지 않은 채 종료 코드 1로 끝낸다.
+
+실행: python scraper.py            (전체)
+      python scraper.py --dry-run  (저장하지 않고 결과만 출력)
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import logging
+import os
+import re
+import sys
+import time
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import parse_qs, urlencode, urljoin, urlparse
+from urllib.robotparser import RobotFileParser
+
+import requests
+from bs4 import BeautifulSoup
+
+# ───────────── 설정 ─────────────
+KST = timezone(timedelta(hours=9))
+OUT = Path(__file__).resolve().parent / "data" / "contests.json"
+USER_AGENT = "ContestPickBot/1.0 (personal, non-commercial; once a day)"
+DELAY = 2.5            # 요청 사이 간격(초). robots.txt의 Crawl-delay가 더 길면 그 값을 쓴다.
+TIMEOUT = 20
+RETRIES = 2
+MAX_DETAILS = 60       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
+MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
+
+# 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
+WEVITY_PAGES = 5
+WEVITY_CATEGORIES = [25, 1, 23, 2, 10, 20]
+# 콘테스트코리아: 전체 목록 + 네이밍·슬로건 분야 + 통합검색
+CK_PAGES = 5
+CK_NAMING = "030210001"
+CK_SEARCHES = ["슬로건", "AI", "숏폼", "수기", "웹소설", "아이디어"]
+
+# 이 분야'만' 달린 글은 공모전이 아니라고 보고 뺀다.
+NOT_CONTEST = {"대외활동/서포터즈", "봉사활동", "취업/창업"}
+
+# 상세 본문에 이 단어가 있으면 단어만 keywords에 기록한다(본문은 저장하지 않음).
+BODY_TERMS = {
+    "슬로건": r"슬로건", "네이밍": r"네이밍|명칭\s*공모", "캐치프레이즈": r"캐치프레이즈",
+    "표어": r"표어", "정책제안": r"정책\s*(제안|아이디어)", "아이디어": r"아이디어",
+    "AI": r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능", "생성형": r"생성형",
+    "숏폼": r"숏폼|쇼츠|릴스", "이미지": r"이미지", "수기": r"수기|체험담",
+    "웹소설": r"웹\s*소설", "홍보": r"홍보", "면접": r"(대면|오프라인|현장)\s*면접|면접\s*(심사|전형|평가)",
+}
+
+log = logging.getLogger("scraper")
+
+
+# ───────────── 공통 도구 ─────────────
+class ParseError(RuntimeError):
+    """페이지는 받았지만 기대한 구조가 아닐 때."""
+
+
+def today() -> date:
+    return datetime.now(KST).date()
+
+
+def clean(text: str | None) -> str:
+    return re.sub(r"\s+", " ", (text or "").replace("\xa0", " ")).strip()
+
+
+def soup_of(content: bytes | str) -> BeautifulSoup:
+    return BeautifulSoup(content, "html.parser")
+
+
+def parse_won(text: str) -> int | None:
+    """'1천만원', '1억 5천만 원', '200만원', '1,000,000원' -> 원 단위 정수(첫 금액)."""
+    m = re.search(r"\d[\d.억만천백십]*원", re.sub(r"[,\s]", "", text or ""))
+    if not m:
+        return None
+
+    def small(part: str) -> float:                     # '2천5백' -> 2500, '5024' -> 5024
+        total = 0.0
+        for num, unit in re.findall(r"(\d+(?:\.\d+)?)([천백십]?)", part):
+            total += float(num) * {"천": 1000, "백": 100, "십": 10, "": 1}[unit]
+        return total
+
+    rest, won = m[0][:-1], 0.0
+    for mark, unit in (("억", 100_000_000), ("만", 10_000)):
+        if mark in rest:
+            head, rest = rest.split(mark, 1)
+            won += small(head) * unit
+    return int(won + small(rest)) or None
+
+
+def find_dates(text: str) -> list[date]:
+    out = []
+    for y, m, d in re.findall(r"(20\d\d)\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})", text or ""):
+        try:
+            out.append(date(int(y), int(m), int(d)))
+        except ValueError:
+            pass
+    return out
+
+
+def dday_number(text: str) -> int | None:
+    """'D-12' -> 12, 'D-DAY' -> 0, 마감/표시 없음 -> None"""
+    m = re.search(r"D\s*-\s*(\d+|DAY)", text or "", re.I)
+    if not m:
+        return None
+    return 0 if m[1].upper() == "DAY" else int(m[1])
+
+
+def norm(text: str) -> str:
+    """중복 비교용: 괄호표기·연도·법인표기·기호 제거."""
+    t = re.sub(r"\(주\)|㈜|주식회사|\(재\)|\(사\)|재단법인|사단법인", "", text or "")
+    t = re.sub(r"20\d\d\s*년?도?", "", t)
+    return re.sub(r"[^0-9a-z가-힣]", "", t.lower())
+
+
+def title_host_hash(c: dict) -> str:
+    return hashlib.sha1(f"{norm(c['title'])}|{norm(c['host'])}".encode()).hexdigest()[:16]
+
+
+class Fetcher:
+    """robots.txt 확인 + 요청 간격 + 재시도."""
+
+    def __init__(self, base: str):
+        self.base = base
+        self.s = requests.Session()
+        self.s.headers.update({"User-Agent": USER_AGENT, "Accept-Language": "ko-KR,ko;q=0.9"})
+        self.last = 0.0
+        self.delay = DELAY
+        self.robots = RobotFileParser()
+        r = self._raw(urljoin(base, "/robots.txt"))
+        if r.status_code in (404, 410):
+            self.robots.parse([])                      # robots.txt가 없으면 제한 없음
+        elif r.ok:
+            self.robots.parse(r.content.decode("utf-8", "replace").splitlines())
+        else:                                          # 확인할 수 없으면 수집하지 않는다
+            raise PermissionError(f"robots.txt 확인 실패 (HTTP {r.status_code})")
+        self.delay = max(DELAY, float(self.robots.crawl_delay(USER_AGENT) or 0))
+
+    def _raw(self, url: str) -> requests.Response:
+        wait = self.last + self.delay - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            return self.s.get(url, timeout=TIMEOUT)
+        finally:
+            self.last = time.monotonic()
+
+    def get(self, url: str) -> bytes:
+        if not self.robots.can_fetch(USER_AGENT, url):
+            raise PermissionError(f"robots.txt가 허용하지 않는 주소: {url}")
+        for attempt in range(RETRIES + 1):
+            try:
+                r = self._raw(url)
+                if r.status_code in (401, 403, 429):   # 거부 의사로 보고 재시도하지 않는다
+                    raise PermissionError(f"HTTP {r.status_code}: {url}")
+                r.raise_for_status()
+                return r.content
+            except requests.RequestException as e:
+                if attempt == RETRIES:
+                    raise
+                log.warning("재시도 %d/%d: %s", attempt + 1, RETRIES, e)
+                time.sleep(3 * (attempt + 1))
+        raise AssertionError("unreachable")
+
+
+def new_item(**kw) -> dict:
+    base = dict(
+        id="", source="", title="", host="", fields=[], start=None, deadline=None,
+        deadlineEstimated=True, target="", prizeText="", prizeTotal=None, prizeFirst=None,
+        prizeIsCap=False, fee="", keywords=[], url="", alt=[], detailed=False,
+    )
+    base.update(kw)
+    return base
+
+
+def body_keywords(text: str) -> list[str]:
+    return [name for name, pat in BODY_TERMS.items() if re.search(pat, text)]
+
+
+# ───────────── 위비티 ─────────────
+WEVITY = "https://www.wevity.com/"
+BADGE = {"SPECIAL", "IDEA", "신규", "HOT", "NEW", "BEST"}
+
+
+def wevity_list_urls() -> list[str]:
+    urls = [WEVITY + "?" + urlencode(dict(c="find", s=1, gub=1, gp=p)) for p in range(1, WEVITY_PAGES + 1)]
+    urls += [WEVITY + "?" + urlencode(dict(c="find", s=1, mode="ing", gub=1, cidx=c, gp=1)) for c in WEVITY_CATEGORIES]
+    return urls
+
+
+def wevity_url(ix: str) -> str:
+    return f"{WEVITY}?c=find&s=1&gub=1&gbn=view&ix={ix}"
+
+
+def parse_wevity_list(html: bytes | str, base_day: date) -> list[dict]:
+    """CSS 클래스 대신 링크 주소와 'D-n' 글자를 기준으로 행을 찾아 디자인 변경에 덜 민감하게 한다."""
+    items = []
+    for a in soup_of(html).find_all("a", href=re.compile(r"gbn=view")):
+        ix = parse_qs(urlparse(a["href"]).query).get("ix", [""])[0]
+        row = a.find_parent("li") or a.find_parent("tr")
+        if not ix.isdigit() or row is None:
+            continue
+        row_text = clean(row.get_text(" "))
+        n = dday_number(row_text)
+        if n is None:                                  # 상단 배너이거나 이미 마감된 글
+            continue
+
+        for span in a.find_all(["span", "em", "i"]):
+            if clean(span.get_text()).upper() in BADGE:
+                span.decompose()
+        title = clean(a.get_text(" "))
+
+        fields = []
+        node = row.find(string=re.compile(r"분야\s*:"))
+        if node:
+            raw = clean(node.parent.get_text(" ")).split(":", 1)[-1]
+            fields = [f for f in (clean(x) for x in raw.split(",")) if f]
+
+        organ = row.select_one(".organ")
+        if organ is None:                              # 제목 칸 바로 다음 칸이 주최사
+            cells = [c for c in row.find_all(recursive=False)]
+            idx = next((i for i, c in enumerate(cells) if c is a or a in c.descendants), None)
+            organ = cells[idx + 1] if idx is not None and idx + 1 < len(cells) else None
+        host = re.sub(r"^주최사?\s*:\s*", "", clean(organ.get_text(" "))) if organ else ""
+
+        if not title or (fields and set(fields) <= NOT_CONTEST):
+            continue
+        # 위비티는 마감 당일을 D-1로 표시한다(2026-12-29 확인). 상세 페이지의 실제 날짜로 다시 덮어쓴다.
+        items.append(new_item(
+            id=f"wv-{ix}", source="위비티", title=title, host=host, fields=fields,
+            deadline=(base_day + timedelta(days=max(0, n - 1))).isoformat(), url=wevity_url(ix),
+        ))
+    return items
+
+
+def labelled_li(soup: BeautifulSoup, label: str) -> str:
+    """<li><span>응모대상</span> 제한없음</li> 형태에서 값을 꺼낸다."""
+    for li in soup.find_all("li"):
+        head = li.find(["span", "strong", "em", "b"])
+        if head and re.sub(r"\s", "", head.get_text()) == re.sub(r"\s", "", label):
+            return clean(clean(li.get_text(" "))[len(clean(head.get_text(" "))):])
+    return ""
+
+
+def parse_wevity_detail(html: bytes | str) -> dict:
+    soup = soup_of(html)
+    period = labelled_li(soup, "접수기간")
+    dates = find_dates(period)
+    if not dates:
+        raise ParseError("위비티 상세: 접수기간을 찾지 못함")
+    out = dict(
+        start=dates[0].isoformat() if len(dates) > 1 else None,
+        deadline=dates[-1].isoformat(), deadlineEstimated=False,
+        target=labelled_li(soup, "응모대상"),
+    )
+    if host := labelled_li(soup, "주최/주관"):
+        parts = list(dict.fromkeys(p for p in (clean(x) for x in host.split(" / ")) if p))
+        out["host"] = " / ".join(parts)
+
+    body = ""
+    node = soup.find(string=re.compile(r"^\s*상세내용\s*$"))
+    box = node.parent if node else None
+    while box is not None and len(clean(box.get_text(" "))) < 150 and box.name not in ("body", "html"):
+        box = box.parent
+    if box is not None and box.name not in ("body", "html"):
+        body = clean(box.get_text(" "))
+
+    total, first = labelled_li(soup, "총 상금"), labelled_li(soup, "1등 상금")
+    out["prizeTotal"], out["prizeFirst"] = parse_won(total), parse_won(first)
+    # '1천만원이하', '3천만원~1천만원'은 구간이므로 본문의 정확한 총상금이 있으면 그 값을 쓴다.
+    out["prizeIsCap"] = bool(out["prizeTotal"] and re.search(r"이하|~", total))
+    exact = re.search(r"총\s*상금[^0-9]{0,12}([\d,.]+\s*(?:억|천만|백만|십만|만)?[\d,\s천백십만]*원)", body)
+    if exact and (won := parse_won(exact[1])) and (out["prizeIsCap"] or not out["prizeTotal"]):
+        out["prizeTotal"], out["prizeIsCap"], total = won, False, clean(exact[1])
+    text = [f"총 {total}" if total else "", f"1등 {first}" if first else ""]
+    if gift := re.search(r"기프티콘|상품권|커피\s*쿠폰|모바일\s*쿠폰", body):
+        text.append(gift[0])
+    out["prizeText"] = " · ".join(x for x in text if x)
+    out["keywords"] = body_keywords(body)
+    return out
+
+
+# ───────────── 콘테스트코리아 ─────────────
+CK = "https://www.contestkorea.com/sub/"
+
+
+def ck_list_urls() -> list[str]:
+    def url(page=1, bcode="", word=""):
+        return CK + "list.php?" + urlencode(dict(
+            displayrow=12, int_gbn=1, Txt_sGn=1, Txt_key="all", Txt_word=word, Txt_bcode=bcode, page=page))
+    return ([url(p) for p in range(1, CK_PAGES + 1)] + [url(p, bcode=CK_NAMING) for p in (1, 2)]
+            + [url(word=w) for w in CK_SEARCHES])
+
+
+def nearest_year(mmdd: str, anchor: date) -> date | None:
+    """연도가 없는 '01.03'을 anchor와 가장 가까운 연도로 해석한다."""
+    m = re.match(r"(\d{1,2})\.(\d{1,2})$", mmdd)
+    options = []
+    for y in (anchor.year - 1, anchor.year, anchor.year + 1):
+        try:
+            options.append(date(y, int(m[1]), int(m[2])))
+        except (ValueError, TypeError):
+            pass
+    return min(options, key=lambda d: abs((d - anchor).days)) if options else None
+
+
+def parse_ck_list(html: bytes | str, base_day: date) -> list[dict]:
+    items = []
+    for a in soup_of(html).find_all("a", href=re.compile(r"view\.php\?.*str_no=\d+")):
+        q = parse_qs(urlparse(a["href"]).query)
+        no, bcode = q["str_no"][0], q.get("Txt_bcode", [""])[0]
+        row = a.find_parent("li")
+        if row is None:
+            continue
+        row_text = clean(row.get_text(" "))
+        n = dday_number(row_text)
+        if n is None or "접수" not in row_text:         # 배너·심사중·마감
+            continue
+
+        parts = [clean(s) for s in a.stripped_strings]
+        field = ""
+        if len(parts) > 1 and (re.search(r"[•·∙]", parts[0]) or parts[0].startswith("The ")):
+            field = re.sub(r"[•∙]", "·", parts.pop(0))
+        title = clean(" ".join(parts))
+
+        info = {}
+        for li in row.find_all("li"):
+            if m := re.match(r"(주최|대상)\s*\.?\s*(.+)", clean(li.get_text(" "))):
+                info[m[1]] = m[2]
+        end = base_day + timedelta(days=n)
+        start = None
+        if m := re.search(r"접수\s*(\d{1,2}\.\d{1,2})\s*~\s*(\d{1,2}\.\d{1,2})", row_text):
+            end = nearest_year(m[2], end) or end
+            start = nearest_year(m[1], end)
+            if start and start > end:
+                start = start.replace(year=start.year - 1)
+        if not title:
+            continue
+        items.append(new_item(
+            id=f"ck-{no}", source="콘테스트코리아", title=title, host=info.get("주최", ""),
+            fields=[field] if field else [], start=start.isoformat() if start else None,
+            deadline=end.isoformat(), deadlineEstimated=False,
+            target=clean(re.sub(r"\s*,\s*", ", ", info.get("대상", "").replace("▶", ""))),
+            fee="유료" if "유료 접수" in row_text else "",
+            url=f"{CK}view.php?int_gbn=1&Txt_bcode={bcode}&str_no={no}",
+        ))
+    return items
+
+
+def parse_ck_detail(html: bytes | str) -> dict:
+    soup = soup_of(html)
+    info = {}
+    for th in soup.find_all("th"):
+        if td := th.find_next_sibling("td"):
+            info[re.sub(r"[\s.·]", "", th.get_text())] = clean(td.get_text(" "))
+    dates = find_dates(info.get("접수기간", ""))
+    if not dates:
+        raise ParseError("콘테스트코리아 상세: 접수기간을 찾지 못함")
+    out = dict(
+        start=dates[0].isoformat() if len(dates) > 1 else None,
+        deadline=dates[-1].isoformat(), deadlineEstimated=False,
+    )
+    if t := info.get("참가대상"):
+        out["target"] = clean(re.sub(r"\s*,\s*", ", ", t.replace("▶", "")))
+    if f := info.get("대표분야"):
+        out["fields"] = [re.sub(r"[•∙]", "·", f)]
+    if h := info.get("주최주관"):
+        out["host"] = h
+    if fee := info.get("참가비용"):
+        out["fee"] = "유료" if "유료" in fee else "무료" if "무료" in fee else ""
+
+    prize = info.get("시상내역", "")
+    out["prizeText"] = prize[:120]
+    if m := re.search(r"총\s*상금\s*:?\s*([^/)]+)", prize):
+        out["prizeTotal"] = parse_won(m[1])
+    if m := re.search(r"1위\s*:?\s*([^/)]+)", prize):
+        out["prizeFirst"] = parse_won(m[1])
+
+    # 사이트가 붙인 'AI 요약/분석'은 빼고 공고 항목만 훑는다.
+    body = []
+    for h2 in soup.find_all("h2"):
+        if clean(h2.get_text()).startswith("AI"):
+            continue
+        for sib in h2.find_next_siblings():
+            if sib.name in ("h1", "h2"):
+                break
+            body.append(sib.get_text(" "))
+    out["keywords"] = body_keywords(clean(" ".join(body)))
+    return out
+
+
+# ───────────── 수집·병합 ─────────────
+SOURCES = [
+    dict(name="위비티", base=WEVITY, urls=wevity_list_urls, parse=parse_wevity_list, detail=parse_wevity_detail),
+    dict(name="콘테스트코리아", base=CK, urls=ck_list_urls, parse=parse_ck_list, detail=parse_ck_detail),
+]
+DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
+               "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed")
+
+
+def is_open(c: dict, day: date) -> bool:
+    return bool(c.get("deadline")) and c["deadline"] >= day.isoformat()
+
+
+def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
+    """한 사이트를 수집한다. 목록을 제대로 읽지 못하면 예외를 던진다."""
+    f = Fetcher(src["base"])
+    found: dict[str, dict] = {}
+    errors = 0
+    for url in src["urls"]():
+        try:
+            for c in src["parse"](f.get(url), day):
+                found.setdefault(c["id"], c)
+        except PermissionError:
+            raise
+        except Exception as e:                          # 한 페이지 실패는 건너뛴다
+            errors += 1
+            log.warning("[%s] 목록 실패: %s (%s)", src["name"], url, e)
+    if len(found) < MIN_ITEMS:
+        raise ParseError(f"목록에서 {len(found)}건만 읽음 (오류 {errors}건) - 사이트 구조 변경 의심")
+
+    # 뒤 페이지로 밀려난 기존 글도 마감 전까지는 유지한다.
+    for cid, prev in old.items():
+        if prev["source"] == src["name"]:
+            found.setdefault(cid, prev)
+
+    merged_before = {a["id"] for c in old.values() for a in c.get("alt", [])}
+    todo = []
+    for cid, c in found.items():
+        if cid in merged_before:                       # 이미 다른 글과 합쳐진 중복
+            continue
+        prev = old.get(cid)
+        if prev and prev.get("detailed"):
+            gap = abs((date.fromisoformat(prev["deadline"]) - date.fromisoformat(c["deadline"])).days)
+            if gap <= 1:                               # 이미 받은 상세 정보 재사용
+                c.update({k: prev[k] for k in DETAIL_KEYS if k in prev})
+                continue
+        todo.append(c)                                 # 새 글이거나 마감이 연장된 글
+    todo.sort(key=lambda c: c["deadline"])
+    fails = 0
+    for c in todo[:MAX_DETAILS]:
+        try:
+            # 위비티의 gbn=view는 조회수 처리 후 gbn=viewok로 이동하므로 최종 주소를 바로 연다.
+            c.update(src["detail"](f.get(c["url"].replace("gbn=view&", "gbn=viewok&"))))
+            c["detailed"] = True
+            fails = 0
+        except Exception as e:
+            log.warning("[%s] 상세 실패: %s (%s)", src["name"], c["title"], e)
+            fails += 1
+            if isinstance(e, PermissionError) or fails >= 5:
+                log.warning("[%s] 상세 수집을 멈추고 목록 정보만 사용", src["name"])
+                break
+    log.info("[%s] 목록 %d건, 새로 확인할 상세 %d건", src["name"], len(found), len(todo))
+    return list(found.values())
+
+
+def dedupe(items: list[dict]) -> list[dict]:
+    """1) URL  2) 제목+주최 해시  3) 사이트가 달라도 제목·마감일이 모두 같으면 같은 공모전으로 본다."""
+    out: list[dict] = []
+    seen: dict[str, dict] = {}
+    for c in items:
+        keys = [c["url"], title_host_hash(c)]
+        if len(norm(c["title"])) >= 6:
+            keys.append(f"{norm(c['title'])}@{c['deadline']}")
+        twin = next((seen[k] for k in keys if k in seen), None)
+        if twin is None:
+            c = {**c, "alt": []}
+            out.append(c)
+        elif twin["id"] != c["id"]:
+            twin["alt"].append(dict(id=c["id"], source=c["source"], url=c["url"]))
+            for k in ("prizeText", "prizeTotal", "prizeFirst", "target", "start", "fee"):
+                twin[k] = twin.get(k) or c.get(k)
+            twin["keywords"] = list(dict.fromkeys(twin["keywords"] + c["keywords"]))
+        for k in keys:
+            seen.setdefault(k, twin or c)
+    return out
+
+
+def load_old() -> list[dict]:
+    if not OUT.exists():
+        return []
+    try:
+        return [new_item(**c) for c in json.loads(OUT.read_text("utf-8"))["contests"]]
+    except Exception as e:
+        log.warning("기존 JSON을 읽지 못해 새로 만듭니다: %s", e)
+        return []
+
+
+def save(contests: list[dict]) -> None:
+    """임시 파일에 다 쓴 뒤 교체해서, 중간에 끊겨도 기존 파일이 깨지지 않게 한다."""
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    data = dict(updatedAt=datetime.now(KST).isoformat(timespec="seconds"), count=len(contests), contests=contests)
+    tmp = OUT.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    json.loads(tmp.read_text("utf-8"))
+    os.replace(tmp, OUT)
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--dry-run", action="store_true", help="저장하지 않고 결과만 출력")
+    args = ap.parse_args()
+    logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
+
+    day = today()
+    old = load_old()
+    # 중복으로 합쳐진 글은 대표 글 하나만 남아 있으므로 대표 id 기준으로 재사용한다.
+    old_by_id = {c["id"]: c for c in old if is_open(c, day)}
+    items, ok = [], 0
+    for src in SOURCES:
+        try:
+            items += collect(src, old_by_id, day)
+            ok += 1
+        except Exception as e:
+            log.error("[%s] 수집 실패, 기존 데이터를 유지합니다: %s", src["name"], e)
+            items += [c for c in old_by_id.values() if c["source"] == src["name"]]
+    if not ok:
+        log.error("모든 사이트 수집에 실패해 JSON을 저장하지 않습니다.")
+        return 1
+
+    contests = sorted(dedupe([c for c in items if is_open(c, day)]), key=lambda c: (c["deadline"], c["id"]))
+    if args.dry_run:
+        print(json.dumps(contests, ensure_ascii=False, indent=1))
+        return 0
+    if OUT.exists() and contests == old:
+        log.info("변경 없음")
+        return 0
+    save(contests)
+    log.info("저장 완료: %d건 -> %s", len(contests), OUT)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

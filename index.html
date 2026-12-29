@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>공모픽 · 내 맞춤 공모전</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c4a'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+try{const t=JSON.parse(localStorage.getItem('contestpick.v1')||'{}').theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
+</script>
+<style>
+:root{
+  --bg:#f3f5f3;--card:#fff;--ink:#17201c;--sub:#56625c;--line:#dde3df;--soft:#eaefec;
+  --accent:#1d5c4a;--on-accent:#fff;--tint:#e0efe8;--red:#c62a1f;--red-bg:#fdeae7;--amber:#855400;--amber-bg:#fbf0d9;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#101412;--card:#1a201d;--ink:#eaf0ec;--sub:#a0ada6;--line:#2c3530;--soft:#242c28;
+  --accent:#7fd1b2;--on-accent:#0c2219;--tint:#20392f;--red:#ff9a8e;--red-bg:#43201c;--amber:#f0c274;--amber-bg:#3a2e17;color-scheme:dark}}
+:root[data-theme=dark]{
+  --bg:#101412;--card:#1a201d;--ink:#eaf0ec;--sub:#a0ada6;--line:#2c3530;--soft:#242c28;
+  --accent:#7fd1b2;--on-accent:#0c2219;--tint:#20392f;--red:#ff9a8e;--red-bg:#43201c;--amber:#f0c274;--amber-bg:#3a2e17;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+header .wrap{display:flex;align-items:center;gap:8px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:10px}
+h1{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 auto 0 0}
+.hbtn{min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--sub);white-space:nowrap}
+.hbtn:hover{background:var(--soft);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;padding:10px 10px 9px;font-weight:600;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap}
+.tabs button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.tabs small{font-size:12px;font-weight:600;margin-left:3px;opacity:.75;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:12px 0}
+.field{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;max-width:100%}
+.tools input[type=search]{flex:1 1 200px;min-width:0;font-size:16px}
+.tools select{flex:0 1 auto}
+.toggle{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-weight:600;font-size:14px;color:var(--sub);white-space:nowrap}
+.toggle[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.note{background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
+.note button{font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px}
+.count{color:var(--sub);font-size:13px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
+.dday{font-weight:800;font-size:14px;padding:3px 9px;border-radius:8px;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dday.hot{background:var(--red);color:var(--card)}
+.dday.end{color:var(--sub);font-weight:600}
+.score{margin-left:auto;font-size:13px;color:var(--sub);white-space:nowrap;min-height:32px;padding:0 4px;border-radius:8px}
+.score b{font-size:22px;line-height:1;font-weight:800;color:var(--accent);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-right:1px}
+.card h2{font-size:17px;line-height:1.4;letter-spacing:-.02em;margin:0;font-weight:700}
+.host{color:var(--sub);font-size:14px;margin:-6px 0 0}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:14px}
+dt{color:var(--sub)}dd{margin:0}
+.prize{font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--tint);color:var(--accent)}
+.tag.plain{background:var(--soft);color:var(--sub)}
+.tag.warn{background:var(--red-bg);color:var(--red)}
+.why{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:13px;list-style:none}
+.why li{display:flex;justify-content:space-between;gap:12px}
+.why span:last-child{font-variant-numeric:tabular-nums;font-weight:700}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:2px}
+.btn{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--ink);padding:0 12px;text-align:center}
+.btn:hover{border-color:var(--accent)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.danger{color:var(--red)}
+.marks{display:flex;border-top:1px solid var(--line);margin:0 -16px -16px}
+.marks button{flex:1;min-height:44px;font-size:13.5px;font-weight:600;color:var(--sub)}
+.marks button+button{border-left:1px solid var(--line)}
+.marks button:hover{color:var(--ink)}
+.marks button[aria-pressed=true]{color:var(--accent);font-weight:800}
+.empty{text-align:center;padding:48px 16px;color:var(--sub)}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.empty .btn{display:inline-flex;margin-top:14px}
+.more{display:flex;width:100%;margin-bottom:24px}
+footer{color:var(--sub);font-size:12.5px;padding:4px 0 max(28px,env(safe-area-inset-bottom))}
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(560px,100%);max-width:100%;max-height:88dvh;border-radius:18px;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+.dh{position:sticky;top:0;background:var(--card);display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);z-index:1}
+.dh h2{font-size:18px;margin:0;letter-spacing:-.02em}
+.db{padding:4px 18px 22px}
+.db h3{font-size:15px;margin:20px 0 2px}
+.db p{margin:0 0 10px;color:var(--sub);font-size:13.5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.chip{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:9px;overflow:hidden;font-size:14px;font-weight:600}
+.chip button{min-height:38px;padding:0 10px}
+.chip.on{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.chip.no{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.chip.off{color:var(--sub)}.chip.off .nm{text-decoration:line-through}
+.chip .w{font-size:12px;margin-left:5px;letter-spacing:1px}
+.chip .x{border-left:1px solid var(--line);color:var(--sub)}
+.add{display:flex;gap:8px}.add input{flex:1;min-width:0;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .btn{flex:1 1 150px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:42px}
+label.ck input{width:19px;height:19px;accent-color:var(--accent);flex:none}
+textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:11px 12px;font-size:16px;line-height:1.5;resize:vertical;margin-bottom:8px;display:block}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;display:flex;gap:14px;align-items:center;z-index:20;width:max-content;max-width:calc(100% - 32px)}
+.toast button{text-decoration:underline;text-underline-offset:3px;font-weight:800;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (max-width:640px){
+  dialog{margin:auto 0 0;width:100%;border-radius:18px 18px 0 0}
+  .hbtn{padding:0 9px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>공모픽</h1>
+  <button class="hbtn" id="themeBtn"></button>
+  <button class="hbtn" data-open="dataDlg">데이터</button>
+  <button class="hbtn" data-open="setDlg">기준 설정</button>
+</div></header>
+
+<div class="bar"><div class="wrap"><div class="tabs" role="tablist" id="tabs"></div></div></div>
+
+<main class="wrap">
+  <div class="tools">
+    <input class="field" type="search" id="q" placeholder="제목·주최 검색" aria-label="제목·주최 검색">
+    <select class="field" id="sort" aria-label="정렬"><option value="score">추천순</option><option value="deadline">마감 임박순</option><option value="prize">상금순</option></select>
+    <select class="field" id="minPrize" aria-label="총상금 필터"><option value="0">상금 전체</option><option value="500000">50만원 이상</option><option value="1000000">100만원 이상</option><option value="3000000">300만원 이상</option><option value="5000000">500만원 이상</option><option value="10000000">1,000만원 이상</option></select>
+    <button class="toggle" id="openOnly">제한없음만</button>
+    <button class="toggle" id="smallOk">소액 포함</button>
+  </div>
+  <div id="notes"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <button class="btn more" id="more" hidden></button>
+  <footer>점수는 내가 정한 기준으로 계산한 참고값입니다. 응모 전에 원문 공고에서 자격·마감·저작권 조건을 확인하세요.</footer>
+</main>
+
+<dialog id="setDlg" aria-labelledby="setT">
+  <div class="dh"><h2 id="setT">추천 기준</h2><button class="hbtn" data-close>닫기</button></div>
+  <div class="db">
+    <h3>선호 키워드</h3>
+    <p>누를 때마다 중요도가 바뀝니다. ● 보통 → ●● 중요 → ●●● 매우 중요 → 끔</p>
+    <div class="chips" id="likes"></div>
+    <form class="add" data-add="likes"><input class="field" placeholder="예: 캐릭터" aria-label="선호 키워드 추가"><button class="btn">추가</button></form>
+    <h3>제외 키워드</h3>
+    <p>누르면 켜고 끕니다. 대상 관련 키워드(대학생 한정·청소년 등)는 일반인도 참여할 수 있는 공모전에는 적용하지 않습니다.</p>
+    <div class="chips" id="bans"></div>
+    <form class="add" data-add="bans"><input class="field" placeholder="예: 논문" aria-label="제외 키워드 추가"><button class="btn">추가</button></form>
+    <h3>제외 키워드에 걸리면</h3>
+    <label class="ck"><input type="radio" name="banMode" value="hide"> 추천 목록에서 숨기고 제외함으로</label>
+    <label class="ck"><input type="radio" name="banMode" value="minus"> 숨기지 않고 40점 감점</label>
+    <h3>필터 세부 설정</h3>
+    <label class="ck"><input type="checkbox" id="unknownPrize"> 상금 필터를 켜도 상금 미확인 공모전은 보이기</label>
+    <label class="ck"><input type="checkbox" id="unknownTarget"> ‘제한없음만’을 켜도 자격 미확인 공모전은 보이기</label>
+    <div class="row" style="margin-top:14px"><button class="btn danger" id="resetSet">기준을 처음 값으로</button></div>
+  </div>
+</dialog>
+
+<dialog id="dataDlg" aria-labelledby="dataT">
+  <div class="dh"><h2 id="dataT">데이터</h2><button class="hbtn" data-close>닫기</button></div>
+  <div class="db">
+    <h3>내 기록 백업</h3>
+    <p>관심·참여 완료·제외함과 추천 기준은 이 브라우저에만 저장됩니다. 기기를 바꿀 때 백업 파일을 옮기세요.</p>
+    <div class="row"><button class="btn" id="exportBtn">백업 내보내기</button></div>
+    <h3>JSON 불러오기</h3>
+    <p>백업 파일과 공모전 목록(contests.json)을 자동으로 구분합니다. 공모전은 제목·주최·마감일·URL만 있어도 됩니다.</p>
+    <div class="row" style="margin-bottom:10px"><button class="btn" id="fileBtn">파일 선택</button><input type="file" id="file" accept=".json,application/json" hidden></div>
+    <textarea id="paste" aria-label="JSON 붙여넣기" placeholder='[{"제목":"○○시 슬로건 공모전","주최":"○○시","마감일":"2027-01-31","시상내역":"총상금 200만원","URL":"https://..."}]' spellcheck="false"></textarea>
+    <div class="row"><button class="btn main" id="pasteBtn">붙여넣은 내용 불러오기</button><button class="btn danger" id="clearAdded">직접 추가한 공모전 지우기</button></div>
+  </div>
+</dialog>
+
+<dialog id="copyDlg" aria-labelledby="copyT">
+  <div class="dh"><h2 id="copyT">프롬프트</h2><button class="hbtn" data-close>닫기</button></div>
+  <div class="db"><p style="margin-top:14px">자동 복사가 막혀 있습니다. 아래 내용을 길게 눌러 복사하세요.</p><textarea id="copyText" style="min-height:45dvh" readonly aria-label="프롬프트 내용"></textarea></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* ───────── 기준값: 여기만 고치면 추천 방식이 바뀝니다 ───────── */
+const KEY='contestpick.v1', DATA_URL='data/contests.json', PAGE=40;
+// 키워드별 동의어. 없는 키워드(직접 추가한 것)는 글자 그대로 찾습니다.
+const SYN={
+  '슬로건':/슬로건/,'네이밍':/네이밍|명칭|이름\s*(짓기|공모)|브랜드명/,'캐치프레이즈':/캐치프레이즈|캐치\s*프레이즈/,'표어':/표어/,
+  '정책제안':/정책\s*(제안|공모|아이디어)|제안\s*공모|국민\s*제안/,'아이디어':/아이디어/,'AI':/(?:^|[^A-Za-z])AI(?![A-Za-z])|인공지능/i,
+  '생성형':/생성형|AIGC/i,'숏폼':/숏폼|숏\s*폼|쇼츠|릴스/,'이미지':/이미지|포스터/,'수기':/수기|체험담|사례\s*공모/,'웹소설':/웹\s*소설/,'홍보':/홍보/};
+// audience: 참가 대상에 관한 제외어 → 일반인도 참여 가능하면 적용하지 않음
+const BAN={
+  '대학생 한정':{audience:true,re:/대학\s*\(?원?\)?\s*생/},'고등학생':{audience:true,re:/고등학생|고교생|중고생|중·고/},
+  '청소년':{audience:true,re:/청소년|중학생/},'어린이':{audience:true,re:/어린이|초등학생|유아|유치원/},
+  '영상 편집(전문)':{re:/영상\s*(편집|제작)|단편\s*영화|영화제|다큐|UCC|영상\s*공모/i,not:/(?:^|[^A-Za-z])AI(?![A-Za-z])|생성형|숏폼|쇼츠|릴스/i},
+  '건축설계':{re:/건축|설계\s*공모|인테리어/},'순수미술':{re:/순수\s*미술|미술\s*(대전|대회)|회화|서예|수채화|유화|조각|판화|사생\s*대회|전시\s*작가/},
+  '오프라인 면접 필수':{re:/면접/,kw:'면접'}};
+const DEFAULTS=()=>({
+  likes:['슬로건','네이밍','캐치프레이즈','표어','정책제안','아이디어','AI','생성형','숏폼','이미지','수기','웹소설','홍보'].map(k=>({k,w:['아이디어','이미지','홍보'].includes(k)?1:2})),
+  bans:Object.keys(BAN).map(k=>({k,on:true})),
+  banMode:'hide',openOnly:false,smallOk:true,minPrize:0,unknownPrize:true,unknownTarget:true,sort:'score'});
+
+/* ───────── 저장소 ───────── */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let db={set:DEFAULTS(),marks:{},added:[],theme:''};
+function cleanSet(s){
+  const d=DEFAULTS(); if(!s||typeof s!=='object')return d;
+  const list=(a,f)=>Array.isArray(a)?a.filter(x=>x&&typeof x.k==='string'&&x.k.trim()).map(f):null;
+  return {
+    likes:list(s.likes,x=>({k:x.k,w:Math.min(3,Math.max(0,x.w|0))}))||d.likes,
+    bans:list(s.bans,x=>({k:x.k,on:!!x.on}))||d.bans,
+    banMode:s.banMode==='minus'?'minus':'hide',openOnly:!!s.openOnly,smallOk:s.smallOk!==false,minPrize:Number(s.minPrize)||0,
+    unknownPrize:s.unknownPrize!==false,unknownTarget:s.unknownTarget!==false,sort:['score','deadline','prize'].includes(s.sort)?s.sort:'score'};
+}
+function cleanMarks(m){
+  const out={}; if(m&&typeof m==='object')for(const[id,v]of Object.entries(m))
+    if(v&&['fav','done','ex'].includes(v.s)){const c=toContest(v.c);if(c)out[id]={s:v.s,t:Number(v.t)||0,c:{...c,id}}}
+  return out;
+}
+function load(){try{const r=JSON.parse(localStorage.getItem(KEY)||'null');if(r)db={set:cleanSet(r.set),marks:cleanMarks(r.marks),added:(Array.isArray(r.added)?r.added:[]).map(toContest).filter(Boolean),theme:r.theme||''}}catch(e){}}
+let warned=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){if(!warned){warned=true;toast('이 브라우저에 저장할 수 없어요. 창을 닫으면 기록이 사라집니다.')}}}
+
+/* ───────── 데이터 정규화 ───────── */
+function won(text){
+  const m=String(text||'').replace(/[,\s]/g,'').match(/\d[\d.억만천백십]*원/); if(!m)return null;
+  const small=p=>[...p.matchAll(/(\d+(?:\.\d+)?)([천백십]?)/g)].reduce((a,x)=>a+x[1]*({천:1e3,백:100,십:10}[x[2]]||1),0);
+  let r=m[0].slice(0,-1),v=0;
+  for(const[k,u]of[['억',1e8],['만',1e4]])if(r.includes(k)){const i=r.indexOf(k);v+=small(r.slice(0,i))*u;r=r.slice(i+1)}
+  return Math.round(v+small(r))||null;
+}
+const isoDate=t=>{const all=[...String(t||'').matchAll(/(20\d\d)\D{1,3}(\d{1,2})\D{1,3}(\d{1,2})/g)].map(m=>`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`).filter(d=>!isNaN(Date.parse(d)));return all};
+function hash(s){let a=5381,b=52711;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=a*33^c;b=b*31^c}return(a>>>0).toString(36)+(b>>>0).toString(36)}
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?String(u):'';
+function toContest(r){
+  if(!r||typeof r!=='object')return null;
+  const g=(...k)=>{for(const x of k)if(r[x]!=null&&r[x]!=='')return r[x];return''};
+  const title=String(g('title','제목','공모전명')).trim(); if(!title)return null;
+  const host=String(g('host','주최','주최사')), url=safeUrl(g('url','URL','링크'));
+  const period=isoDate(g('period','접수기간')), end=isoDate(g('deadline','마감일')).pop()||period[period.length-1]||null;
+  const prizeText=String(g('prizeText','prize','시상내역','상금')), f=g('fields','field','분야');
+  const num=v=>Number.isFinite(v)&&v>0?v:null;
+  return {id:String(g('id'))||'my-'+hash(url||title+'|'+host),source:String(g('source','출처'))||'직접 추가',title,host,
+    fields:(Array.isArray(f)?f:String(f).split(',')).map(x=>String(x).trim()).filter(Boolean),
+    start:isoDate(g('start'))[0]||(period.length>1?period[0]:null),deadline:end,deadlineEstimated:!!r.deadlineEstimated,
+    target:String(g('target','참가자격','응모대상','대상')),prizeText,
+    prizeTotal:num(r.prizeTotal)??(('prizeTotal'in r)?null:won(prizeText)),prizeFirst:num(r.prizeFirst),prizeIsCap:!!r.prizeIsCap,
+    fee:String(g('fee')),keywords:(Array.isArray(r.keywords)?r.keywords:[]).map(String),url,
+    alt:(Array.isArray(r.alt)?r.alt:[]).filter(a=>a&&a.id).map(a=>({id:String(a.id),source:String(a.source||''),url:safeUrl(a.url)}))};
+}
+
+/* ───────── 날짜(한국시간) ───────── */
+const todayISO=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+const diff=iso=>iso?Math.round((Date.parse(iso)-Date.parse(todayISO()))/864e5):null;
+const shift=n=>new Date(Date.parse(todayISO())+n*864e5).toISOString().slice(0,10);
+const md=iso=>iso?`${+iso.slice(5,7)}.${+iso.slice(8)}(${'일월화수목금토'[new Date(iso).getUTCDay()]})`:'';
+const man=v=>{const e=Math.floor(v/1e8),m=Math.round(v%1e8/1e4);return[e&&e+'억',m&&m.toLocaleString()+'만'].filter(Boolean).join(' ')+'원'};
+
+/* ───────── 추천 점수(0~100) ───────── */
+const litRe=k=>{const s=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return /^[A-Za-z0-9 ]+$/.test(k)?new RegExp(`(?:^|[^A-Za-z])${s}(?![A-Za-z])`,'i'):new RegExp(s.replace(/\s+/g,'\\s*'),'i')};
+const OPEN=/제한\s*없음|누구나|일반인|전\s*국민|대국민|국민\s*누구/;
+function eligibility(c){                                   // open | limited | unknown
+  if(OPEN.test(c.target))return'open';
+  if(/해당자|기타/.test(c.target)||!c.target)return /대국민|전\s*국민|누구나/.test(c.title)?'open':'unknown';
+  return'limited';
+}
+const GIFT=/기프티콘|상품권|쿠폰|경품|커피/;
+const amount=c=>c.prizeIsCap?(c.prizeFirst?c.prizeFirst*2:null):(c.prizeTotal||c.prizeFirst||null); // '1천만원 이하'처럼 구간만 있으면 1등 상금으로 보수적으로 추정
+const isSmall=c=>{const a=amount(c);return a!=null?a<=500000:GIFT.test(c.prizeText)};
+function banHits(c,el){
+  return db.set.bans.filter(b=>{
+    if(!b.on)return false; const r=BAN[b.k];
+    if(!r)return litRe(b.k).test([c.title,c.target,...(c.fields.length<4?c.fields:[])].join(' '));
+    if(r.audience)return el!=='open'&&r.re.test(c.title+' '+c.target);
+    if(r.not&&r.not.test(c.title))return false;
+    return r.re.test(c.title)||(r.kw&&c.keywords.includes(r.kw));
+  }).map(b=>b.k);
+}
+function evaluate(c){
+  const why=[['기본',5]],tags=[],el=eligibility(c),d=diff(c.deadline),a=amount(c);
+  let kw=0; const hits=[];
+  for(const{k,w}of db.set.likes){
+    if(!w)continue; const re=SYN[k]||litRe(k); let p=0;
+    if(re.test(c.title))p=w*11;                            // 제목에 있으면 만점
+    else if(re.test(c.fields.join(' '))&&c.fields.length<4)p=w*7; // 분야. 4개 이상이면 광고성 다중 등록이라 무시
+    else if(c.keywords.some(x=>x===k||re.test(x)))p=w*4;   // 공고 본문
+    if(p){kw+=p;hits.push([k,p])}
+  }
+  hits.sort((x,y)=>y[1]-x[1]);
+  if(hits.length)why.push(['키워드 '+hits.slice(0,4).map(h=>h[0]).join('·'),Math.min(50,kw)]);
+  hits.slice(0,4).forEach(h=>tags.push([h[0],'']));
+  const ep={open:20,unknown:8,limited:0}[el]; why.push([{open:'누구나 참여 가능',unknown:'참가 자격 미확인',limited:'참가 자격 제한'}[el],ep]);
+  if(el==='open')tags.push(['제한없음','']);
+  const pp=a==null?4:a>=1e7?15:a>=5e6?12:a>=3e6?10:a>=1e6?8:a>=3e5?5:3;
+  why.push([a==null?'상금 미확인':c.prizeIsCap?'상금(1등 기준 추정)':'상금 '+man(a),pp]);
+  if(a>=5e6)tags.push(['고액상금','']); else if(isSmall(c))tags.push(['소액·경품','plain']);
+  const notYet=c.start&&diff(c.start)>0;
+  const dp=d==null?5:d<0?0:d<3?3:notYet?6:d<7?7:d<=60?10:6;
+  why.push([d==null?'마감일 미확인':d<3?'준비 기간 부족':notYet?'접수 시작 전':'준비 기간',dp]);
+  if(c.fee==='유료'||/참가비\s*있음/.test(c.title)){why.push(['참가비 있음',-10]);tags.push(['참가비','warn'])}
+  const bans=banHits(c,el); if(bans.length)why.push(['제외 키워드 '+bans.join('·'),-40]);
+  const score=Math.max(0,Math.min(100,why.reduce((s,x)=>s+x[1],0)));
+  return{c,score,why,tags,el,d,a,bans,notYet};
+}
+
+/* ───────── 상태 ───────── */
+let server=[],updatedAt='',mode='loading',tab='rec',shown=PAGE,openWhy=new Set(),all=[];
+const markOf=c=>{for(const id of[c.id,...c.alt.map(a=>a.id)])if(db.marks[id])return{id,...db.marks[id]};return null};
+function sample(){                                          // 데이터가 없을 때만 보이는 가상의 예시
+  const S=(id,title,host,fields,a,b,target,prizeText,prizeTotal,prizeFirst,keywords,fee='')=>({id:'sample-'+id,source:'예시',title,host,fields,start:shift(a),deadline:shift(b),target,prizeText,prizeTotal,prizeFirst,keywords,fee,url:''});
+  return[
+    S(1,'[예시] 푸른시 도시 브랜드 슬로건 공모전','푸른시청',['네이밍/슬로건'],-10,12,'제한없음','총 300만원 · 1등 150만원',3e6,1.5e6,['슬로건']),
+    S(2,'[예시] 생성형 AI 숏폼 홍보 영상 공모전','한빛문화재단',['영상/UCC/사진'],-5,2,'누구나, 일반인, 외국인','총 1,000만원 · 1등 300만원',1e7,3e6,['AI','생성형','숏폼','홍보']),
+    S(3,'[예시] 생활 속 불편 개선 정책제안 아이디어 공모','늘봄구청',['기획/아이디어'],-3,25,'일반인','총 200만원 · 1등 100만원',2e6,1e6,['정책제안','아이디어']),
+    S(4,'[예시] 우리 동네 도서관 이용 수기 공모전','마루도서관',['문학/글/시나리오'],-7,6,'제한없음','문화상품권 5만원 10명',5e5,null,['수기']),
+    S(5,'[예시] 새 캐릭터 이름 짓기 이벤트','도담식품',['네이밍/슬로건'],-2,0,'제한없음','커피 기프티콘 30명',null,null,['네이밍']),
+    S(6,'[예시] 대학생 마케팅 아이디어 챌린지','가온기업',['광고/마케팅'],-1,30,'대학생','총 500만원',5e6,2e6,['아이디어']),
+    S(7,'[예시] 신인 웹소설 공모전','새벽스토리',['문학/글/시나리오'],5,45,'제한없음','총 3,000만원 · 1등 1,000만원',3e7,1e7,['웹소설'])
+  ].map(toContest);
+}
+function pool(){
+  const base=mode==='sample'&&!db.added.length?sample():mode==='sample'?[]:server;
+  const ids=new Set(),out=[];
+  for(const c of[...db.added,...base]){const k=[c.id,c.url,...c.alt.map(a=>a.id)].filter(Boolean);if(k.some(x=>ids.has(x)))continue;k.forEach(x=>ids.add(x));out.push(c)}
+  return out;
+}
+function passes(e){
+  const s=db.set;
+  if(e.d!=null&&e.d<0)return false;
+  if(s.openOnly&&!(e.el==='open'||(e.el==='unknown'&&s.unknownTarget)))return false;
+  if(!s.smallOk&&isSmall(e.c))return false;
+  if(s.minPrize&&(e.a==null?!s.unknownPrize:e.a<s.minPrize))return false;
+  return true;
+}
+function lists(){
+  all=pool().map(evaluate);
+  const byId=new Map(); all.forEach(e=>{byId.set(e.c.id,e);e.c.alt.forEach(a=>byId.set(a.id,e))});
+  const L={rec:[],fav:[],done:[],ex:[]};
+  for(const[id,m]of Object.entries(db.marks))L[m.s].push({...(byId.get(id)||evaluate(m.c)),markId:id}); // 목록에서 사라져도 저장본으로 표시
+  for(const e of all){
+    if(markOf(e.c)||(e.d!=null&&e.d<0))continue;
+    if(e.bans.length&&db.set.banMode==='hide')L.ex.push({...e,auto:true}); else if(passes(e))L.rec.push(e);
+  }
+  return L;
+}
+const SORT={score:(x,y)=>y.score-x.score||(x.d??999)-(y.d??999),
+  deadline:(x,y)=>rank(x.d)-rank(y.d)||y.score-x.score,prize:(x,y)=>(y.a??-1)-(x.a??-1)||y.score-x.score};
+const rank=d=>d==null?9e3:d<0?1e4-d:d;
+
+/* ───────── 화면 ───────── */
+const TABS=[['rec','추천 목록'],['fav','관심'],['done','참여 완료'],['ex','제외함']];
+function ddayHtml(e){
+  if(e.d==null)return'<span class="dday end">마감일 미확인</span>';
+  if(e.d<0)return'<span class="dday end">마감</span>';
+  return`<span class="dday${e.d<=3?' hot':''}">${e.d?'D-'+e.d:'D-DAY'}</span>`;
+}
+function prizeHtml(c){
+  if(c.prizeTotal&&!c.prizeIsCap)return`총 ${man(c.prizeTotal)}${c.prizeFirst&&c.prizeFirst!==c.prizeTotal?` · 1등 ${man(c.prizeFirst)}`:''}`;
+  return esc(c.prizeText)||(c.prizeFirst?`1등 ${man(c.prizeFirst)}`:'원문 확인');
+}
+function card(e){
+  const{c}=e,m=markOf(c),id=esc(c.id),w=openWhy.has(c.id);
+  const mk=(s,on,off)=>`<button data-mark="${s}" data-id="${id}" aria-pressed="${m?.s===s}">${m?.s===s?on:off}</button>`;
+  const links=[{source:c.source,url:c.url},...c.alt].filter(a=>a.url);
+  return`<article class="card">
+  <div class="top">${ddayHtml(e)}<span>${e.notYet?'접수 예정 · ':''}${esc(c.source)}</span><button class="score" data-why="${id}" aria-expanded="${w}" aria-label="추천 점수 ${e.score}점, 계산 근거 보기"><b>${e.score}</b>점</button></div>
+  ${w?`<ul class="why">${e.why.map(x=>`<li><span>${esc(x[0])}</span><span>${x[1]>0?'+':''}${x[1]}</span></li>`).join('')}</ul>`:''}
+  <h2>${esc(c.title)}</h2><p class="host">${esc(c.host)||'주최 미확인'}</p>
+  <dl><dt>상금</dt><dd class="prize">${prizeHtml(c)}</dd>
+  <dt>접수</dt><dd>${c.start?md(c.start)+' ~ ':''}${c.deadline?md(c.deadline)+(c.start?'':' 마감'):'원문 확인'}${c.deadlineEstimated?' (추정)':''}</dd>
+  <dt>대상</dt><dd>${esc(c.target)||'원문 확인'}</dd></dl>
+  <div class="tags">${e.bans.map(b=>`<span class="tag warn">제외: ${esc(b)}</span>`).join('')}${e.tags.map(t=>`<span class="tag ${t[1]}">#${esc(t[0])}</span>`).join('')}</div>
+  <div class="acts">${links.length?`<a class="btn" href="${esc(links[0].url)}" target="_blank" rel="noopener noreferrer">원문 보기</a>`:'<span class="btn" style="color:var(--sub)">링크 없음</span>'}<button class="btn main" data-prompt="${id}">프롬프트 복사</button></div>
+  <div class="marks">${mk('fav','★ 관심','☆ 관심')}${mk('done','✓ 참여 완료','참여 완료')}${mk('ex','되돌리기','제외')}</div></article>`;
+}
+function render(){
+  const L=lists(),s=db.set,q=$('#q').value.trim().toLowerCase();
+  $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}<small>${L[k].length}</small></button>`).join('');
+  $('#sort').value=s.sort;$('#minPrize').value=String(s.minPrize);
+  $('#openOnly').setAttribute('aria-pressed',s.openOnly);$('#smallOk').setAttribute('aria-pressed',s.smallOk);
+  for(const id of['minPrize','openOnly','smallOk'])$('#'+id).hidden=tab!=='rec';
+  const list=L[tab].filter(e=>!q||(e.c.title+' '+e.c.host).toLowerCase().includes(q)).sort(SORT[s.sort]);
+  if(tab==='ex')list.sort((x,y)=>!!x.auto-!!y.auto);
+  const upd=mode==='live'&&updatedAt?` · ${updatedAt.slice(5,10).replace('-','.')} ${updatedAt.slice(11,16)} 갱신`:'';
+  $('#notes').innerHTML=mode==='sample'&&!db.added.length?'<div class="note"><span>수집된 데이터를 찾지 못해 <b>가상의 예시</b>를 보여주고 있어요.</span><button data-open="dataDlg">JSON 불러오기</button></div>':'';
+  const auto=list.filter(e=>e.auto).length;
+  $('#count').textContent=mode==='loading'?'불러오는 중…':tab==='ex'&&list.length?`직접 제외 ${list.length-auto}개 · 키워드로 자동 제외 ${auto}개`:`${list.length}개${tab==='rec'?upd:''}`;
+  $('#grid').innerHTML=list.slice(0,shown).map(card).join('');
+  $('#more').hidden=list.length<=shown;$('#more').textContent=`${Math.min(PAGE,list.length-shown)}개 더 보기`;
+  if(!list.length&&mode!=='loading'){
+    const t=q?['검색 결과가 없어요','다른 단어로 찾아보세요.']:{rec:['조건에 맞는 공모전이 없어요','필터를 풀거나 제외 키워드를 줄여보세요.'],fav:['아직 관심 공모전이 없어요','카드의 ☆ 관심을 누르면 여기에 모입니다.'],done:['참여 완료한 공모전이 없어요','응모한 뒤 참여 완료를 누르면 기록이 남습니다.'],ex:['제외한 공모전이 없어요','제외를 누르거나 제외 키워드에 걸린 공모전이 여기에 모입니다.']}[tab];
+    $('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${t[0]}</b>${t[1]}${tab==='rec'&&!q?'<br><button class="btn" data-open="setDlg">기준 설정 열기</button>':''}</div>`;
+  }
+}
+function renderSet(){
+  const s=db.set;
+  $('#likes').innerHTML=s.likes.map((x,i)=>`<span class="chip ${x.w?'on':'off'}"><button data-like="${i}" aria-label="${esc(x.k)} 중요도 ${x.w}"><span class="nm">${esc(x.k)}</span>${x.w?`<span class="w">${'●'.repeat(x.w)}</span>`:''}</button>${SYN[x.k]?'':`<button class="x" data-dellike="${i}" aria-label="${esc(x.k)} 삭제">✕</button>`}</span>`).join('');
+  $('#bans').innerHTML=s.bans.map((x,i)=>`<span class="chip ${x.on?'no':'off'}"><button data-ban="${i}" aria-pressed="${x.on}"><span class="nm">${esc(x.k)}</span></button>${BAN[x.k]?'':`<button class="x" data-delban="${i}" aria-label="${esc(x.k)} 삭제">✕</button>`}</span>`).join('');
+  document.querySelectorAll('[name=banMode]').forEach(r=>r.checked=r.value===s.banMode);
+  $('#unknownPrize').checked=s.unknownPrize;$('#unknownTarget').checked=s.unknownTarget;
+}
+const change=()=>{save();renderSet();shown=PAGE;render()};
+const THEMES={'':'자동',light:'라이트',dark:'다크'};
+function theme(){if(db.theme)document.documentElement.dataset.theme=db.theme;else delete document.documentElement.dataset.theme;$('#themeBtn').textContent='◐ '+(THEMES[db.theme]||'자동');$('#themeBtn').setAttribute('aria-label','화면 모드: '+(THEMES[db.theme]||'자동'))}
+let tt;function toast(msg,undo){clearTimeout(tt);const t=$('#toast');t.innerHTML=`<span>${esc(msg)}</span>${undo?'<button>실행 취소</button>':''}`;t.hidden=false;if(undo)t.querySelector('button').onclick=()=>{undo();t.hidden=true};tt=setTimeout(()=>t.hidden=true,undo?5000:2600)}
+
+/* ───────── AI 프롬프트 ───────── */
+function prompt(e){
+  const c=e.c,txt=[c.title,...(c.fields.length<4?c.fields:[])].join(' '),h=[txt,...c.keywords].join(' ');
+  const has=(...k)=>k.some(x=>SYN[x].test(txt)), any=(...k)=>k.some(x=>SYN[x].test(h));
+  let role,task;
+  if(has('슬로건','캐치프레이즈','표어','네이밍')){
+    const nm=SYN['네이밍'].test(c.title)&&!SYN['슬로건'].test(c.title);
+    role=nm?'브랜드 네이밍 전문가':'공공·기업 슬로건 전문 카피라이터';
+    task=nm?`1. 주최 측이 이름에 담고 싶어 할 가치와 심사 포인트를 5줄 이내로 정리해 주세요.
+2. 서로 다른 방향 5가지(직관형, 합성어, 순우리말, 의인화, 이야기형)로 이름을 4개씩, 총 20개 만들어 주세요. 이름마다 뜻을 한 줄로 붙여 주세요.
+3. 그중 상위 3개를 골라 발음, 기억하기 쉬움, 확장성, 흔한 이름과 겹칠 위험을 비교해 주세요.
+4. 1순위 이름의 제출용 의미 설명을 200자 안팎으로 써 주세요.`:
+`1. 주최 측이 이번 공모로 얻으려는 것과 예상 심사 기준을 5줄 이내로 정리해 주세요.
+2. 서로 다른 방향 5가지(가치 제시, 행동 유도, 대구·운율, 반전, 감성)로 4개씩, 총 20개를 만들어 주세요. 공백 포함 15자 안팎으로, 소리 내어 읽었을 때 리듬이 살아야 합니다.
+3. '함께', '미래', '행복', '도약'처럼 흔한 단어에만 기댄 안은 버리고 이 주제에서만 나올 수 있는 표현으로 바꿔 주세요.
+4. 상위 3개를 골라 이유와 약점을 쓰고, 1순위 안의 제출용 설명을 200자 안팎으로 써 주세요.`;
+  }else if(has('수기','웹소설')){
+    const real=has('수기');
+    role=real?'수기·에세이 공모전 글쓰기 코치':'웹소설 기획자이자 공모전 심사 경험이 많은 편집자';
+    task=real?`1. 제 실제 경험을 끌어낼 질문 7개를 먼저 해 주세요. 제가 답하기 전에는 초안을 쓰지 말고, 겪지 않은 일을 지어내지 마세요.
+2. 답을 받으면 주제에 맞는 구성안 3가지를 장면 중심으로 제안해 주세요.
+3. 제가 고른 구성으로 제목 후보 5개와 첫 문단 3가지 버전을 써 주세요.`:
+`1. 이 공모전의 장르와 독자에 맞는 기획안 5개를 주세요. 각각 제목, 한 줄 소개, 주인공의 욕망과 결핍, 핵심 갈등, 차별점을 포함해 주세요.
+2. 가장 가능성 있는 1개를 골라 이유를 쓰고, 10화 분량의 회차별 흐름과 화마다 마지막에 남길 궁금증을 정리해 주세요.
+3. 1화 도입부를 1,000자 안팎으로 써 주세요.`;
+  }else if(any('숏폼','이미지','생성형')||/영상|콘텐츠|디자인|그림/.test(c.title)){
+    role='AI 콘텐츠 제작 디렉터';
+    task=`1. 주최 측 메시지를 한 문장으로 정리하고, 콘셉트 5개를 제안해 주세요. 각각 첫 2초(또는 첫눈)에 시선을 잡는 요소를 적어 주세요.
+2. 저 혼자 생성형 AI로 만들 수 있는지 난이도를 평가하고 1개를 추천해 주세요.
+3. 영상이면 30초 스토리보드(장면, 화면, 자막, 소리)를, 이미지면 구도와 문구를 구체적으로 써 주세요.
+4. 장면별로 이미지·영상 생성 AI에 바로 넣을 영어 프롬프트를 만들어 주세요. 실존 인물, 상표, 특정 작가의 화풍은 넣지 마세요.
+5. 작품 설명을 200자 안팎으로 써 주세요.`;
+  }else{
+    role='정책·아이디어 공모전 수상 경험이 많은 기획자';
+    task=`1. 주최 측이 풀고 싶어 하는 문제와 예상 심사 기준을 5줄 이내로 정리해 주세요.
+2. 서로 겹치지 않는 아이디어 10개를 한 줄씩 제안하고, 새로움·실현 가능성·효과를 5점 만점으로 매겨 주세요.
+3. 상위 2개를 현황과 문제 → 제안 내용 → 실행 방법 → 기대 효과 순서로 정리해 주세요. 이미 비슷한 제도나 서비스가 있을 가능성도 짚어 주세요.
+4. 1순위 아이디어의 제출용 제목 3개와 요약 300자를 써 주세요.`;
+  }
+  const L=(k,v)=>v?`- ${k}: ${v}\n`:'';
+  return`당신은 ${role}입니다. 아래 공모전에 낼 제 응모작의 아이디어와 초안을 도와주세요.
+
+[공모전 정보]
+${L('제목',c.title)}${L('주최',c.host)}${L('분야',c.fields.join(', '))}${L(c.start?'접수기간':'마감일',[c.start,c.deadline].filter(Boolean).join(' ~ '))}${L('참가 자격',c.target)}${L('시상',c.prizeText)}${L('공고에서 확인된 키워드',c.keywords.filter(k=>k!=='면접').join(', '))}${L('원문',c.url)}
+[공고문 붙여넣기]
+(여기에 공고 내용을 붙여넣으면 더 정확합니다. 비어 있으면 원문 링크를 열어 확인하고, 열 수 없으면 확인하지 못한 내용을 추측이라고 표시해 주세요.)
+
+[요청]
+${task}
+
+[지켜 주세요]
+- 공고에 없는 사실, 통계, 규정을 지어내지 마세요.
+- 글자 수, 제출 형식, AI 사용 허용 여부, 저작권 귀속처럼 응모 전에 제가 확인할 항목을 마지막에 체크리스트로 정리해 주세요.
+- 한국어로 답하고, 기존 수상작이나 널리 쓰이는 문구와 비슷할 수 있는 안은 표시해 주세요.`;
+}
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(e){}
+  const t=document.createElement('textarea');t.value=text;t.className='sr';document.body.append(t);t.select();
+  let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();return ok;
+}
+
+/* ───────── 가져오기·내보내기 ───────── */
+function importJson(text){
+  let r;try{r=JSON.parse(text)}catch(e){return toast('JSON 형식이 아니에요. 내용을 다시 확인해 주세요.')}
+  if(r&&r.app==='contestpick'){
+    const before=JSON.stringify(db),marks=cleanMarks(r.marks);
+    for(const[id,m]of Object.entries(marks))if(!db.marks[id]||db.marks[id].t<=m.t)db.marks[id]=m;
+    db.set=cleanSet(r.set);addContests(r.added||[]);change();
+    $('#dataDlg').close();return toast(`백업을 불러왔어요. 기록 ${Object.keys(marks).length}개`,()=>{db=JSON.parse(before);change()});
+  }
+  const rows=(Array.isArray(r)?r:r?.contests||[r]);const n=Array.isArray(rows)?addContests(rows):0;
+  if(!n)return toast('공모전을 찾지 못했어요. 제목이 들어 있는지 확인해 주세요.');
+  change();$('#paste').value='';$('#dataDlg').close();toast(`공모전 ${n}개를 추가했어요.`);
+}
+function addContests(rows){
+  const got=(Array.isArray(rows)?rows:[]).map(toContest).filter(Boolean),ids=new Set(got.map(c=>c.id));
+  db.added=[...db.added.filter(c=>!ids.has(c.id)),...got];return got.length;
+}
+$('#exportBtn').onclick=()=>{
+  const b=new Blob([JSON.stringify({app:'contestpick',version:1,exportedAt:new Date().toISOString(),set:db.set,marks:db.marks,added:db.added},null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`contestpick-backup-${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
+};
+$('#fileBtn').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)importJson(await f.text())};
+$('#pasteBtn').onclick=()=>$('#paste').value.trim()?importJson($('#paste').value):toast('붙여넣은 내용이 없어요.');
+$('#clearAdded').onclick=()=>{const old=db.added;if(!old.length)return toast('직접 추가한 공모전이 없어요.');db.added=[];change();toast(`${old.length}개를 지웠어요.`,()=>{db.added=old;change()})};
+
+/* ───────── 이벤트 ───────── */
+const findE=id=>all.find(e=>e.c.id===id)||(db.marks[id]&&evaluate(db.marks[id].c));
+document.addEventListener('click',async ev=>{
+  const b=ev.target.closest('button');if(ev.target.tagName==='DIALOG')return ev.target.close();if(!b)return;const D=b.dataset;
+  if('close'in D)b.closest('dialog').close();
+  else if(D.open){renderSet();$('#'+D.open).showModal()}
+  else if(D.tab){tab=D.tab;shown=PAGE;render();scrollTo(0,0)}
+  else if(D.why){openWhy.has(D.why)?openWhy.delete(D.why):openWhy.add(D.why);render();document.querySelector(`[data-why="${CSS.escape(D.why)}"]`)?.focus()}
+  else if(D.mark){
+    const e=findE(D.id),m=markOf(e.c),old={...db.marks},id=m?m.id:e.c.id;
+    if(m?.s===D.mark)delete db.marks[id];else db.marks[id]={s:D.mark,t:Date.now(),c:e.c};
+    save();render();
+    toast(m?.s===D.mark?'표시를 해제했어요.':{fav:'관심에 담았어요.',done:'참여 완료로 옮겼어요.',ex:'제외함으로 옮겼어요.'}[D.mark],()=>{db.marks=old;save();render()});
+  }
+  else if(D.prompt){const t=prompt(findE(D.prompt));if(await copy(t))toast('프롬프트를 복사했어요. AI 대화창에 붙여넣으세요.');else{$('#copyText').value=t;$('#copyDlg').showModal();$('#copyText').select()}}
+  else if(D.like){const x=db.set.likes[D.like];x.w=(x.w+1)%4;change()}
+  else if(D.dellike){db.set.likes.splice(D.dellike,1);change()}
+  else if(D.ban){const x=db.set.bans[D.ban];x.on=!x.on;change()}
+  else if(D.delban){db.set.bans.splice(D.delban,1);change()}
+});
+document.querySelectorAll('[data-add]').forEach(f=>f.onsubmit=ev=>{
+  ev.preventDefault();const i=f.querySelector('input'),k=i.value.trim(),L=db.set[f.dataset.add];if(!k)return;
+  if(L.some(x=>x.k===k))return toast('이미 있는 키워드예요.');
+  L.push(f.dataset.add==='likes'?{k,w:2}:{k,on:true});i.value='';change();
+});
+document.querySelectorAll('[name=banMode]').forEach(r=>r.onchange=()=>{db.set.banMode=r.value;change()});
+for(const k of['unknownPrize','unknownTarget'])$('#'+k).onchange=e=>{db.set[k]=e.target.checked;change()};
+for(const k of['openOnly','smallOk'])$('#'+k).onclick=()=>{db.set[k]=!db.set[k];change()};
+$('#sort').onchange=e=>{db.set.sort=e.target.value;change()};
+$('#minPrize').onchange=e=>{db.set.minPrize=+e.target.value;change()};
+$('#resetSet').onclick=()=>{const old=db.set;db.set=DEFAULTS();change();toast('처음 값으로 되돌렸어요.',()=>{db.set=old;change()})};
+$('#q').oninput=()=>{shown=PAGE;render()};
+$('#more').onclick=()=>{shown+=PAGE;render()};
+$('#themeBtn').onclick=()=>{const k=Object.keys(THEMES);db.theme=k[(k.indexOf(db.theme)+1)%3];save();theme()};
+
+/* ───────── 시작 ───────── */
+(async()=>{
+  load();theme();render();
+  try{
+    const r=await fetch(DATA_URL,{cache:'no-cache'});if(!r.ok)throw 0;
+    const j=await r.json();server=(Array.isArray(j)?j:j.contests).map(toContest).filter(Boolean);updatedAt=String(j.updatedAt||'');
+    mode=server.length?'live':'sample';
+  }catch(e){mode='sample'}
+  render();
+})();
+</script>
+</body>
+</html>
