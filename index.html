@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="color-scheme" content="light dark">
-<title>공모픽 · 내 맞춤 공모전</title>
+<title>Vetted · 내 맞춤 공모전</title>
+<meta name="application-name" content="Vetted">
+<meta name="apple-mobile-web-app-title" content="Vetted">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d5c4a'/%3E%3Cpath d='M9 17l5 5 10-12' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <script>
 try{const t=JSON.parse(localStorage.getItem('contestpick.v1')||'{}').theme;if(t)document.documentElement.dataset.theme=t}catch(e){}
@@ -13,15 +15,15 @@ try{const t=JSON.parse(localStorage.getItem('contestpick.v1')||'{}').theme;if(t)
 <style>
 :root{
   --bg:#f3f5f3;--card:#fff;--ink:#17201c;--sub:#56625c;--line:#dde3df;--soft:#eaefec;
-  --accent:#1d5c4a;--on-accent:#fff;--tint:#e0efe8;--red:#c62a1f;--red-bg:#fdeae7;--amber:#855400;--amber-bg:#fbf0d9;
+  --accent:#1d5c4a;--brand:#1B4332;--on-accent:#fff;--tint:#e0efe8;--red:#c62a1f;--red-bg:#fdeae7;--amber:#855400;--amber-bg:#fbf0d9;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){
   --bg:#101412;--card:#1a201d;--ink:#eaf0ec;--sub:#a0ada6;--line:#2c3530;--soft:#242c28;
-  --accent:#7fd1b2;--on-accent:#0c2219;--tint:#20392f;--red:#ff9a8e;--red-bg:#43201c;--amber:#f0c274;--amber-bg:#3a2e17;color-scheme:dark}}
+  --accent:#7fd1b2;--brand:#a9dcc6;--on-accent:#0c2219;--tint:#20392f;--red:#ff9a8e;--red-bg:#43201c;--amber:#f0c274;--amber-bg:#3a2e17;color-scheme:dark}}
 :root[data-theme=dark]{
   --bg:#101412;--card:#1a201d;--ink:#eaf0ec;--sub:#a0ada6;--line:#2c3530;--soft:#242c28;
-  --accent:#7fd1b2;--on-accent:#0c2219;--tint:#20392f;--red:#ff9a8e;--red-bg:#43201c;--amber:#f0c274;--amber-bg:#3a2e17;color-scheme:dark}
+  --accent:#7fd1b2;--brand:#a9dcc6;--on-accent:#0c2219;--tint:#20392f;--red:#ff9a8e;--red-bg:#43201c;--amber:#f0c274;--amber-bg:#3a2e17;color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body.locked>:not(#lock):not(#toast){display:none!important}
@@ -37,6 +39,8 @@ button{cursor:pointer;background:none;border:0;padding:0}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
 header .wrap{display:flex;align-items:center;gap:8px;padding-top:max(14px,env(safe-area-inset-top));padding-bottom:10px}
 h1{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 auto 0 0}
+.logo{color:var(--brand);font-weight:700!important;letter-spacing:-.035em!important}
+.logo i{font-style:normal;opacity:.45;margin-left:.02em}
 .hbtn{min-height:40px;padding:0 12px;border-radius:10px;font-weight:600;font-size:14px;color:var(--sub);white-space:nowrap}
 .hbtn:hover{background:var(--soft);color:var(--ink)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -122,14 +126,14 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 </head>
 <body class="locked">
 <div id="lock"><form id="lockForm" hidden>
-  <h1>공모픽</h1><p>비밀번호를 입력하세요.</p>
+  <h1 class="logo" lang="en">Vetted<i aria-hidden="true">.</i></h1><p>비밀번호를 입력하세요.</p>
   <input class="field" type="password" id="pw" aria-label="비밀번호" autocomplete="current-password" required>
   <label class="ck"><input type="checkbox" id="remember" checked> 이 기기에서 기억하기</label>
   <button class="btn main" id="unlockBtn">열기</button>
   <p id="lockMsg" role="alert"></p>
 </form><p id="lockWait">불러오는 중…</p></div>
 <header><div class="wrap">
-  <h1>공모픽</h1>
+  <h1 class="logo" lang="en">Vetted<i aria-hidden="true">.</i></h1>
   <button class="hbtn" id="themeBtn"></button>
   <button class="hbtn" data-open="dataDlg">데이터</button>
   <button class="hbtn" data-open="setDlg">기준 설정</button>
@@ -197,6 +201,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
 <script>
 'use strict';
 /* ───────── 기준값: 여기만 고치면 추천 방식이 바뀝니다 ───────── */
+// 저장 키는 예전 이름을 그대로 쓴다. 바꾸면 기존 기록이 사라진다.
 const KEY='contestpick.v1', DATA_URL='data/contests.json', ENC_URL='data/contests.enc.json', LOCK='contestpick.lock', PAGE=40;
 // 키워드별 동의어. 없는 키워드(직접 추가한 것)는 글자 그대로 찾습니다.
 const SYN={
@@ -520,7 +525,7 @@ function addContests(rows){
 }
 $('#exportBtn').onclick=()=>{
   const b=new Blob([JSON.stringify({app:'contestpick',version:1,exportedAt:new Date().toISOString(),set:db.set,marks:db.marks,added:db.added},null,1)],{type:'application/json'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`contestpick-backup-${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`vetted-backup-${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e4);
 };
 $('#fileBtn').onclick=()=>$('#file').click();
 $('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)importJson(await f.text())};
