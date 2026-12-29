@@ -40,7 +40,7 @@ TIMEOUT = 20
 RETRIES = 2
 MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
 KDF_ITER = 600_000     # 비밀번호 대입 공격을 느리게 만드는 반복 횟수
-DETAIL_VERSION = 3     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
+DETAIL_VERSION = 4     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
 # 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
@@ -198,11 +198,11 @@ def text_lines(el) -> list[str]:
 
 
 AI_WORD = r"(?:(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형|챗\s*GPT|Chat\s*GPT|미드저니)"
-AI_NO = (r"(?:금지|불가|제외|제한(?!\s*(?:없|이\s*없))|실격|탈락|취소|반려|불인정|무효|감점|안\s*됩|안\s*되|수\s*없|"
+AI_NO = (r"(?:보조\s*(?:용도|수단|도구)?\s*(?:로|으로)만|금지|불가|제외|제한(?!\s*(?:없|이\s*없))|실격|탈락|취소|반려|불인정|무효|감점|안\s*됩|안\s*되|수\s*없|"
          r"(?:허용|인정|허가|접수|심사)(?:하지|되지|하지는|되지는)\s*않|(?:사용|활용|이용)(?:하지|되지)\s*(?:않|마|말))")
 AI_YES = r"(?:(?<!불)가능|허용|무방|권장|환영|필수|자유|제한\s*(?:없|이\s*없)|수\s*있)"
 # '미표기 시 실격', '저작권 침해 시 취소'처럼 조건이 붙은 문장은 AI 사용 자체를 막는 것이 아니다.
-AI_IF = r"미\s*(?:표기|기재|명시|고지|제출|표시)|(?:밝히|명시|표기|기재|고지|표시|제출|공개)하?지\s*않|침해|표절|도용|허위"
+AI_IF = r"무단|(?:참여|참가|지원)\s*할?\s*수\s*없|미\s*(?:표기|기재|명시|고지|제출|표시)|(?:밝히|명시|표기|기재|고지|표시|제출|공개)하?지\s*않|침해|표절|도용|허위"
 
 
 def ai_policy(lines: list[str]) -> tuple[str, str]:
@@ -211,16 +211,21 @@ def ai_policy(lines: list[str]) -> tuple[str, str]:
     for line in lines:
         for part in re.split(r"(?<=[.;。])\s+|\s[■□※●○▶•·]\s", line):
             word = re.search(AI_WORD, part, re.I)
+            # 'AI 또는 PSD 원본'의 AI는 일러스트레이터 파일이다.
+            if word and re.search(r"PSD|EPS|전개도|일러스트레이터|벡터|\bPDF\b|파일\s*형식|원본\s*파일", part[max(0, word.start() - 25):word.end() + 25], re.I):
+                word = None
             if not word:
                 continue
             note = clean(part[max(0, word.start() - 15):word.start() + 55])
-            near = part[max(0, word.start() - 5):word.end() + 45]
+            near = part[max(0, word.start() - 5):word.end() + 60]
             near = re.split(r"실존|초상|타인|제3자", near)[0]   # 이 뒤의 금지는 AI가 아닌 다른 대상에 관한 것
             before = part[max(0, word.start() - 25):word.start()]
             if (re.search(AI_NO, near) or re.search(r"(?:금지|불가|제외)\s*[:(\-]", before)) and not re.search(AI_IF, near):
                 return "ban", note                     # 금지 문구가 하나라도 있으면 금지로 본다
             if re.search(AI_YES, near) and not verdict[0]:
                 verdict = ("ok", note)
+            elif not verdict[1]:
+                verdict = ("", note)                   # 언급은 있으나 판정하기 어려움: 문구만 보여준다
     return verdict
 
 
@@ -454,6 +459,9 @@ def parse_ck_detail(html: bytes | str) -> dict:
             if sib.name in ("h1", "h2"):
                 break
             body += text_lines(sib)
+    # 끝에 붙는 사이트 자체 안내(공유 문구·AI 해시태그)는 공고 내용이 아니다.
+    end = next((i for i, x in enumerate(body) if x.startswith("본 게시물은")), len(body))
+    body = body[:end]
     out["keywords"] = body_keywords(clean(" ".join(body)))
     out["ai"], out["aiNote"] = ai_policy(body)
     out["bodyLen"] = len(" ".join(body))
