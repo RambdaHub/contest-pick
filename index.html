@@ -332,7 +332,7 @@ function evaluate(c){
   const bans=banHits(c,el); if(bans.length)why.push(['제외 키워드 '+bans.join('·'),-40]);
   const score=Math.max(0,Math.min(100,why.reduce((s,x)=>s+x[1],0)));
   const ai=aiGroup(c);
-  if(c.ai==='ban')tags.push(['AI 제한','warn']);else if(c.ai==='ok')tags.push(['AI 허용','']);
+  if(c.ai==='ban'&&ai!=='only')tags.push(['AI 제한','warn']);else if(c.ai==='ok')tags.push(['AI 허용','']);
   return{c,score,why,tags,el,d,a,bans,notYet,ai};
 }
 
