@@ -1,21 +1,12 @@
 name: probe
 on: {push: {branches: [probe-sotong]}}
-permissions: {contents: read}
+permissions: {contents: read, models: read}
 jobs:
   p:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v7
-      - run: |
-          pip -q install requests beautifulsoup4 cryptography pytesseract pillow
-          sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-kor >/dev/null 2>&1
-          python - <<'PY'
-          import json, scraper as S
-          w=dict(S.SOURCES[0]); g=[u for u in w['urls']() if S.wevity_is_global(u)]; print(g)
-          w['urls']=lambda: g
-          for c in S.collect(w, {}, S.today()): print('ITEM', json.dumps(c, ensure_ascii=False))
-          k=S.SOURCES[-1]
-          try: S.collect(k, {}, S.today())
-          except S.SkipSource as e: print('SKIP', e)
-          PY
+      - env: {T: "${{ github.token }}"}
+        run: |
+          curl -sS -H "Authorization: Bearer $T" https://models.github.ai/catalog/models | python3 -c "import json,sys; [print('M',m['id'],m.get('rate_limit_tier')) for m in json.load(sys.stdin)]" | head -50 || true
+          for m in openai/gpt-4.1-mini openai/gpt-4o-mini; do echo "TRY $m"; curl -sS -i -m 60 -H "Authorization: Bearer $T" -H "Content-Type: application/json" https://models.github.ai/inference/chat/completions -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"한 문장으로 한국어 인사\"}]}" | head -c 1800; echo; done
