@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T13:13:52+09:00",
- "count": 140,
+ "updatedAt": "2026-12-29T13:29:00+09:00",
+ "count": 138,
  "contests": [
   {
    "id": "ck-202612090011",
@@ -1170,31 +1170,6 @@
    "bodyLen": 455
   },
   {
-   "id": "wv-112993",
-   "source": "위비티",
-   "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
-   "host": "(주)아캐인",
-   "fields": [
-    "영상/UCC/사진"
-   ],
-   "start": null,
-   "deadline": "2027-01-10",
-   "deadlineEstimated": true,
-   "target": "",
-   "prizeText": "",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993",
-   "alt": [],
-   "detailed": 0,
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 0
-  },
-  {
    "id": "wv-113052",
    "source": "위비티",
    "title": "2026 괴산축제 상징물 디자인 공모전​",
@@ -1245,31 +1220,6 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 1003
-  },
-  {
-   "id": "ck-202612220026",
-   "source": "콘테스트코리아",
-   "title": "VIVID RE:PLAY 2.5 AI 영상 공모전",
-   "host": "(주)아캐인 (ARKAIN)",
-   "fields": [
-    "사진·영상·영화제"
-   ],
-   "start": "2026-12-21",
-   "deadline": "2027-01-11",
-   "deadlineEstimated": false,
-   "target": "중학생, 고등학생, 대학생, 대학원생, 일반인, 해당자",
-   "prizeText": "",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026",
-   "alt": [],
-   "detailed": 0,
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 0
   },
   {
    "id": "wv-112965",
@@ -1354,7 +1304,18 @@
     "숏폼"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113058",
-   "alt": [],
+   "alt": [
+    {
+     "id": "wv-112993",
+     "source": "위비티",
+     "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993"
+    },
+    {
+     "id": "ck-202612220026",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026"
+    }
+   ],
    "detailed": 4,
    "ai": "ok",
    "aiNote": "성 툴로 영상 제작 (외부 AI 툴은 보조로 사용 가능)",
