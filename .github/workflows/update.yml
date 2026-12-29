@@ -1,12 +1,38 @@
 name: probe
 on: {push: {branches: [probe-sotong]}}
-permissions: {contents: read, models: read}
+permissions: {contents: read}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 25
     steps:
-      - env: {T: "${{ github.token }}"}
+      - uses: actions/checkout@v7
+      - env: {KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
         run: |
-          curl -sS -H "Authorization: Bearer $T" https://models.github.ai/catalog/models | python3 -c "import json,sys; [print('M',m['id'],m.get('rate_limit_tier')) for m in json.load(sys.stdin)]" | head -50 || true
-          for m in openai/gpt-4.1-mini openai/gpt-4o-mini; do echo "TRY $m"; curl -sS -i -m 60 -H "Authorization: Bearer $T" -H "Content-Type: application/json" https://models.github.ai/inference/chat/completions -d "{\"model\":\"$m\",\"messages\":[{\"role\":\"user\",\"content\":\"한 문장으로 한국어 인사\"}]}" | head -c 1800; echo; done
+          pip -q install requests beautifulsoup4 cryptography pytesseract pillow
+          sudo apt-get -qq install -y tesseract-ocr tesseract-ocr-kor >/dev/null 2>&1
+          python - <<'PY'
+          import json, re, scraper as S
+          out=[]; last=[]
+          A=S.analyze
+          def an(lines, ocr=(), *a, **k):
+              last[:]=[list(lines), list(ocr or [])]; return A(lines, ocr, *a, **k)
+          S.analyze=an
+          f=S.Fetcher(S.KAGGLE, S.kaggle_auth())
+          for u in S.kaggle_list_urls():
+              r=json.loads(f.get(u)); r=r if isinstance(r,list) else r.get('competitions')
+              for x in r: out.append(dict(kaggle={k:v for k,v in x.items() if isinstance(v,(str,int,float,bool))}, tags=[t.get('name') or t.get('nameNullable') for t in x.get('tags') or []]))
+          U=S.Fetcher.get
+          for s in S.SOURCES[:3]:
+              P=s['detail']
+              def d(*a, _P=P, **k):
+                  r=_P(*a, **k); out.append(dict(src=s['name'], lines=r.get('_lines'), tasks=None)); return r
+              s['detail']=d
+              n=len(out)
+              try: items=S.collect(s, {}, S.today())
+              except Exception as e: print('ERR', s['name'], e); items=[]
+              out.append(dict(items=items, src=s['name']))
+          json.dump(out, open('dump.json','w'), ensure_ascii=False)
+          PY
+      - uses: actions/upload-artifact@v4
+        with: {name: dump, path: dump.json, retention-days: 1}
