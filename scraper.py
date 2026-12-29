@@ -17,6 +17,7 @@ import argparse
 import base64
 import difflib
 import hashlib
+import io
 import json
 import logging
 import os
@@ -40,7 +41,8 @@ TIMEOUT = 20
 RETRIES = 2
 MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
 KDF_ITER = 600_000     # 비밀번호 대입 공격을 느리게 만드는 반복 횟수
-DETAIL_VERSION = 4     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
+OCR_LIMIT = 25         # 사이트별 하루 포스터 문자 인식 상한
+DETAIL_VERSION = 5     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
 # 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
@@ -194,6 +196,7 @@ def new_item(**kw) -> dict:
         id="", source="", title="", host="", fields=[], start=None, deadline=None,
         deadlineEstimated=True, target="", prizeText="", prizeTotal=None, prizeFirst=None,
         prizeIsCap=False, fee="", keywords=[], url="", alt=[], detailed=0,
+        tasks=[], onsite=False, ocr=False,    # 본문에서 읽은 할 일 / 현장·활동형 여부 / 포스터를 읽었는지
         ai="", aiNote="", bodyLen=0,         # ai: ban(금지·제한) | ok(허용 명시) | ""(언급 없음)
     )
     base.update(kw)
@@ -238,6 +241,70 @@ def ai_policy(lines: list[str]) -> tuple[str, str]:
             elif not verdict[1]:
                 verdict = ("", note)                   # 언급은 있으나 판정하기 어려움: 문구만 보여준다
     return verdict
+
+
+# 응모자가 실제로 만들어 내는 것. '작업 낱말 + 제출·작성 같은 행동'이 함께 있을 때만 인정한다.
+TASKS = {
+    "오류 찾기·제보": r"오류|불편\s*사항|개선\s*(?:사항|의견|제안)|문제점",
+    "의견·아이디어": r"아이디어|제안서|정책\s*제안|의견|비법|기획서|기획안",
+    "문구·이름": r"슬로건|네이밍|명칭|문구|문안|표어|캐치프레이즈|[삼사오육]행시|한\s*줄",
+    "글쓰기": r"수기|에세이|수필|후기|사연|스토리|시나리오|소설|동화|원고|기고문|보고서",
+    "이미지·디자인": r"디자인|로고|포스터|캐릭터|일러스트|웹툰|이모티콘|카드\s*뉴스|이미지",
+    "영상": r"숏폼|영상|UCC|릴스|쇼츠",
+    "음악": r"작곡|음원|노래|CM\s*송|가사",
+    "퀴즈·설문": r"퀴즈|설문|투표",
+    "데이터·개발": r"데이터\s*분석|웹\s*서비스|앱\s*개발|프로그램\s*개발|프로토타입|챗봇",
+}
+DO = r"(?:제출|작성|제작|응모|공모|접수|보내|제보|출품|업로드|창작|개발|찾아|찾기|신고|알려|남겨|참여)"
+LABEL = r"(?:공모|응모|참여|모집|제출|과제)\s*(?:분야|내용|주제|방법|부문|작품|과제|물)"
+ONSITE = (r"오디션|현장\s*(?:참여|참석|심사|경연|평가)|대면\s*(?:심사|평가|회의|면접|활동)|면접|발대식|오프라인\s*(?:활동|모임|참석|교육)|"
+          r"정기\s*(?:회의|모임)|활동\s*기간|활동비|월\s*\d+\s*회|실물\s*(?:제출|작품)|원화|직접\s*(?:촬영|그린|방문)|경연")
+
+
+def find_tasks(lines: list[str]) -> list[str]:
+    out = []
+    for name, word in TASKS.items():
+        near = re.compile(rf"(?:{word}).{{0,30}}{DO}|{LABEL}.{{0,40}}(?:{word})", re.I)
+        if any(near.search(x) for x in lines):
+            out.append(name)
+    return out
+
+
+def analyze(lines: list[str], ocr_lines: list[str] | None = None) -> dict:
+    """공고 본문(+포스터에서 읽은 글자)을 분석한다. 본문 자체는 결과에 넣지 않는다."""
+    if ocr_lines:
+        # 문자 인식 결과는 띄어쓰기가 들쭉날쭉하므로 붙여 쓴 줄도 함께 검사한다.
+        fixed = [re.sub(r"(?<![A-Za-z])A[lI1|](?![A-Za-z])", "AI", x) for x in ocr_lines]
+        lines = lines + fixed + [re.sub(r"\s", "", x) for x in fixed]
+    text = clean(" ".join(lines))
+    ai, note = ai_policy(lines)
+    return dict(keywords=body_keywords(text), fee=body_fee(text), ai=ai, aiNote=note, bodyLen=len(text),
+                tasks=find_tasks(lines), onsite=bool(re.search(ONSITE, text)), ocr=bool(ocr_lines))
+
+
+def read_poster(data: bytes) -> list[str]:
+    """포스터 이미지의 글자를 읽는다. 문자 인식 도구가 없으면 빈 목록."""
+    try:
+        import pytesseract
+        from PIL import Image, ImageOps
+        img = ImageOps.grayscale(Image.open(io.BytesIO(data)))
+        scale = min(3.0, max(1.0, 2200 / img.width))
+        if img.width * img.height * scale ** 2 > 40_000_000:
+            scale = (40_000_000 / (img.width * img.height)) ** 0.5
+        img = img.resize((int(img.width * scale), int(img.height * scale)))
+        text = pytesseract.image_to_string(img, lang="kor+eng", config="--psm 11", timeout=60)
+    except Exception as e:
+        log.warning("포스터 읽기 실패: %s", type(e).__name__)
+        return []
+    lines = [clean(x) for x in text.splitlines()]
+    return [x for x in lines if len(re.findall(r"[가-힣A-Za-z]", x)) >= 3]
+
+
+def poster_urls(box, page_url: str) -> list[str]:
+    if box is None:
+        return []
+    urls = [urljoin(page_url, i.get("src") or i.get("data-src") or "") for i in box.find_all("img")]
+    return [u for u in dict.fromkeys(urls) if u.startswith("http") and not re.search(r"\.(?:gif|svg)(?:$|\?)|icon|btn", u)][:2]
 
 
 def body_fee(text: str) -> str:
@@ -358,10 +425,7 @@ def parse_wevity_detail(html: bytes | str) -> dict:
     if gift := re.search(r"기프티콘|상품권|커피\s*쿠폰|모바일\s*쿠폰", body):
         text.append(gift[0])
     out["prizeText"] = " · ".join(x for x in text if x)
-    out["keywords"] = body_keywords(body)
-    out["ai"], out["aiNote"] = ai_policy(lines)
-    out["bodyLen"] = len(body)
-    out["fee"] = body_fee(body)
+    out["_lines"], out["_images"] = lines, poster_urls(box, WEVITY)
     return out
 
 
@@ -473,10 +537,8 @@ def parse_ck_detail(html: bytes | str) -> dict:
     # 끝에 붙는 사이트 자체 안내(공유 문구·AI 해시태그)는 공고 내용이 아니다.
     end = next((i for i, x in enumerate(body) if x.startswith("본 게시물은")), len(body))
     body = body[:end]
-    out["keywords"] = body_keywords(clean(" ".join(body)))
-    out["ai"], out["aiNote"] = ai_policy(body)
-    out["bodyLen"] = len(" ".join(body))
-    out["fee"] = out.get("fee") or body_fee(" ".join(body))
+    poster = soup.find("img", alt=clean(soup.h1.get_text(" "))) if soup.h1 else None
+    out["_lines"], out["_images"] = body, poster_urls(poster.parent if poster else None, CK)
     return out
 
 
@@ -511,8 +573,6 @@ def parse_sotong_list(html: bytes | str, base_day: date) -> list[dict]:
         if m := re.match(r"【([^】]+)】\s*(.+)", title):
             host, title = clean(m[1]), m[2]
         title = re.sub(r"\s*(?:개최|실시)?\s*(?:공고|안내|알림)$", "", title)
-        if re.search(RECRUIT, title) and not re.search(r"공모", title):
-            continue
         org = a.select_one(".ac_instt")
         bbs_id = parse_qs(urlparse(a["href"]).query)["bbs_id"][0]
         items.append(new_item(
@@ -523,17 +583,20 @@ def parse_sotong_list(html: bytes | str, base_day: date) -> list[dict]:
     return items
 
 
+def is_simple_task(c: dict) -> bool:
+    """'모집' 글은 온라인으로 결과물만 내면 되는 것만 남긴다(예: 누리집 오류 제보)."""
+    if not re.search(RECRUIT, c["title"]) or "공모" in c["title"]:
+        return True
+    return bool(c["tasks"]) and not c["onsite"]
+
+
 def parse_sotong_detail(html: bytes | str) -> dict:
     box = soup_of(html).select_one(".editor-content")
     if box is None:
         raise ParseError("소통24 상세: 본문을 찾지 못함")
-    has_image = box.find("img") is not None
     lines = text_lines(box)
     body = clean(" ".join(lines))
-    out = dict(keywords=body_keywords(body), fee=body_fee(body), bodyLen=len(body))
-    if has_image and len(body) < 200:                  # 공고 내용이 포스터 이미지에만 있음
-        out["bodyLen"] = 0
-    out["ai"], out["aiNote"] = ai_policy(lines)
+    out = dict(_lines=lines, _images=poster_urls(box, SOTONG))
     if m := re.search(r"(?:참가|응모|참여|공모|지원|신청)\s*(?:자격|대상)\s*\)?\s*[:：]?\s*([^\n■□※○●▶❍]{2,60})", "\n".join(lines)):
         out["target"] = clean(m[1])
     if m := re.search(r"총\s*상금[^0-9]{0,12}(\d[\d,.\s억천백십만]*원)", body):
@@ -549,11 +612,11 @@ SOURCES = [
     dict(name="콘테스트코리아", base=CK, urls=ck_list_urls, parse=parse_ck_list, detail=parse_ck_detail),
     # 진행 중인 공모가 한두 건뿐인 날도 있어 최소 건수를 두지 않는다(목록이 비면 해석 단계에서 실패 처리).
     dict(name="소통24", base=SOTONG, urls=sotong_list_urls, parse=parse_sotong_list, detail=parse_sotong_detail,
-         detail_url=lambda c: sotong_url(c["id"][3:], "epilogueNewView"), min=0),
+         detail_url=lambda c: sotong_url(c["id"][3:], "epilogueNewView"), min=0, keep=is_simple_task),
 ]
 DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
                "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed",
-               "ai", "aiNote", "bodyLen")
+               "ai", "aiNote", "bodyLen", "tasks", "onsite", "ocr")
 
 
 def is_open(c: dict, day: date) -> bool:
@@ -597,11 +660,25 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
                 continue
         todo.append(c)                                 # 새 글이거나 마감이 연장된 글
     todo.sort(key=lambda c: c["deadline"])
-    fails = 0
+    fails = posters = 0
     for c in todo[:MAX_DETAILS]:
         try:
             # 위비티의 gbn=view는 조회수 처리 후 gbn=viewok로 이동하므로 최종 주소를 바로 연다.
-            c.update(src["detail"](f.get(src["detail_url"](c) if "detail_url" in src else c["url"].replace("gbn=view&", "gbn=viewok&"))))
+            info = src["detail"](f.get(
+                src["detail_url"](c) if "detail_url" in src else c["url"].replace("gbn=view&", "gbn=viewok&")))
+            lines, images, ocr_lines = info.pop("_lines"), info.pop("_images"), []
+            if len(" ".join(lines)) < 250 and posters < OCR_LIMIT:      # 내용이 포스터에만 있는 공고
+                for url in images:
+                    if urlparse(url).netloc.removeprefix("www.") != urlparse(src["base"]).netloc.removeprefix("www."):
+                        continue                       # robots.txt를 확인한 사이트의 이미지만 받는다
+                    posters += 1
+                    try:
+                        ocr_lines += read_poster(f.get(url))
+                    except Exception as e:
+                        log.warning("[%s] 포스터를 받지 못함: %s", src["name"], type(e).__name__)
+            found_in_body = analyze(lines, ocr_lines)
+            info["fee"] = info.get("fee") or found_in_body.pop("fee")
+            c.update({**found_in_body, **info})
             c["detailed"] = DETAIL_VERSION
             fails = 0
         except Exception as e:
@@ -610,8 +687,8 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
             if isinstance(e, PermissionError) or fails >= 5:
                 log.warning("[%s] 상세 수집을 멈추고 목록 정보만 사용", src["name"])
                 break
-    log.info("[%s] 목록 %d건, 새로 확인할 상세 %d건", src["name"], len(found), len(todo))
-    return list(found.values())
+    log.info("[%s] 목록 %d건, 새로 확인할 상세 %d건, 포스터 %d장", src["name"], len(found), len(todo), posters)
+    return [c for c in found.values() if src.get("keep", lambda _: True)(c)]
 
 
 def similar(a: dict, b: dict) -> bool:
@@ -649,6 +726,7 @@ def dedupe(items: list[dict]) -> list[dict]:
                 twin["fee"] = "유료"
             if c["ai"] == "ban" or not twin["ai"]:     # 한쪽 공고에라도 금지 문구가 있으면 금지
                 twin["ai"], twin["aiNote"] = c["ai"] or twin["ai"], c["aiNote"] or twin["aiNote"]
+            twin["tasks"] = list(dict.fromkeys(twin["tasks"] + c["tasks"]))
             twin["bodyLen"] = max(twin["bodyLen"], c["bodyLen"])
             twin["keywords"] = list(dict.fromkeys(twin["keywords"] + c["keywords"]))
         for k in keys:

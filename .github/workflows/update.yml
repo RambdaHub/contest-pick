@@ -23,7 +23,10 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
-      - run: pip install "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "cryptography>=43"
+      - run: pip install "requests>=2.31,<3" "beautifulsoup4>=4.12,<5" "cryptography>=43" "pytesseract>=0.3.10" "pillow>=10"
+      - name: 포스터 문자 인식 도구 설치
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-kor
+        continue-on-error: true
 
       - name: 공모전 수집
         run: python scraper.py
