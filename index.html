@@ -63,7 +63,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 auto 0 0}
 .hint{color:var(--sub);font-size:13.5px;margin:0 0 10px}
 .count{color:var(--sub);font-size:13px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding-bottom:24px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
 .dday{font-weight:800;font-size:14px;padding:3px 9px;border-radius:8px;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dday.hot{background:var(--red);color:var(--card)}
@@ -121,6 +121,11 @@ dialog::backdrop{background:rgb(0 0 0/.5)}
 label.ck{display:flex;gap:10px;align-items:center;min-height:42px}
 label.ck input{width:19px;height:19px;accent-color:var(--accent);flex:none}
 textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:11px 12px;font-size:16px;line-height:1.5;resize:vertical;margin-bottom:8px;display:block}
+.tip{position:absolute;z-index:15;box-sizing:border-box;width:max-content;max-width:min(320px,calc(100vw - 24px));background:var(--card);color:var(--ink);border:1px solid var(--accent);border-radius:14px;padding:11px 14px;font-size:14px;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 8px 28px rgb(0 0 0/.22);animation:pop .16s ease-out}
+.tip p{margin:0}.tip p+p{margin-top:3px;color:var(--sub)}.tip p:first-child{font-weight:700}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+@media (prefers-reduced-motion:reduce){.tip{animation:none}}
+.card h2 button{all:unset;cursor:pointer}.card h2 button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:11px 16px;font-size:14px;font-weight:600;display:flex;gap:14px;align-items:center;z-index:20;width:max-content;max-width:calc(100% - 32px)}
 .toast button{text-decoration:underline;text-underline-offset:3px;font-weight:800;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -278,6 +283,8 @@ function toContest(r){
     target:String(g('target','참가자격','응모대상','대상')),prizeText,
     prizeTotal:num(r.prizeTotal)??(('prizeTotal'in r)?null:won(prizeText)),prizeFirst:num(r.prizeFirst),prizeIsCap:!!r.prizeIsCap,
     fee:String(g('fee')),ai:['ban','ok'].includes(r.ai)?r.ai:'',aiNote:String(r.aiNote||''),bodyLen:Number(r.bodyLen)||0,tasks:(Array.isArray(r.tasks)?r.tasks:[]).map(String),onsite:!!r.onsite,ocr:!!r.ocr,
+    brief:(Array.isArray(r.brief)?r.brief:[]).filter(x=>typeof x==='string'&&x).slice(0,4).map(x=>x.slice(0,160)),
+    entry_at:/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(r.entry_at)?String(r.entry_at):'',
     region:r.region==='global'?'global':'domestic',currency:/^[A-Z]{3}$/.test(r.currency)?r.currency:'KRW',prize_usd:num(r.prize_usd),
     eligibility_note:String(r.eligibility_note||''),lang:r.lang==='en'?'en':'ko',deadline_at:/^\d{4}-\d\d-\d\dT\d\d:\d\d/.test(r.deadline_at)?String(r.deadline_at):'',
     keywords:(Array.isArray(r.keywords)?r.keywords:[]).map(String),url,
@@ -462,12 +469,12 @@ function card(e){
   const{c}=e,m=markOf(c),id=esc(c.id),w=openWhy.has(c.id);
   const mk=(s,on,off)=>`<button data-mark="${s}" data-id="${id}" aria-pressed="${m?.s===s}">${m?.s===s?on:off}</button>`;
   const links=[{source:c.source,url:c.url},...c.alt].filter(a=>a.url);
-  return`<article class="card">
+  return`<article class="card" data-card="${id}">
   <div class="top">${ddayHtml(e)}${c.region==='global'?'<span class="badge">해외</span>':''}<span>${e.notYet?'접수 예정 · ':''}${esc(c.source)}</span><button class="score" data-why="${id}" aria-expanded="${w}" aria-label="추천 점수 ${e.score}점, 계산 근거 보기"><b>${e.score}</b>점</button></div>
   ${w?`<ul class="why">${e.why.map(x=>`<li><span>${esc(x[0])}</span><span>${x[1]>0?'+':''}${x[1]}</span></li>`).join('')}</ul>`:''}
-  <h2>${esc(c.title)}</h2><p class="host">${esc(c.host)||'주최 미확인'}</p>
+  <h2><button data-brief="${id}" aria-label="${esc(c.title)}, 무엇을 내는 공모인지 보기">${esc(c.title)}</button></h2><p class="host">${esc(c.host)||'주최 미확인'}</p>
   <dl><dt>상금</dt><dd class="prize">${prizeHtml(c)}</dd>
-  <dt>접수</dt><dd>${c.start?md(c.start)+' ~ ':''}${c.deadline?md(c.deadline)+(c.start?'':' 마감'):'원문 확인'}${c.deadline_at?' '+c.deadline_at.slice(11,16)+' (한국시간)':''}${c.deadlineEstimated?' (추정)':''}</dd>
+  <dt>접수</dt><dd>${c.start?md(c.start)+' ~ ':''}${c.deadline?md(c.deadline)+(c.start?'':' 마감'):'원문 확인'}${c.deadline_at?' '+c.deadline_at.slice(11,16)+' (한국시간)':''}${c.entry_at?(new Date(c.entry_at)<new Date()?'<br>참가 신청 마감됨':`<br>참가 신청은 ${md(c.entry_at.slice(0,10))} ${c.entry_at.slice(11,16)}까지`):''}${c.deadlineEstimated?' (추정)':''}</dd>
   <dt>대상</dt><dd>${esc(c.target)||'원문 확인'}</dd>${c.region==='global'?`<dt>국가</dt><dd>${esc(c.eligibility_note)||'참가 가능 국가 확인 필요'}</dd>`:''}${tab==='ai'&&e.ai==='can'&&c.tasks.length?`<dt>작업</dt><dd>${esc(c.tasks.slice(0,3).join(', '))}</dd>`:''}${aiText(c,e.ai)?`<dt>AI</dt><dd>${esc(aiText(c,e.ai))}</dd>`:''}</dl>
   <div class="tags">${e.bans.map(b=>`<span class="tag warn">제외: ${esc(b)}</span>`).join('')}${e.tags.map(t=>`<span class="tag ${t[1]}">#${esc(t[0])}</span>`).join('')}</div>
   <div class="acts">${links.length?`<a class="btn" href="${esc(links[0].url)}" target="_blank" rel="noopener noreferrer">원문 보기</a>`:'<span class="btn" style="color:var(--sub)">링크 없음</span>'}<button class="btn main" data-prompt="${id}">프롬프트 복사</button></div>
@@ -607,6 +614,29 @@ $('#clearAdded').onclick=()=>{const old=db.added;if(!old.length)return toast('�
 
 /* ───────── 이벤트 ───────── */
 const findE=id=>all.find(e=>e.c.id===id)||(db.marks[id]&&evaluate(db.marks[id].c));
+// 카드를 누르면 그 자리에서 뜨는 설명. 크기는 글 길이에 맞춰진다.
+let tip=null;
+function closeTip(){tip?.remove();tip=null}
+function openTip(id,x,y){
+  const again=tip?.dataset.id===id;closeTip();if(again)return;
+  const c=findE(id)?.c;if(!c)return;
+  tip=document.createElement('div');tip.className='tip';tip.dataset.id=id;tip.setAttribute('role','status');
+  tip.innerHTML=(c.brief.length?c.brief:['무엇을 내는지 아직 정리된 설명이 없어요. 원문을 확인하세요.']).map(t=>`<p>${esc(t)}</p>`).join('');
+  document.body.append(tip);
+  const w=tip.offsetWidth,h=tip.offsetHeight,W=document.documentElement.clientWidth;
+  const left=Math.min(Math.max(12,x-w/2),W-w-12),up=y+h+24>innerHeight&&y-h-12>0,top=up?y-h-12:y+12;
+  tip.style.left=left+scrollX+'px';tip.style.top=top+scrollY+'px';
+  tip.style.transformOrigin=`${x-left}px ${up?h+12:-12}px`; // 누른 지점에서 커지며 나온다
+}
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeTip()});
+document.addEventListener('click',ev=>{
+  if(tip?.contains(ev.target))return closeTip();
+  const card=ev.target.closest('.card'),b=ev.target.closest('a,button');
+  if(!card||(b&&!('brief'in b.dataset)))return closeTip();
+  if(String(getSelection()))return;                         // 글자를 선택하는 중이면 띄우지 않는다
+  const r=ev.target.getBoundingClientRect(),key=!ev.detail;  // 키보드로 누르면 제목 아래에 띄운다
+  openTip(card.dataset.card,key?r.left+r.width/2:ev.clientX,key?r.bottom:ev.clientY);
+});
 document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(ev.target.tagName==='DIALOG')return ev.target.close();if(!b)return;const D=b.dataset;
   if('close'in D)b.closest('dialog').close();

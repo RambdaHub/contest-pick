@@ -45,7 +45,7 @@ RETRIES = 2
 MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
 KDF_ITER = 600_000     # 비밀번호 대입 공격을 느리게 만드는 반복 횟수
 OCR_LIMIT = 25         # 사이트별 하루 포스터 문자 인식 상한
-DETAIL_VERSION = 6     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
+DETAIL_VERSION = 7     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
 # 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
@@ -304,6 +304,8 @@ def new_item(**kw) -> dict:
         prize_usd=None,                      # 외화 상금의 달러 환산값. prizeTotal은 항상 원화만 넣는다
         eligibility_note="", lang="ko",      # 참가 국가 요약 / 공고 언어(ko·en)
         deadline_at="",                      # 마감 시각을 아는 경우의 한국시간(ISO). deadline과 같은 날
+        entry_at="",                         # 참가 신청 마감이 따로 있을 때의 한국시간(Kaggle)
+        brief=[],                            # 카드 설명: 무엇을 내는지, 주제, 형식
         ai="", aiNote="", bodyLen=0,         # ai: ban(금지·제한) | ok(허용 명시) | ""(언급 없음)
     )
     base.update(kw)
@@ -402,6 +404,138 @@ def analyze(lines: list[str], ocr_lines: list[str] | None = None) -> dict:
     return dict(keywords=body_keywords(text), fee=body_fee(text), ai=ai, aiNote=note, bodyLen=len(text),
                 tasks=find_tasks(lines), onsite=bool(re.search(ONSITE, text)), ocr=bool(ocr_lines),
                 eligibility_note=eligibility_note(text))
+
+
+# ───────────── 카드 설명(무엇을 내는 공모인지) ─────────────
+# (제목·본문에서 찾을 말, 설명에 쓸 말). 앞에 있을수록 구체적인 것이라 먼저 고른다.
+WORKS = [
+    (r"슬로건|표어|캐치프레이즈|카피라이팅", "짧은 문구(슬로건·표어)"),
+    (r"명칭|이름\s*(?:공모|짓기)|네이밍|교명|애칭|별칭|브랜드명", "새 이름(명칭)"),
+    (r"웹소설|신인상|문학상|신춘문예", "글(문학 작품)"), (r"웹툰|만화|인스타툰", "웹툰·만화"), (r"이모티콘", "이모티콘"),
+    (r"캐릭터|마스코트", "캐릭터 디자인"), (r"로고|엠블럼|심벌|\bCI\b|\bBI\b", "로고"), (r"포스터", "포스터"),
+    (r"작곡|작사|CM\s*송|로고송|가요제|창작곡|음원|노래", "노래·음악"), (r"시나리오|각본|극본|대본", "시나리오·대본"),
+    (r"숏폼|숏츠|쇼츠|릴스", "짧은 세로 영상(숏폼)"), (r"단편영화|영화제|영화", "영화"),
+    (r"영상|필름|UCC|동영상|\b[Ff]ilm|\b[Vv]ideo|다큐|애니메이션", "영상"), (r"사진|\b[Pp]hoto", "사진"),
+    (r"수기|체험담|후기", "직접 겪은 이야기(수기)"), (r"독후감|서평|감상문", "독후감"), (r"논문|학술", "논문"),
+    (r"에세이|수필|글짓기|백일장|문학|문예|소설|동화|시\s*공모|시조|편지|글쓰기|칼럼", "글"),
+    (r"게임", "게임"), (r"해커톤|앱\s*개발|소프트웨어|SW|개발\s*공모|바이브\s*코딩", "프로그램(앱·웹 서비스)"),
+    (r"데이터|분석", "데이터 분석 결과"), (r"건축|인테리어", "건축·공간 설계안"), (r"굿즈|기념품|상품\s*개발", "상품(굿즈) 아이디어"),
+    (r"일러스트|그림|미술|회화|드로잉|이미지", "그림·이미지"), (r"디자인", "디자인"),
+    (r"정책\s*(?:제안|아이디어)|규제|제도\s*개선|혁신\s*과제", "정책 제안"),
+    (r"창업|스타트업|비즈니스|사업화", "사업 계획(창업 아이디어)"), (r"광고|마케팅|기획", "기획안"), (r"아이디어|제안", "아이디어 제안서"),
+]
+TASK_WORK = {"의견·아이디어": "아이디어 제안서", "문구·이름": "짧은 문구나 이름", "글쓰기": "글", "이미지·디자인": "그림·디자인",
+             "영상": "영상", "음악": "노래·음악", "데이터·개발": "프로그램이나 데이터 분석 결과", "오류 찾기·제보": "오류 제보"}
+NOT_WORK = r"마라톤|워크숍|캠프|콩쿠르|말하기\s*대회|오디션|(?i:audition)|배우|단원|장학생|전시\s*작가|교육생|수강생|걷기|체육|가요제|퀴즈|골든벨|박람회|강좌|올림피아드|문해력|선발\s*대회|베타테스터"
+HEAD = r"^[\s■□◆◇●○▶▷※❏❑✔✅▣◎★☆\d.)\-•·<\[【(]*"
+SENTENCE = re.compile(r"(?:다|요|까|음)[.!?~]*$|!$")
+TOPIC_LABEL = re.compile(HEAD + r"(?:공모\s*내용|(?:공모|응모|작품|출품|대회|참가|경진)?\s*(?:주\s*제|과제|테마))(?![가-힣])\s*(?:및\s*[가-힣]+)?[\s\]】)>]*[:：|]?\s*(.*)$")
+FORM_LABEL = re.compile(HEAD + r"(?:(?:작품|출품|제출|응모|공모)\s*(?:규격|형식|작\s*형식|물|작품|형태|분량|사양|자료|서류|부문)|결과물|규격|분량)(?![가-힣])[\s\]】)>]*[:：|]?\s*(.*)$")
+FORM_HINT = re.compile(r"(?:\d+\s*(?:분|초)\s*(?:이내|내외|이하|이상|분량|~)|\d+\s*(?:자|매|장|쪽|페이지|컷|글자)\s*(?:이내|내외|이하|이상|분량)|"
+                       r"\bMP4\b|\bJPE?G\b|\bPNG\b|\bPDF\b|\bA[1-4]\b)", re.I)
+NOT_BRIEF = re.compile(r"할 수 없|꿀팁|안녕하(?:세|십)|https?://|@|\d{2,4}-\d{3,4}-\d{4}|시상|상금|상장|만\s*원|,000|발표|심사|문의|주최|주관|후원|접수\s*(?:기간|방법|처)|신청\s*(?:기간|방법)|"
+                       r"저작권|귀속|반환|초상권|동의서|참가비|교육비|\d점\)|적합성|가입\s*필요|양식|자격|독창성|완성도|제한\s*없음$|^및\s|\d{1,2}\s*[.월]\s*\d{1,2}\s*[일.]")
+
+
+def shorten(text: str, limit: int) -> str:
+    """앞머리 기호를 떼고, 길면 단어 경계에서 자른다."""
+    t = clean(re.sub(r"^[\s\-–•·*※:：■□▶○●ㅇ①-⑳]+", "", text or "")).rstrip(" ,/·")
+    if len(t) <= limit:
+        return t
+    cut = t[:limit]
+    at = max(cut.rfind(x) for x in (" ", ",", "/", "·"))
+    return (cut[:at] if at > limit * 0.6 else cut).rstrip(" ,/·(") + "…"
+
+
+def labelled_text(lines: list[str], label: re.Pattern, limit: int) -> str:
+    """'공모주제: …' 또는 제목 줄 다음에 이어지는 짧은 목록을 읽는다."""
+    for i, line in enumerate(lines):
+        m = label.match(line)
+        if not m or len(line) > 220:
+            continue
+        got = shorten(m[1], limit)
+        if len(got) >= 4 and not NOT_BRIEF.search(got):
+            return got
+        if len(got) >= 4:
+            continue
+        rest = []
+        for x in lines[i + 1:i + 5]:
+            if re.match(r"\s*[■□◆◇▶▷❏❑▣【\[]", x) or NOT_BRIEF.search(x):
+                break
+            rest.append(shorten(x, limit))
+        if rest:
+            return shorten(rest[0] if len(rest[0]) > limit * 0.6 else ", ".join(rest), limit)
+    return ""
+
+
+def with_particle(noun: str) -> str:
+    last = re.sub(r"\([^)]*\)$", "", noun)[-1]
+    return noun + ("을" if (ord(last) - 0xAC00) % 28 else "를")
+
+
+def make_brief(c: dict, lines: list[str]) -> list[str]:
+    """카드를 눌렀을 때 보여 줄 설명: [무엇을 내는지, 주제, 형식]. 공고에 없는 내용은 지어내지 않는다."""
+    title = c["title"]
+    work = next((name for pat, name in WORKS if re.search(pat, title)), "")
+    if re.search(NOT_WORK, title) and not re.search(r"(?:영상|사진|수기|슬로건|디자인)\s*(?:공모|콘테스트)", title):
+        first = "작품을 내기보다 직접 참가하는 행사나 대회로 보여요."
+    elif re.search(r"모집", title) and not re.search(r"공모|콘테스트|경진|작품|아이디어|제안", title):
+        first = "작품 공모보다 함께 활동할 사람을 뽑는 모집으로 보여요."
+    else:
+        if not work or work in ("아이디어 제안서", "기획안", "디자인"):
+            named = [TASK_WORK[t] for t in c.get("tasks") or [] if t in TASK_WORK]
+            work = work or (" 또는 ".join(named[:2]))
+        ai = "AI로 만든 " if re.search(r"(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형", title) and re.search(r"영상|영화|노래|그림|사진|포스터|웹툰|캐릭터|로고", work) else ""
+        first = f"{ai}{with_particle(work)} 내는 공모예요." if work else ""
+    form = labelled_text(lines, FORM_LABEL, 40)
+    if SENTENCE.search(form) and not FORM_HINT.search(form):
+        form = ""                                      # 형식이 아니라 소개 문장
+    if not form:
+        form = next((shorten(x, 40) for x in lines if 6 <= len(x) <= 160 and FORM_HINT.search(x) and not NOT_BRIEF.search(x)), "")
+    topic = labelled_text(lines, TOPIC_LABEL, 40)
+    if not work and not first:                         # 제목에 단서가 없으면 형식·주제에서 찾는다
+        work = next((name for pat, name in WORKS if re.search(pat, form)), "") or next((name for pat, name in WORKS if re.search(pat, topic)), "")
+        first = f"{with_particle(work)} 내는 공모예요." if work else "낼 작품을 본문에서 찾지 못했어요. 원문을 확인하세요."
+    if not topic:                                      # '주제' 표시가 없으면 본문 첫머리의 소개 문장을 쓴다
+        topic = next((shorten(x, 40) for x in lines[:6] if SENTENCE.search(x) and 18 <= len(x) <= 200 and norm(x) not in norm(title) and norm(title) not in norm(x)
+                      and not NOT_BRIEF.search(x) and x[:40] != form[:40] and not re.search(r"누구나|재학생|거주|대상", x)), "")
+        topic = topic and "소개: " + topic
+    else:
+        topic = "주제: " + topic
+    han = re.compile(r"[\u4e00-\u9fff]{4}")            # 중국어 본문은 보여 주지 않는다
+    topic, form = ("" if han.search(x) else x for x in (topic, form))
+    if form and norm(form)[:20] in norm(topic):
+        form = ""
+    return [x for x in (first, topic, form and "형식: " + form) if x]
+
+
+def kaggle_brief(about: str, tags: list[str], judged: bool) -> list[str]:
+    """영문 소개를 번역하지 않고, 태그로 대회 유형만 한글로 안내한다."""
+    t = " ".join(tags).lower()
+    kinds = [
+        (r"agent|games|simulation|reinforcement", "게임이나 과제를 스스로 푸는 AI 에이전트를 만들어 내는 대회예요."),
+        (r"optimization|mathematic", "주어진 문제의 가장 좋은 답을 계산해 내는 최적화 대회예요."),
+        (r"image|computer vision|video", "이미지·영상 데이터를 읽는 AI 모델을 만들어 예측 결과를 내는 대회예요."),
+        (r"audio|speech", "소리 데이터를 읽는 AI 모델을 만들어 예측 결과를 내는 대회예요."),
+        (r"nlp|text|language", "글 데이터를 다루는 AI 모델을 만들어 예측 결과를 내는 대회예요."),
+        (r"time series", "시간에 따라 변하는 값을 예측해 결과를 내는 대회예요."),
+        (r"analytics|visualization", "데이터를 분석한 보고서를 내는 대회예요."),
+        (r"tabular|classification|regression", "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요."),
+    ]
+    first = next((text for pat, text in kinds if re.search(pat, t)), "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.")
+    return [first, *([] if judged else ["제출물은 점수로 자동 채점해요."]), *(["원문 소개: " + shorten(about, 60)] if about else [])]
+
+
+def hand_briefs() -> dict[str, list[str]]:
+    """briefs.json에 직접 써 둔 설명. 있으면 자동으로 만든 설명 대신 쓴다."""
+    try:
+        data = json.loads((Path(__file__).parent / "briefs.json").read_text(encoding="utf-8"))
+        return {k: [str(x) for x in v][:4] for k, v in data.items() if isinstance(v, list)}
+    except FileNotFoundError:
+        return {}
+    except Exception as e:
+        log.warning("briefs.json을 읽지 못함: %s", type(e).__name__)
+        return {}
 
 
 def read_poster(data: bytes) -> list[str]:
@@ -796,7 +930,11 @@ def parse_kaggle_list(data: bytes | str, base_day: date) -> list[dict]:
         info = analyze([about])
         ai_like = re.search(r"\bAI\b|\bLLM|agent|language model|generative|deep learning|neural|computer vision|nlp", about, re.I)
         note = info["eligibility_note"]
+        desc = clean(g("description"))
+        entry = to_kst(str(g("newEntrantDeadline"))) if g("newEntrantDeadline") else None
         items.append(new_item(
+            brief=kaggle_brief(desc, tags, judged=not g("evaluationMetric")),
+            entry_at=entry.isoformat(timespec="minutes") if entry and entry < due - timedelta(hours=1) else "",
             id=f"kg-{slug.lower()}", source="Kaggle", title=title, host=clean(g("organizationName")) or "Kaggle",
             fields=["AI/ML" if ai_like else "ML/Data", KAGGLE_KIND.get(kind.lower(), kind or "기타")],
             start=start, deadline=due.date().isoformat(), deadline_at=due.isoformat(timespec="minutes"),
@@ -824,7 +962,7 @@ SOURCES = [
 DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
                "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed",
                "ai", "aiNote", "bodyLen", "tasks", "onsite", "ocr",
-               "currency", "prize_usd", "eligibility_note", "lang", "deadline_at")   # region은 목록에서 정한다
+               "currency", "prize_usd", "eligibility_note", "lang", "deadline_at", "brief")   # region은 목록에서 정한다
 
 
 def is_open(c: dict, day: date) -> bool:
@@ -896,6 +1034,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
             found_in_body = analyze(lines, ocr_lines)
             info["fee"] = info.get("fee") or found_in_body.pop("fee")
             c.update({**found_in_body, **info})
+            c["brief"] = make_brief(c, lines + ocr_lines)
             c["lang"] = detect_lang(" ".join([c["title"], *lines, *ocr_lines]))
             if c["region"] == "global" and (due := local_deadline(c["deadline"], lines)):
                 c["deadline"], c["deadline_at"] = due.date().isoformat(), due.isoformat(timespec="minutes")
@@ -1060,7 +1199,10 @@ def main() -> int:
         log.error("모든 사이트 수집에 실패해 JSON을 저장하지 않습니다.")
         return 1
 
+    hand = hand_briefs()
     contests = sorted(dedupe([c for c in items if is_open(c, day)]), key=lambda c: (c["deadline"], c["id"]))
+    for c in contests:
+        c["brief"] = hand.get(c["id"]) or c.get("brief") or []
     if args.dry_run:
         print(json.dumps(contests, ensure_ascii=False, indent=1))
         return 0
