@@ -479,6 +479,8 @@ def make_brief(c: dict, lines: list[str]) -> list[str]:
     work = next((name for pat, name in WORKS if re.search(pat, title)), "")
     if re.search(NOT_WORK, title) and not re.search(r"(?:영상|사진|수기|슬로건|디자인)\s*(?:공모|콘테스트)", title):
         first = "작품을 내기보다 직접 참가하는 행사나 대회로 보여요."
+    elif "오류 찾기·제보" in (c.get("tasks") or []) and re.search(r"탐정|오류|오탈자|버그|모집", title):
+        first = "오류나 불편한 점을 찾아 제보하는 공모예요."
     elif re.search(r"모집", title) and not re.search(r"공모|콘테스트|경진|작품|아이디어|제안", title):
         first = "작품 공모보다 함께 활동할 사람을 뽑는 모집으로 보여요."
     else:
@@ -1034,7 +1036,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
             found_in_body = analyze(lines, ocr_lines)
             info["fee"] = info.get("fee") or found_in_body.pop("fee")
             c.update({**found_in_body, **info})
-            c["brief"] = make_brief(c, lines + ocr_lines)
+            c["brief"] = make_brief(c, lines)     # 포스터에서 잘못 읽은 글자는 설명에 쓰지 않는다
             c["lang"] = detect_lang(" ".join([c["title"], *lines, *ocr_lines]))
             if c["region"] == "global" and (due := local_deadline(c["deadline"], lines)):
                 c["deadline"], c["deadline_at"] = due.date().isoformat(), due.isoformat(timespec="minutes")
