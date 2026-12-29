@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import difflib
 import hashlib
 import json
@@ -37,6 +38,7 @@ DELAY = 2.5            # 요청 사이 간격(초). robots.txt의 Crawl-delay가
 TIMEOUT = 20
 RETRIES = 2
 MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
+KDF_ITER = 600_000     # 비밀번호 대입 공격을 느리게 만드는 반복 횟수
 DETAIL_VERSION = 2     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
@@ -506,24 +508,64 @@ def dedupe(items: list[dict]) -> list[dict]:
     return out
 
 
-def load_old() -> list[dict]:
-    if not OUT.exists():
-        return []
+# ───────────── 저장(비밀번호가 있으면 암호화) ─────────────
+def password() -> str:
+    return os.environ.get("APP_PASSWORD", "").strip()
+
+
+def derive_key(pw: str, salt: bytes) -> bytes:
+    return hashlib.pbkdf2_hmac("sha256", pw.encode(), salt, KDF_ITER, 32)
+
+
+def encrypt(plain: bytes, pw: str, salt: bytes) -> str:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    iv = os.urandom(12)
+    b64 = lambda x: base64.b64encode(x).decode()
+    box = AESGCM(derive_key(pw, salt)).encrypt(iv, plain, None)
+    return json.dumps(dict(v=1, iter=KDF_ITER, salt=b64(salt), iv=b64(iv), data=b64(box)))
+
+
+def decrypt(text: str, pw: str) -> tuple[bytes, bytes]:
+    """(평문, salt). 비밀번호가 다르면 예외."""
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    j = {k: base64.b64decode(v) for k, v in json.loads(text).items() if k in ("salt", "iv", "data")}
+    return AESGCM(derive_key(pw, j["salt"])).decrypt(j["iv"], j["data"], None), j["salt"]
+
+
+def load_old() -> tuple[list[dict], bytes]:
+    """기존 목록과 salt. salt를 유지해야 '이 기기에서 기억하기'가 갱신 후에도 계속 통한다."""
+    pw, salt = password(), os.urandom(16)
     try:
-        return [new_item(**c) for c in json.loads(OUT.read_text("utf-8"))["contests"]]
+        if pw and enc_path().exists():
+            raw, salt = decrypt(enc_path().read_text("utf-8"), pw)
+        elif OUT.exists():
+            raw = OUT.read_bytes()
+        else:
+            return [], salt
+        return [new_item(**c) for c in json.loads(raw)["contests"]], salt
     except Exception as e:
-        log.warning("기존 JSON을 읽지 못해 새로 만듭니다: %s", e)
-        return []
+        log.warning("기존 데이터를 읽지 못해 새로 만듭니다(비밀번호를 바꿨다면 정상): %s", type(e).__name__)
+        return [], salt
 
 
-def save(contests: list[dict]) -> None:
+def enc_path() -> Path:
+    return OUT.with_name("contests.enc.json")
+
+
+def save(contests: list[dict], salt: bytes) -> None:
     """임시 파일에 다 쓴 뒤 교체해서, 중간에 끊겨도 기존 파일이 깨지지 않게 한다."""
     OUT.parent.mkdir(parents=True, exist_ok=True)
     data = dict(updatedAt=datetime.now(KST).isoformat(timespec="seconds"), count=len(contests), contests=contests)
-    tmp = OUT.with_suffix(".tmp")
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", "utf-8")
+    text, target = json.dumps(data, ensure_ascii=False, indent=1) + "\n", OUT
+    if password():
+        text, target = encrypt(text.encode(), password(), salt) + "\n", enc_path()
+        decrypt(text, password())                      # 다시 풀리는지 확인한 뒤에만 교체
+    tmp = target.with_suffix(".tmp")
+    tmp.write_text(text, "utf-8")
     json.loads(tmp.read_text("utf-8"))
-    os.replace(tmp, OUT)
+    os.replace(tmp, target)
+    if password():
+        OUT.unlink(missing_ok=True)                    # 암호화하지 않은 파일은 남기지 않는다
 
 
 def main() -> int:
@@ -533,7 +575,10 @@ def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
 
     day = today()
-    old = load_old()
+    if enc_path().exists() and not password():
+        log.error("암호화된 데이터가 있는데 APP_PASSWORD 시크릿이 없습니다. 공개 상태로 저장하지 않도록 중단합니다.")
+        return 1
+    old, salt = load_old()
     # 중복으로 합쳐진 글은 대표 글 하나만 남아 있으므로 대표 id 기준으로 재사용한다.
     old_by_id = {c["id"]: c for c in old if is_open(c, day)}
     items, ok = [], 0
@@ -552,11 +597,11 @@ def main() -> int:
     if args.dry_run:
         print(json.dumps(contests, ensure_ascii=False, indent=1))
         return 0
-    if OUT.exists() and contests == old:
+    if (enc_path() if password() else OUT).exists() and contests == old:
         log.info("변경 없음")
         return 0
-    save(contests)
-    log.info("저장 완료: %d건 -> %s", len(contests), OUT)
+    save(contests, salt)
+    log.info("저장 완료: %d건%s", len(contests), " (암호화)" if password() else "")
     return 0
 
 
