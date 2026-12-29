@@ -145,7 +145,15 @@ class Fetcher:
         self.last = 0.0
         self.delay = DELAY
         self.robots = RobotFileParser()
-        r = self._raw(urljoin(base, "/robots.txt"))
+        for attempt in range(RETRIES + 1):
+            try:
+                r = self._raw(urljoin(base, "/robots.txt"))
+                break
+            except requests.RequestException as e:
+                if attempt == RETRIES:
+                    raise
+                log.warning("연결 재시도 %d/%d: %s", attempt + 1, RETRIES, type(e).__name__)
+                time.sleep(15 * (attempt + 1))
         if r.status_code in (404, 410):
             self.robots.parse([])                      # robots.txt가 없으면 제한 없음
         elif r.ok:
