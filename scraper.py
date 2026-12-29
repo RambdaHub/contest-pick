@@ -265,6 +265,8 @@ def find_tasks(lines: list[str]) -> list[str]:
     out = []
     for name, word in TASKS.items():
         near = re.compile(rf"(?:{word}).{{0,30}}{DO}|{LABEL}.{{0,40}}(?:{word})", re.I)
+        if name.startswith("오류"):                    # '맞춤법 오류는 수정될 수 있음' 같은 안내문을 거른다
+            near = re.compile(rf"(?:{word}).{{0,20}}(?:찾|제보|신고|발견|알려|제안)")
         if any(near.search(x) for x in lines):
             out.append(name)
     return out
