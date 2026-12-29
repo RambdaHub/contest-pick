@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T16:26:05+09:00",
- "count": 145,
+ "updatedAt": "2026-12-29T16:42:58+09:00",
+ "count": 158,
  "contests": [
   {
    "id": "ck-202612090011",
@@ -884,6 +884,43 @@
    "bodyLen": 1101
   },
   {
+   "id": "kg-playground-series-s6e12",
+   "source": "Kaggle",
+   "title": "Predicting Employee Attrition",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "연습"
+   ],
+   "start": "2026-12-01",
+   "deadline": "2027-01-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "3 Swag",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/playground-series-s6e12",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-01T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 100
+  },
+  {
    "id": "ck-202612160009",
    "source": "콘테스트코리아",
    "title": "프뢰벨 창립 50주년 기념 가족사랑 공모전",
@@ -1136,6 +1173,43 @@
    "bodyLen": 2340
   },
   {
+   "id": "kg-physical-engineerings-last-exam",
+   "source": "Kaggle",
+   "title": "Google - Agent Harness on Physical-Engineering's Last Exam",
+   "host": "Google",
+   "fields": [
+    "AI/ML",
+    "기업 대회"
+   ],
+   "start": "2026-11-10",
+   "deadline": "2027-01-06",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "400,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/physical-engineerings-last-exam",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 400000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-06T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 216
+  },
+  {
    "id": "st-adc1f1357b9341c29b608ef08f46cc4e",
    "source": "소통24",
    "title": "제12회 한국문화AI영상대전",
@@ -1213,6 +1287,43 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 1784
+  },
+  {
+   "id": "kg-nfl-big-data-bowl-2027",
+   "source": "Kaggle",
+   "title": "NFL Big Data Bowl 2027",
+   "host": "The National Football League",
+   "fields": [
+    "ML/Data",
+    "기업 대회"
+   ],
+   "start": "2026-10-07",
+   "deadline": "2027-01-07",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "100,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/nfl-big-data-bowl-2027",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 100000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-07T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 154
   },
   {
    "id": "wv-112508",
@@ -1337,6 +1448,45 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 439
+  },
+  {
+   "id": "kg-the-pokemon-company-ptcg-ai-battle-challenge-playground",
+   "source": "Kaggle",
+   "title": "The Pokémon Company - PTCG AI Battle Challenge Playground",
+   "host": "The Pokémon Company - PTCGABC Team",
+   "fields": [
+    "AI/ML",
+    "연습"
+   ],
+   "start": "2026-09-29",
+   "deadline": "2027-01-09",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "Swag",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.kaggle.com/competitions/the-pokemon-company-ptcg-ai-battle-challenge-playground",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-09T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 189
   },
   {
    "id": "wv-113100",
@@ -2171,6 +2321,43 @@
    "bodyLen": 1092
   },
   {
+   "id": "kg-name-that-llm",
+   "source": "Kaggle",
+   "title": "Name That LLM",
+   "host": "Kaggle",
+   "fields": [
+    "AI/ML",
+    "기업 대회"
+   ],
+   "start": "2026-10-14",
+   "deadline": "2027-01-15",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "50,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/name-that-llm",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 50000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-15T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 87
+  },
+  {
    "id": "wv-110179",
    "source": "위비티",
    "title": "7th Da-Ho Award Asian International Short Film Competition(단편영화 공모전)",
@@ -2904,6 +3091,45 @@
    "bodyLen": 327
   },
   {
+   "id": "kg-google-verifiable-quantum-circuit-compilation",
+   "source": "Kaggle",
+   "title": "Google Quantum AI - Verifiable Quantum Circuit Compilation",
+   "host": "Google Quantum AI",
+   "fields": [
+    "AI/ML",
+    "기업 대회"
+   ],
+   "start": "2026-10-23",
+   "deadline": "2027-01-21",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "150,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.kaggle.com/competitions/google-verifiable-quantum-circuit-compilation",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 150000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-21T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 154
+  },
+  {
    "id": "wv-113041",
    "source": "위비티",
    "title": "세종사이버대 문예창작학과 X 고즈넉이엔티 북적북적(BOOK+積) 스토리 공모전",
@@ -3382,6 +3608,82 @@
    "bodyLen": 2450
   },
   {
+   "id": "kg-5-day-ai-evaluation-intensive-course-with-google",
+   "source": "Kaggle",
+   "title": "5-Day AI Evaluation Intensive Course with Google",
+   "host": "Google",
+   "fields": [
+    "AI/ML",
+    "기업 대회"
+   ],
+   "start": "2026-12-08",
+   "deadline": "2027-01-29",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.kaggle.com/competitions/5-day-ai-evaluation-intensive-course-with-google",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-29T21:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 87
+  },
+  {
+   "id": "kg-santa-2026",
+   "source": "Kaggle",
+   "title": "Santa 2026 - The Elf Calculator",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "기업 대회"
+   ],
+   "start": "2026-11-18",
+   "deadline": "2027-01-29",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "50,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/santa-2026",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 50000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-01-29T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 209
+  },
+  {
    "id": "wv-112300",
    "source": "위비티",
    "title": "제5회 진주남강청소년문학상 현상 공모",
@@ -3495,6 +3797,43 @@
    "ai": "",
    "aiNote": "및 제출방법 디자인 양식(AI) 다운로드 후 디자인 적용 및 이메일 접수 접수 이메일 : paseo@monalisa.co.k",
    "bodyLen": 721
+  },
+  {
+   "id": "ck-202612290012",
+   "source": "콘테스트코리아",
+   "title": "드림어스에듀테인먼트 찾아가는 공연 「뮤지컬 갈라쇼」 팀 멤버(여성 3~4인조)를 모집합니다 :)",
+   "host": "(주)스파클링플래닛/드림어스에듀테인먼트",
+   "fields": [
+    "요리·뷰티·배우·오디션"
+   ],
+   "start": "2026-12-29",
+   "deadline": "2027-01-31",
+   "deadlineEstimated": false,
+   "target": "대학생, 대학원생, 일반인",
+   "prizeText": "없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "무료",
+   "keywords": [],
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612290012",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "영상",
+    "음악"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1439
   },
   {
    "id": "st-a55fc15e00d5476d8eddb122afd81775",
@@ -4860,13 +5199,19 @@
    "prizeTotal": 10000000,
    "prizeFirst": 3000000,
    "prizeIsCap": true,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "아이디어",
     "홍보"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113138",
-   "alt": [],
+   "alt": [
+    {
+     "id": "ck-202612290033",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612290033"
+    }
+   ],
    "detailed": 6,
    "tasks": [
     "의견·아이디어",
@@ -4882,7 +5227,46 @@
    "deadline_at": "",
    "ai": "",
    "aiNote": "",
-   "bodyLen": 1242
+   "bodyLen": 1410
+  },
+  {
+   "id": "kg-petfinder-ai-fur-good",
+   "source": "Kaggle",
+   "title": "PetFinder.my - AI Fur Good",
+   "host": "PetFinder.my",
+   "fields": [
+    "AI/ML",
+    "연구"
+   ],
+   "start": "2026-12-15",
+   "deadline": "2027-03-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "50,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.kaggle.com/competitions/petfinder-ai-fur-good",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 50000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-03-01T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 116
   },
   {
    "id": "ck-202612020002",
@@ -4922,6 +5306,43 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 1802
+  },
+  {
+   "id": "kg-generalist-gaming-agent",
+   "source": "Kaggle",
+   "title": "Generalist Gaming Agent",
+   "host": "GARC (Generalist Agent Research Collective)",
+   "fields": [
+    "AI/ML",
+    "연구"
+   ],
+   "start": "2026-11-24",
+   "deadline": "2027-03-02",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "50,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/generalist-gaming-agent",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 50000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-03-02T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 97
   },
   {
    "id": "wv-113078",
@@ -5048,6 +5469,43 @@
    "ai": "ok",
    "aiNote": "투하우스를 홍보할 수 있는 AI 영상",
    "bodyLen": 1200
+  },
+  {
+   "id": "kg-novartis-breastcancer",
+   "source": "Kaggle",
+   "title": "Novartis - Breast Cancer Progression Prediction",
+   "host": "Novartis",
+   "fields": [
+    "ML/Data",
+    "기업 대회"
+   ],
+   "start": "2026-12-18",
+   "deadline": "2027-03-19",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "50,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/novartis-breastcancer",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 50000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-03-19T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 172
   },
   {
    "id": "ck-202612140029",
@@ -5262,6 +5720,43 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 777
+  },
+  {
+   "id": "kg-squares-in-squares",
+   "source": "Kaggle",
+   "title": "Squares in Squares",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "연습"
+   ],
+   "start": "2026-10-22",
+   "deadline": "2027-07-19",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "50,000 Usd",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/squares-in-squares",
+   "alt": [],
+   "detailed": 6,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": 50000,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-07-19T08:59+09:00",
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 116
   },
   {
    "id": "ck-202612240005",
