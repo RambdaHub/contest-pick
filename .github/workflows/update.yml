@@ -1,16 +1,32 @@
 name: probe
 on: {push: {branches: [probe-sotong]}}
-permissions: {contents: read, actions: read}
+permissions: {contents: read}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - uses: actions/download-artifact@v4
-        with: {name: dump, run-id: 52475608241, github-token: "${{ github.token }}"}
-      - run: |
-          python3 -c "
-          import json
-          for x in json.load(open('dump.json')):
-              if 'lines' in x: x['lines']=[l[:220] for l in x['lines'] or []][:70]
-              print('ROW',json.dumps(x,ensure_ascii=False))"
+      - uses: actions/checkout@v7
+      - env: {KAGGLE_API_TOKEN: "${{ secrets.KAGGLE_API_TOKEN }}"}
+        run: |
+          pip -q install requests beautifulsoup4 cryptography
+          python - <<'PY'
+          import json, scraper as S
+          from collections import Counter
+          from urllib.parse import urlencode
+          from datetime import datetime, timezone
+          f=S.Fetcher(S.KAGGLE, S.kaggle_auth()); now=datetime.now(timezone.utc)
+          for grp in ['general','community']:
+              seen={}
+              for p in range(1,81):
+                  try: r=json.loads(f.get(S.KAGGLE+'api/v1/competitions/list?'+urlencode(dict(group=grp,sortBy='latestDeadline',page=p))))
+                  except Exception as e: print('ERR',grp,p,repr(e)[:200]); break
+                  r=r if isinstance(r,list) else r.get('competitions') or []
+                  live=[x for x in r if S.to_kst(x['deadline'])>now]
+                  n=len(seen)
+                  for x in live: seen[x['ref']]=x
+                  if p<4 or p%10==0: print('PAGE',grp,p,len(r),len(live),r[-1]['deadline'] if r else '')
+                  if not live or len(seen)==n: print('STOP',grp,p,len(r),len(live)); break
+              V=list(seen.values()); print('TOTAL',grp,len(V),Counter(x.get('category') for x in V),Counter(str(x.get('reward')) for x in V).most_common(12),Counter(x['deadline'][:4] for x in V))
+              for x in V[:400:12]: print('S',json.dumps({k:x.get(k) for k in ('ref','title','organizationName','category','reward','description','deadline','enabledDate','teamCount','isPrivate','submissionsDisabled','evaluationMetric')},ensure_ascii=False)[:600])
+          PY
