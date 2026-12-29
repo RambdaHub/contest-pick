@@ -14,8 +14,8 @@ jobs:
           import json, scraper as S
           w=dict(S.SOURCES[0]); g=[u for u in w['urls']() if S.wevity_is_global(u)]; print(g)
           w['urls']=lambda: g
-          for c in S.collect(w, [], S.today()): print('ITEM', json.dumps(c, ensure_ascii=False))
+          for c in S.collect(w, {}, S.today()): print('ITEM', json.dumps(c, ensure_ascii=False))
           k=S.SOURCES[-1]
-          try: S.collect(k, [], S.today())
+          try: S.collect(k, {}, S.today())
           except S.SkipSource as e: print('SKIP', e)
           PY
