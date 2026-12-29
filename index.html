@@ -55,6 +55,9 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 auto 0 0}
 .tools select{flex:0 1 auto}
 .toggle{min-height:42px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 12px;font-weight:600;font-size:14px;color:var(--sub);white-space:nowrap}
 .toggle[aria-pressed=true]{background:var(--tint);border-color:var(--accent);color:var(--accent)}
+.cats{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 12px}
+.cats .toggle{padding:0 9px;font-size:13px;min-height:40px}
+.cats small{font-size:11.5px;margin-left:3px;opacity:.75;font-variant-numeric:tabular-nums}
 .note{background:var(--amber-bg);color:var(--amber);border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center}
 .note button{font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:32px}
 .hint{color:var(--sub);font-size:13.5px;margin:0 0 10px}
@@ -74,6 +77,7 @@ dt{color:var(--sub)}dd{margin:0}
 .prize{font-weight:700}
 .tags{display:flex;flex-wrap:wrap;gap:5px}
 .tag{font-size:12.5px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--tint);color:var(--accent)}
+.tag.ai{background:var(--accent);color:var(--on-accent)}
 .tag.plain{background:var(--soft);color:var(--sub)}
 .tag.warn{background:var(--red-bg);color:var(--red)}
 .why{margin:0;padding:10px 12px;border-radius:10px;background:var(--soft);font-size:13px;list-style:none}
@@ -149,6 +153,7 @@ textarea{width:100%;min-height:120px;border:1px solid var(--line);border-radius:
     <button class="toggle" id="openOnly">제한없음만</button>
     <button class="toggle" id="smallOk">소액 포함</button>
   </div>
+  <div class="cats" id="cats" role="group" aria-label="AI 분류" hidden></div>
   <div id="notes"></div>
   <p class="count" id="count" aria-live="polite"></p>
   <div class="grid" id="grid"></div>
@@ -282,10 +287,10 @@ const man=v=>{const e=Math.floor(v/1e8),m=Math.round(v%1e8/1e4);return[e&&e+'억
 // 포스터 문자 인식은 글자가 깨질 수 있다. AI 사용에 관한 문구로 보이면 '확인 필요', 아니면 잡음으로 보고 숨긴다.
 const vague=c=>c.ocr&&!c.ai&&!!c.aiNote;
 const aiCheck=c=>vague(c)&&/생성형|인공지능|AI.{0,12}(활용|사용|생성|작성|제작)/i.test(c.aiNote);
-function aiText(c){
+function aiText(c,group){
   if(aiCheck(c))return'포스터에 AI 관련 문구가 있어요. 원문에서 확인하세요';
   if(c.aiNote&&!vague(c))return`“${c.aiNote}”`;
-  return tab==='aiCan'?(c.ocr?'포스터를 읽었지만 AI 규정을 찾지 못함':'본문에 AI 규정 없음'):'';
+  return tab==='ai'&&group==='can'?(c.ocr?'포스터를 읽었지만 AI 규정을 찾지 못함':'본문에 AI 규정 없음'):'';
 }
 const AI_TITLE=/(?:^|[^A-Za-z])AI(?![A-Za-z])|인공지능|생성형/i;
 // AI로 초안이나 결과물을 만들기 좋은 작업
@@ -300,6 +305,26 @@ function aiGroup(c){                                        // only: 제목에 A
   if(c.ai!=='ok'&&c.bodyLen<80)return'';                    // 본문이 이미지뿐이면 금지 여부를 알 수 없어 넣지 않는다
   if(AI_ROLE.test(c.title))return c.tasks.length&&!c.onsite?'can':'';      // '모집'이라도 온라인으로 결과물만 내면 되는 일이면 포함
   return AI_FIT.test(c.title)||c.tasks.length||(c.fields.length<4&&FIT_FIELD.test(c.fields.join()))?'can':'';
+}
+
+// 결과물 종류. 제목에 두 가지가 있으면(예: AI 노래 영상) 양쪽에 모두 넣는다.
+const CATS=['AI영상','AI사진','AI작곡','기타'];
+const CAT_TITLE={'AI영상':/영상|숏.?폼|쇼츠|릴스|UCC|영화|애니메이션|필름|드라마/i,
+  'AI사진':/사진|이미지|포스터|디자인|로고|캐릭터|일러스트|웹툰|상징물|그림|이모티콘|굿즈/,
+  'AI작곡':/작곡|작사|음원|노래|CM\s*송|음악|주제곡|로고송/i};
+function aiCats(c){
+  const hit=CATS.slice(0,3).filter(k=>CAT_TITLE[k].test(c.title));
+  if(hit.length)return hit;
+  const f=c.fields.join(' '),has=t=>c.tasks.includes(t);
+  if(/사진/.test(f)&&/영상/.test(f)&&c.fields.length===1)return has('이미지·디자인')&&!has('영상')?['AI사진']:['AI영상'];
+  if(/디자인|웹툰/.test(f))return['AI사진'];
+  if(/^음악/.test(f))return['AI작곡'];
+  if(!f){                                                   // 분야가 없는 공고는 본문에서 찾은 작업으로 판단
+    if(has('영상'))return['AI영상'];
+    if(has('음악'))return['AI작곡'];
+    if(has('이미지·디자인'))return['AI사진'];
+  }
+  return['기타'];
 }
 
 /* ───────── 추천 점수(0~100) ───────── */
@@ -346,9 +371,10 @@ function evaluate(c){
   if(BAN['참가비 있음'].test(c)){why.push(['참가비 있음',-10]);tags.push(['참가비','warn'])}
   const bans=banHits(c,el); if(bans.length)why.push(['제외 키워드 '+bans.join('·'),-40]);
   const score=Math.max(0,Math.min(100,why.reduce((s,x)=>s+x[1],0)));
-  const ai=aiGroup(c);
-  if(c.ai==='ban'&&ai!=='only')tags.push(['AI 제한','warn']);else if(c.ai==='ok')tags.push(['AI 허용','']);else if(aiCheck(c)&&ai==='can')tags.push(['AI 규정 확인 필요','warn']);
-  return{c,score,why,tags,el,d,a,bans,notYet,ai};
+  const ai=aiGroup(c),cats=ai?aiCats(c):[];
+  if(ai)tags.unshift([ai==='only'?'AI 전용':'AI 가능','ai'],...cats.map(k=>[k,'ai']));
+  if(c.ai==='ban'&&ai!=='only')tags.push(['AI 제한','warn']);else if(c.ai==='ok')tags.push(['AI 허용 명시','']);else if(aiCheck(c)&&ai==='can')tags.push(['AI 규정 확인 필요','warn']);
+  return{c,score,why,tags,el,d,a,bans,notYet,ai,cats};
 }
 
 /* ───────── 상태 ───────── */
@@ -383,13 +409,13 @@ function passes(e){
 function lists(){
   all=pool().map(evaluate);
   const byId=new Map(); all.forEach(e=>{byId.set(e.c.id,e);e.c.alt.forEach(a=>byId.set(a.id,e))});
-  const L={rec:[],aiOnly:[],aiCan:[],fav:[],done:[],ex:[]};
+  const L={rec:[],ai:[],fav:[],done:[],ex:[]};
   for(const[id,m]of Object.entries(db.marks))L[m.s].push({...(byId.get(id)||evaluate(m.c)),markId:id}); // 목록에서 사라져도 저장본으로 표시
   for(const e of all){
     if(markOf(e.c)||(e.d!=null&&e.d<0))continue;
     if(e.bans.length&&(db.set.banMode==='hide'||e.bans.some(k=>BAN[k]?.always)))L.ex.push({...e,auto:true}); else if(passes(e))L.rec.push(e);
   }
-  L.aiOnly=L.rec.filter(e=>e.ai==='only');L.aiCan=L.rec.filter(e=>e.ai==='can');
+  L.ai=L.rec.filter(e=>e.ai);
   return L;
 }
 const SORT={score:(x,y)=>y.score-x.score||(x.d??999)-(y.d??999),
@@ -397,7 +423,7 @@ const SORT={score:(x,y)=>y.score-x.score||(x.d??999)-(y.d??999),
 const rank=d=>d==null?9e3:d<0?1e4-d:d;
 
 /* ───────── 화면 ───────── */
-const TABS=[['rec','추천 목록'],['aiOnly','AI 전용'],['aiCan','AI 가능'],['fav','관심'],['done','참여 완료'],['ex','제외함']];
+const TABS=[['rec','추천 목록'],['ai','AI'],['fav','관심'],['done','참여 완료'],['ex','제외함']];
 function ddayHtml(e){
   if(e.d==null)return'<span class="dday end">마감일 미확인</span>';
   if(e.d<0)return'<span class="dday end">마감</span>';
@@ -417,29 +443,31 @@ function card(e){
   <h2>${esc(c.title)}</h2><p class="host">${esc(c.host)||'주최 미확인'}</p>
   <dl><dt>상금</dt><dd class="prize">${prizeHtml(c)}</dd>
   <dt>접수</dt><dd>${c.start?md(c.start)+' ~ ':''}${c.deadline?md(c.deadline)+(c.start?'':' 마감'):'원문 확인'}${c.deadlineEstimated?' (추정)':''}</dd>
-  <dt>대상</dt><dd>${esc(c.target)||'원문 확인'}</dd>${tab==='aiCan'&&c.tasks.length?`<dt>작업</dt><dd>${esc(c.tasks.slice(0,3).join(', '))}</dd>`:''}${aiText(c)?`<dt>AI</dt><dd>${esc(aiText(c))}</dd>`:''}</dl>
+  <dt>대상</dt><dd>${esc(c.target)||'원문 확인'}</dd>${tab==='ai'&&e.ai==='can'&&c.tasks.length?`<dt>작업</dt><dd>${esc(c.tasks.slice(0,3).join(', '))}</dd>`:''}${aiText(c,e.ai)?`<dt>AI</dt><dd>${esc(aiText(c,e.ai))}</dd>`:''}</dl>
   <div class="tags">${e.bans.map(b=>`<span class="tag warn">제외: ${esc(b)}</span>`).join('')}${e.tags.map(t=>`<span class="tag ${t[1]}">#${esc(t[0])}</span>`).join('')}</div>
   <div class="acts">${links.length?`<a class="btn" href="${esc(links[0].url)}" target="_blank" rel="noopener noreferrer">원문 보기</a>`:'<span class="btn" style="color:var(--sub)">링크 없음</span>'}<button class="btn main" data-prompt="${id}">프롬프트 복사</button></div>
   <div class="marks">${mk('fav','★ 관심','☆ 관심')}${mk('done','✓ 참여 완료','참여 완료')}${mk('ex','되돌리기','제외')}</div></article>`;
 }
-const REC=['rec','aiOnly','aiCan'];
+const REC=['rec','ai'];let cat='';
 function render(){
   const L=lists(),s=db.set,q=$('#q').value.trim().toLowerCase();
   $('#tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" aria-selected="${k===tab}" data-tab="${k}">${n}<small>${L[k].length}</small></button>`).join('');
   $('#sort').value=s.sort;$('#minPrize').value=String(s.minPrize);
   $('#openOnly').setAttribute('aria-pressed',s.openOnly);$('#smallOk').setAttribute('aria-pressed',s.smallOk);
   for(const id of['minPrize','openOnly','smallOk'])$('#'+id).hidden=!REC.includes(tab);
-  const list=L[tab].filter(e=>!q||(e.c.title+' '+e.c.host).toLowerCase().includes(q)).sort(SORT[s.sort]);
+  const list=L[tab].filter(e=>tab!=='ai'||!cat||e.cats.includes(cat)).filter(e=>!q||(e.c.title+' '+e.c.host).toLowerCase().includes(q)).sort(SORT[s.sort]);
   if(tab==='ex')list.sort((x,y)=>!!x.auto-!!y.auto);
   const upd=mode==='live'&&updatedAt?` · ${updatedAt.slice(5,10).replace('-','.')} ${updatedAt.slice(11,16)} 갱신`:'';
   $('#notes').innerHTML=mode==='sample'&&!db.added.length?'<div class="note"><span>수집된 데이터를 찾지 못해 <b>가상의 예시</b>를 보여주고 있어요.</span><button data-open="dataDlg">JSON 불러오기</button></div>':'';
-  if(tab==='aiCan')$('#notes').innerHTML+='<p class="hint">공고 본문에 AI 금지 문구가 없고 AI의 도움을 받기 좋은 일만 모았어요. 첨부파일의 규정은 읽지 못하고 포스터 글자는 잘못 읽을 수 있으니 응모 전에 확인하세요.</p>';
+  if(tab==='ai')$('#notes').innerHTML+='<p class="hint"><b>AI 전용</b>은 제목에 AI가 있는 공모전, <b>AI 가능</b>은 금지 문구가 없고 AI의 도움을 받기 좋은 공모전이에요. 첨부파일의 규정은 읽지 못하고 포스터 글자는 잘못 읽을 수 있으니 응모 전에 확인하세요.</p>';
+  $('#cats').hidden=tab!=='ai';
+  $('#cats').innerHTML=['',...CATS].map(k=>`<button class="toggle" data-cat="${k}" aria-pressed="${k===cat}">${k||'전체'}<small>${k?L.ai.filter(e=>e.cats.includes(k)).length:L.ai.length}</small></button>`).join('');
   const auto=list.filter(e=>e.auto).length;
   $('#count').textContent=mode==='loading'?'불러오는 중…':tab==='ex'&&list.length?`직접 제외 ${list.length-auto}개 · 키워드로 자동 제외 ${auto}개`:`${list.length}개${REC.includes(tab)?upd:''}`;
   $('#grid').innerHTML=list.slice(0,shown).map(card).join('');
   $('#more').hidden=list.length<=shown;$('#more').textContent=`${Math.min(PAGE,list.length-shown)}개 더 보기`;
   if(!list.length&&mode!=='loading'){
-    const t=q?['검색 결과가 없어요','다른 단어로 찾아보세요.']:{aiOnly:['제목에 AI가 들어간 공모전이 없어요','필터를 풀어보세요.'],aiCan:['AI로 해볼 만한 공모전이 없어요','필터를 풀거나 다음 갱신을 기다려 보세요.'],rec:['조건에 맞는 공모전이 없어요','필터를 풀거나 제외 키워드를 줄여보세요.'],fav:['아직 관심 공모전이 없어요','카드의 ☆ 관심을 누르면 여기에 모입니다.'],done:['참여 완료한 공모전이 없어요','응모한 뒤 참여 완료를 누르면 기록이 남습니다.'],ex:['제외한 공모전이 없어요','제외를 누르거나 제외 키워드에 걸린 공모전이 여기에 모입니다.']}[tab];
+    const t=q?['검색 결과가 없어요','다른 단어로 찾아보세요.']:{ai:[`${cat||'AI로 해볼 만한'} 공모전이 없어요`,'다른 분류를 고르거나 필터를 풀어보세요.'],rec:['조건에 맞는 공모전이 없어요','필터를 풀거나 제외 키워드를 줄여보세요.'],fav:['아직 관심 공모전이 없어요','카드의 ☆ 관심을 누르면 여기에 모입니다.'],done:['참여 완료한 공모전이 없어요','응모한 뒤 참여 완료를 누르면 기록이 남습니다.'],ex:['제외한 공모전이 없어요','제외를 누르거나 제외 키워드에 걸린 공모전이 여기에 모입니다.']}[tab];
     $('#grid').innerHTML=`<div class="empty" style="grid-column:1/-1"><b>${t[0]}</b>${t[1]}${tab==='rec'&&!q?'<br><button class="btn" data-open="setDlg">기준 설정 열기</button>':''}</div>`;
   }
 }
@@ -557,6 +585,7 @@ document.addEventListener('click',async ev=>{
   const b=ev.target.closest('button');if(ev.target.tagName==='DIALOG')return ev.target.close();if(!b)return;const D=b.dataset;
   if('close'in D)b.closest('dialog').close();
   else if(D.open){renderSet();$('#'+D.open).showModal()}
+  else if('cat'in D){cat=D.cat;shown=PAGE;render();document.querySelector(`[data-cat="${cat}"]`).focus()}
   else if(D.tab){tab=D.tab;shown=PAGE;render();scrollTo(0,0)}
   else if(D.why){openWhy.has(D.why)?openWhy.delete(D.why):openWhy.add(D.why);render();document.querySelector(`[data-why="${CSS.escape(D.why)}"]`)?.focus()}
   else if(D.mark){
