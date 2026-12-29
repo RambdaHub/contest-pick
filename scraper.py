@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""공모전 수집기: 위비티 + 콘테스트코리아 -> data/contests.json
+"""공모전 수집기: 위비티 + 콘테스트코리아 + 소통24 -> data/contests.json
 
 원칙
 - robots.txt를 먼저 읽고, 허용된 주소만 요청 간격을 두고 순서대로 요청한다.
@@ -50,6 +50,9 @@ WEVITY_CATEGORIES = [25, 1, 23, 2, 10, 20]
 CK_PAGES = 5
 CK_NAMING = "030210001"
 CK_SEARCHES = ["슬로건", "AI", "숏폼", "수기", "웹소설", "아이디어"]
+
+# 소통24: 진행 중인 글이 앞쪽에 모여 있다
+SOTONG_PAGES = 3
 
 # 이 분야'만' 달린 글은 공모전이 아니라고 보고 뺀다.
 NOT_CONTEST = {"대외활동/서포터즈", "봉사활동", "취업/창업"}
@@ -289,10 +292,10 @@ def parse_wevity_list(html: bytes | str, base_day: date) -> list[dict]:
 
         if not title or (fields and set(fields) <= NOT_CONTEST):
             continue
-        # 위비티는 마감 당일을 D-1로 표시한다(2026-12-29 확인). 상세 페이지의 실제 날짜로 다시 덮어쓴다.
+        # D-n으로 추정한 마감일. 상세 페이지의 실제 날짜로 다시 덮어쓴다.
         items.append(new_item(
             id=f"wv-{ix}", source="위비티", title=title, host=host, fields=fields,
-            deadline=(base_day + timedelta(days=max(0, n - 1))).isoformat(), url=wevity_url(ix),
+            deadline=(base_day + timedelta(days=n)).isoformat(), url=wevity_url(ix),
         ))
     return items
 
@@ -469,10 +472,76 @@ def parse_ck_detail(html: bytes | str) -> dict:
     return out
 
 
+# ───────────── 소통24(모두의 광장) ─────────────
+SOTONG = "https://modu.go.kr/front/epilogue/"
+# 작품·아이디어 공모가 아니라 사람을 뽑는 글
+RECRUIT = r"모집|평가단|심사단|조사원|탐정단|참여단|자문단|서포터즈|기자단"
+
+
+def sotong_url(bbs_id: str, page: str = "epilogueNewViewPage") -> str:
+    return f"{SOTONG}{page}.do?menu_id=527&bbs_id={bbs_id}&pagetype=bbs"
+
+
+def sotong_list_urls() -> list[str]:
+    # 공고 화면이 목록을 채울 때 부르는 주소
+    return [SOTONG + "epilogueNewList.do?" + urlencode(dict(
+        pagetype="bbs", menu_id=527, date_range="all", search_code="title_contents", miv_pageNo=p))
+        for p in range(1, SOTONG_PAGES + 1)]
+
+
+def parse_sotong_list(html: bytes | str, base_day: date) -> list[dict]:
+    links = soup_of(html).find_all("a", href=re.compile(r"epilogueNewViewPage\.do\?.*bbs_id=\w+"))
+    if not links:
+        raise ParseError("소통24 목록: 공고를 찾지 못함")
+    items = []
+    for a in links:
+        dates = find_dates(clean((a.select_one(".ac_period") or a).get_text(" ")))
+        head = a.select_one(".ac_title")
+        if not dates or head is None or dates[-1] < base_day:
+            continue
+        title, host = clean(head.get_text(" ")), ""
+        if m := re.match(r"【([^】]+)】\s*(.+)", title):
+            host, title = clean(m[1]), m[2]
+        title = re.sub(r"\s*(?:개최|실시)?\s*(?:공고|안내|알림)$", "", title)
+        if re.search(RECRUIT, title) and not re.search(r"공모", title):
+            continue
+        org = a.select_one(".ac_instt")
+        bbs_id = parse_qs(urlparse(a["href"]).query)["bbs_id"][0]
+        items.append(new_item(
+            id=f"st-{bbs_id}", source="소통24", title=title, host=host or clean(org.get_text(" ") if org else ""),
+            start=dates[0].isoformat() if len(dates) > 1 else None, deadline=dates[-1].isoformat(),
+            deadlineEstimated=False, url=sotong_url(bbs_id),
+        ))
+    return items
+
+
+def parse_sotong_detail(html: bytes | str) -> dict:
+    box = soup_of(html).select_one(".editor-content")
+    if box is None:
+        raise ParseError("소통24 상세: 본문을 찾지 못함")
+    has_image = box.find("img") is not None
+    lines = text_lines(box)
+    body = clean(" ".join(lines))
+    out = dict(keywords=body_keywords(body), fee=body_fee(body), bodyLen=len(body))
+    if has_image and len(body) < 200:                  # 공고 내용이 포스터 이미지에만 있음
+        out["bodyLen"] = 0
+    out["ai"], out["aiNote"] = ai_policy(lines)
+    if m := re.search(r"(?:참가|응모|참여|공모|지원|신청)\s*(?:자격|대상)\s*\)?\s*[:：]?\s*([^\n■□※○●▶❍]{2,60})", "\n".join(lines)):
+        out["target"] = clean(m[1])
+    if m := re.search(r"총\s*상금[^0-9]{0,12}(\d[\d,.\s억천백십만]*원)", body):
+        out["prizeTotal"], out["prizeText"] = parse_won(m[1]), f"총 {clean(m[1])}"
+    elif m := re.search(r"기프티콘|상품권|커피\s*쿠폰|모바일\s*쿠폰", body):
+        out["prizeText"] = m[0]
+    return out
+
+
 # ───────────── 수집·병합 ─────────────
 SOURCES = [
     dict(name="위비티", base=WEVITY, urls=wevity_list_urls, parse=parse_wevity_list, detail=parse_wevity_detail),
     dict(name="콘테스트코리아", base=CK, urls=ck_list_urls, parse=parse_ck_list, detail=parse_ck_detail),
+    # 진행 중인 공모가 한두 건뿐인 날도 있어 최소 건수를 두지 않는다(목록이 비면 해석 단계에서 실패 처리).
+    dict(name="소통24", base=SOTONG, urls=sotong_list_urls, parse=parse_sotong_list, detail=parse_sotong_detail,
+         detail_url=lambda c: sotong_url(c["id"][3:], "epilogueNewView"), min=0),
 ]
 DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
                "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed",
@@ -488,7 +557,8 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     f = Fetcher(src["base"])
     found: dict[str, dict] = {}
     errors = 0
-    for url in src["urls"]():
+    urls = src["urls"]()
+    for url in urls:
         try:
             for c in src["parse"](f.get(url), day):
                 found.setdefault(c["id"], c)
@@ -497,7 +567,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
         except Exception as e:                          # 한 페이지 실패는 건너뛴다
             errors += 1
             log.warning("[%s] 목록 실패: %s (%s)", src["name"], url, e)
-    if len(found) < MIN_ITEMS:
+    if len(found) < src.get("min", MIN_ITEMS) or errors == len(urls):
         raise ParseError(f"목록에서 {len(found)}건만 읽음 (오류 {errors}건) - 사이트 구조 변경 의심")
 
     # 뒤 페이지로 밀려난 기존 글도 마감 전까지는 유지한다.
@@ -523,7 +593,7 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
     for c in todo[:MAX_DETAILS]:
         try:
             # 위비티의 gbn=view는 조회수 처리 후 gbn=viewok로 이동하므로 최종 주소를 바로 연다.
-            c.update(src["detail"](f.get(c["url"].replace("gbn=view&", "gbn=viewok&"))))
+            c.update(src["detail"](f.get(src["detail_url"](c) if "detail_url" in src else c["url"].replace("gbn=view&", "gbn=viewok&"))))
             c["detailed"] = DETAIL_VERSION
             fails = 0
         except Exception as e:
