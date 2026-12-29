@@ -3,7 +3,8 @@
 
 원칙
 - robots.txt를 먼저 읽고, 허용된 주소만 요청 간격을 두고 순서대로 요청한다.
-- 공고 본문은 저장하지 않는다. 제목·주최·기간·상금 같은 사실 정보와 원문 링크만 저장한다.
+- 공고 본문은 저장하지 않는다. 제목·주최·기간·상금 같은 사실 정보와 원문 링크,
+  AI 사용 규정이 적힌 짧은 문구(70자 이내)만 저장한다.
 - 한 사이트가 실패하면 그 사이트의 기존 데이터를 유지하고,
   모두 실패하면 기존 JSON을 건드리지 않은 채 종료 코드 1로 끝낸다.
 
@@ -39,7 +40,7 @@ TIMEOUT = 20
 RETRIES = 2
 MAX_DETAILS = 90       # 사이트별 하루 상세 페이지 요청 상한. 넘친 항목은 다음 날 이어서 받는다.
 KDF_ITER = 600_000     # 비밀번호 대입 공격을 느리게 만드는 반복 횟수
-DETAIL_VERSION = 2     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
+DETAIL_VERSION = 3     # 상세 해석 규칙을 고치면 올린다. 기존 글도 상세를 다시 받는다.
 MIN_ITEMS = 3          # 이보다 적게 나오면 사이트 구조가 바뀐 것으로 보고 실패 처리
 
 # 위비티 분야 번호: 1 기획/아이디어, 2 광고/마케팅, 10 영상, 20 웹/IT, 23 문학/글, 25 네이밍/슬로건
@@ -182,9 +183,53 @@ def new_item(**kw) -> dict:
         id="", source="", title="", host="", fields=[], start=None, deadline=None,
         deadlineEstimated=True, target="", prizeText="", prizeTotal=None, prizeFirst=None,
         prizeIsCap=False, fee="", keywords=[], url="", alt=[], detailed=0,
+        ai="", aiNote="", bodyLen=0,         # ai: ban(금지·제한) | ok(허용 명시) | ""(언급 없음)
     )
     base.update(kw)
     return base
+
+
+def text_lines(el) -> list[str]:
+    """화면에서 줄이 바뀌는 곳을 기준으로 나눈 글. AI 문구를 줄 단위로 판단하는 데 쓴다."""
+    for x in el.find_all(["br", "p", "div", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6"]):
+        x.insert_before("\n")
+        x.append("\n") if x.name != "br" else None
+    return [t for t in (clean(x) for x in re.split(r"\n", el.get_text())) if t]
+
+
+AI_WORD = r"(?:(?<![A-Za-z])AI(?![A-Za-z])|인공지능|생성형|챗\s*GPT|Chat\s*GPT|미드저니)"
+AI_NO = (r"(?:금지|불가|제외|제한(?!\s*(?:없|이\s*없))|실격|탈락|취소|반려|불인정|무효|감점|안\s*됩|안\s*되|수\s*없|"
+         r"(?:허용|인정|허가|접수|심사)(?:하지|되지|하지는|되지는)\s*않|(?:사용|활용|이용)(?:하지|되지)\s*(?:않|마|말))")
+AI_YES = r"(?:(?<!불)가능|허용|무방|권장|환영|필수|자유|제한\s*(?:없|이\s*없)|수\s*있)"
+# '미표기 시 실격', '저작권 침해 시 취소'처럼 조건이 붙은 문장은 AI 사용 자체를 막는 것이 아니다.
+AI_IF = r"미\s*(?:표기|기재|명시|고지|제출|표시)|(?:밝히|명시|표기|기재|고지|표시|제출|공개)하?지\s*않|침해|표절|도용|허위"
+
+
+def ai_policy(lines: list[str]) -> tuple[str, str]:
+    """공고문에서 AI 사용을 막거나 허용하는 문장을 찾는다. (판정, 근거 문구)"""
+    verdict = ("", "")
+    for line in lines:
+        for part in re.split(r"(?<=[.;。])\s+|\s[■□※●○▶•·]\s", line):
+            word = re.search(AI_WORD, part, re.I)
+            if not word:
+                continue
+            note = clean(part[max(0, word.start() - 15):word.start() + 55])
+            near = part[max(0, word.start() - 5):word.end() + 45]
+            near = re.split(r"실존|초상|타인|제3자", near)[0]   # 이 뒤의 금지는 AI가 아닌 다른 대상에 관한 것
+            before = part[max(0, word.start() - 25):word.start()]
+            if (re.search(AI_NO, near) or re.search(r"(?:금지|불가|제외)\s*[:(\-]", before)) and not re.search(AI_IF, near):
+                return "ban", note                     # 금지 문구가 하나라도 있으면 금지로 본다
+            if re.search(AI_YES, near) and not verdict[0]:
+                verdict = ("ok", note)
+    return verdict
+
+
+def body_fee(text: str) -> str:
+    """본문에 참가비·출품료 금액이 적혀 있으면 '유료'."""
+    for m in re.finditer(r"(?:참가비|참가\s*비용|참가료|접수비|접수료|출품료|출품비|응모료|응모비|심사비)([^0-9]{0,15})(\d[\d,]*\s*(?:만|천)?\s*원)([^.\n]{0,12})", text):
+        if not re.search(r"무료|없|지원|면제|지급", m[1] + m[3]) and parse_won(m[2]):
+            return "유료"
+    return ""
 
 
 def body_keywords(text: str) -> list[str]:
@@ -271,13 +316,17 @@ def parse_wevity_detail(html: bytes | str) -> dict:
         parts = list(dict.fromkeys(p for p in (clean(x) for x in host.split(" / ")) if p))
         out["host"] = " / ".join(parts)
 
-    body = ""
+    body, lines = "", []
     node = soup.find(string=re.compile(r"^\s*상세내용\s*$"))
     box = node.parent if node else None
-    while box is not None and len(clean(box.get_text(" "))) < 150 and box.name not in ("body", "html"):
-        box = box.parent
-    if box is not None and box.name not in ("body", "html"):
-        body = clean(box.get_text(" "))
+    for _ in range(4):                                 # 제목 줄에서 본문 전체를 감싼 칸까지 올라간다
+        up = box.parent if box is not None else None
+        if up is None or up.name in ("body", "html") or labelled_li(up, "응모대상"):
+            break                                      # 정보표까지 포함되기 직전에 멈춘다
+        box = up
+    if box is not None:
+        lines = [x for x in text_lines(box) if not re.match(r"상세내용$|※ 본 내용은 참고|본 정보의 사실|반드시 주최사", x)]
+        body = clean(" ".join(lines))
 
     total, first = labelled_li(soup, "총 상금"), labelled_li(soup, "1등 상금")
     out["prizeTotal"], out["prizeFirst"] = parse_won(total), parse_won(first)
@@ -294,6 +343,9 @@ def parse_wevity_detail(html: bytes | str) -> dict:
         text.append(gift[0])
     out["prizeText"] = " · ".join(x for x in text if x)
     out["keywords"] = body_keywords(body)
+    out["ai"], out["aiNote"] = ai_policy(lines)
+    out["bodyLen"] = len(body)
+    out["fee"] = body_fee(body)
     return out
 
 
@@ -401,8 +453,11 @@ def parse_ck_detail(html: bytes | str) -> dict:
         for sib in h2.find_next_siblings():
             if sib.name in ("h1", "h2"):
                 break
-            body.append(sib.get_text(" "))
+            body += text_lines(sib)
     out["keywords"] = body_keywords(clean(" ".join(body)))
+    out["ai"], out["aiNote"] = ai_policy(body)
+    out["bodyLen"] = len(" ".join(body))
+    out["fee"] = out.get("fee") or body_fee(" ".join(body))
     return out
 
 
@@ -412,7 +467,8 @@ SOURCES = [
     dict(name="콘테스트코리아", base=CK, urls=ck_list_urls, parse=parse_ck_list, detail=parse_ck_detail),
 ]
 DETAIL_KEYS = ("host", "fields", "start", "deadline", "deadlineEstimated", "target", "prizeText", "prizeTotal",
-               "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed")
+               "prizeFirst", "prizeIsCap", "fee", "keywords", "detailed",
+               "ai", "aiNote", "bodyLen")
 
 
 def is_open(c: dict, day: date) -> bool:
@@ -441,7 +497,8 @@ def collect(src: dict, old: dict[str, dict], day: date) -> list[dict]:
         if prev["source"] == src["name"]:
             found.setdefault(cid, prev)
 
-    merged_before = {a["id"] for c in old.values() for a in c.get("alt", [])}
+    merged_before = {a["id"] for c in old.values() for a in c.get("alt", [])
+                     if c.get("detailed") == DETAIL_VERSION}
     todo = []
     for cid, c in found.items():
         if cid in merged_before:                       # 이미 다른 글과 합쳐진 중복
@@ -502,6 +559,11 @@ def dedupe(items: list[dict]) -> list[dict]:
             twin["alt"].append(dict(id=c["id"], source=c["source"], url=c["url"]))
             for k in ("prizeText", "prizeTotal", "prizeFirst", "target", "start", "fee"):
                 twin[k] = twin.get(k) or c.get(k)
+            if c["fee"] == "유료":
+                twin["fee"] = "유료"
+            if c["ai"] == "ban" or not twin["ai"]:     # 한쪽 공고에라도 금지 문구가 있으면 금지
+                twin["ai"], twin["aiNote"] = c["ai"] or twin["ai"], c["aiNote"] or twin["aiNote"]
+            twin["bodyLen"] = max(twin["bodyLen"], c["bodyLen"])
             twin["keywords"] = list(dict.fromkeys(twin["keywords"] + c["keywords"]))
         for k in keys:
             seen.setdefault(k, twin or c)
