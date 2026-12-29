@@ -63,6 +63,7 @@ h1{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 auto 0 0}
 .hint{color:var(--sub);font-size:13.5px;margin:0 0 10px}
 .count{color:var(--sub);font-size:13px;margin:0 0 10px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;padding-bottom:24px}
+*{touch-action:manipulation}                              /* 두 번 눌러 확대 끄기. 두 손가락 확대는 그대로 */
 .card{cursor:pointer;-webkit-tap-highlight-color:transparent;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;min-width:0}
 .top{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub)}
 .dday{font-weight:800;font-size:14px;padding:3px 9px;border-radius:8px;background:var(--soft);color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
