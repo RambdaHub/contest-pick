@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-29T12:00:15+09:00",
- "count": 135,
+ "updatedAt": "2026-12-29T12:17:20+09:00",
+ "count": 138,
  "contests": [
   {
    "id": "ck-202612090011",
@@ -24,7 +24,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612090011",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 558
   },
   {
    "id": "wv-112682",
@@ -47,7 +50,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112682",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 745
   },
   {
    "id": "ck-202612150025",
@@ -69,7 +75,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612150025",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 546
   },
   {
    "id": "ck-202612160010",
@@ -94,7 +103,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612160010",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 330
   },
   {
    "id": "ck-202612210038",
@@ -118,7 +130,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202612210038",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 467
   },
   {
    "id": "wv-113051",
@@ -147,7 +162,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113051",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 520
   },
   {
    "id": "wv-113077",
@@ -169,7 +187,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113077",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 470
   },
   {
    "id": "ck-202611270004",
@@ -195,7 +216,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202611270004",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 759
   },
   {
    "id": "ck-202611270039",
@@ -219,7 +243,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611270039",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1416
   },
   {
    "id": "ck-202612130008",
@@ -245,7 +272,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612130008",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ban",
+   "aiNote": "같은 학교의 AI 온이음 미참여 학생은 팀원으로 참여할 수 없습니다.",
+   "bodyLen": 1254
   },
   {
    "id": "ck-202612150004",
@@ -267,7 +297,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612150004",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 471
   },
   {
    "id": "ck-202612160015",
@@ -291,7 +324,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160015",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 288
   },
   {
    "id": "ck-202612170007",
@@ -315,7 +351,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612170007",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 424
   },
   {
    "id": "ck-202612210045",
@@ -339,7 +378,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612210045",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 166
   },
   {
    "id": "ck-202612210048",
@@ -366,7 +408,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612210048",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "직접 찍거나 AI로 만든 40초 내외 릴스도 가능합니다.",
+   "bodyLen": 820
   },
   {
    "id": "ck-202612220029",
@@ -390,7 +435,35 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220029",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 473
+  },
+  {
+   "id": "ck-202612220040",
+   "source": "콘테스트코리아",
+   "title": "KIMUN WORKSHOP 2027",
+   "host": "경희대학교 모의유엔 사무국",
+   "fields": [
+    "학문·과학·IT"
+   ],
+   "start": "2026-11-16",
+   "deadline": "2026-12-31",
+   "deadlineEstimated": false,
+   "target": "중학생, 고등학생",
+   "prizeText": "없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "무료",
+   "keywords": [],
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612220040",
+   "alt": [],
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 257
   },
   {
    "id": "ck-202612280001",
@@ -415,7 +488,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612280001",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 367
   },
   {
    "id": "wv-112588",
@@ -437,7 +513,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112588",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 722
   },
   {
    "id": "wv-113042",
@@ -462,7 +541,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113042",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 744
   },
   {
    "id": "wv-113050",
@@ -484,7 +566,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113050",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 37
   },
   {
    "id": "wv-113113",
@@ -506,7 +591,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113113",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1101
   },
   {
    "id": "ck-202612160009",
@@ -528,7 +616,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612160009",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 579
   },
   {
    "id": "ck-202612220042",
@@ -552,7 +643,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612220042",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 632
   },
   {
    "id": "ck-202612280032",
@@ -580,7 +674,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612280032",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "※ 생성형AI 활용 가능 (단, 반드시 사용 도구 및 활용범위 명시 필수)",
+   "bodyLen": 3276
   },
   {
    "id": "wv-112768",
@@ -600,7 +697,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112768",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 344
   },
   {
    "id": "wv-113089",
@@ -616,11 +716,14 @@
    "prizeTotal": null,
    "prizeFirst": null,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "유료",
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113089",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 3681
   },
   {
    "id": "ck-202612160018",
@@ -642,7 +745,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160018",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 369
   },
   {
    "id": "wv-112589",
@@ -667,7 +773,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112589",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "생성형 AI로 자유 주제의 영화•드라마를 만드는 AI 스토리텔링 부문과 뉴테이크의 영상 제작 경험을",
+   "bodyLen": 2340
   },
   {
    "id": "wv-113114",
@@ -693,7 +802,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113114",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1784
   },
   {
    "id": "wv-112508",
@@ -711,7 +823,7 @@
    "prizeTotal": 10000000,
    "prizeFirst": 1000000,
    "prizeIsCap": true,
-   "fee": "",
+   "fee": "유료",
    "keywords": [
     "AI",
     "숏폼",
@@ -719,7 +831,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112508",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "이미지 생성 AI와 영상 생성 및 편집 AI, 음성 합성 등 AI 활용이 가능하며, 출품 시 활용 여부와 내역을",
+   "bodyLen": 1518
   },
   {
    "id": "wv-112961",
@@ -751,7 +866,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612190008"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1641
   },
   {
    "id": "wv-112984",
@@ -775,7 +893,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112984",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 439
   },
   {
    "id": "wv-113100",
@@ -803,7 +924,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612270002"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 494
   },
   {
    "id": "ck-202612170005",
@@ -825,7 +949,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612170005",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 354
   },
   {
    "id": "ck-202612210027",
@@ -849,7 +976,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612210027",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 791
   },
   {
    "id": "ck-202612240020",
@@ -871,7 +1001,37 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240020",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 792
+  },
+  {
+   "id": "ck-202612250001",
+   "source": "콘테스트코리아",
+   "title": "2027 제6회 전국 장애·非장애 대학(원)생 창업경진대회",
+   "host": "한경국립대학교, 충북대학교, 부산대학교/청년장애인 창업공유대학 (12개 대학)",
+   "fields": [
+    "아이디어·건축·창업"
+   ],
+   "start": "2026-12-11",
+   "deadline": "2027-01-10",
+   "deadlineEstimated": false,
+   "target": "대학생, 대학원생",
+   "prizeText": "상금(총상금 : 1,080만원 / 1위 : 300만원)",
+   "prizeTotal": 10800000,
+   "prizeFirst": 3000000,
+   "prizeIsCap": false,
+   "fee": "무료",
+   "keywords": [
+    "아이디어"
+   ],
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612250001",
+   "alt": [],
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 692
   },
   {
    "id": "wv-112240",
@@ -887,7 +1047,7 @@
    "prizeTotal": 1500000,
    "prizeFirst": 500000,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "웹소설",
     "홍보"
@@ -900,7 +1060,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611090005"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1556
   },
   {
    "id": "wv-112755",
@@ -928,7 +1091,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112755",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "만 활용한 간단한 영상부터 AI 영상 제작 및 편집 기법을 활용한 작품까지 누구나 자유롭게 출품할 수 있습니다.",
+   "bodyLen": 1738
   },
   {
    "id": "wv-112811",
@@ -950,7 +1116,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112811",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 134
   },
   {
    "id": "wv-112881",
@@ -974,7 +1143,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112881",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 508
   },
   {
    "id": "wv-112972",
@@ -996,7 +1168,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112972",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 455
   },
   {
    "id": "wv-113052",
@@ -1018,7 +1193,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113052",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 173
   },
   {
    "id": "ck-202612210025",
@@ -1042,29 +1220,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612210025",
    "alt": [],
-   "detailed": 2
-  },
-  {
-   "id": "ck-202612220026",
-   "source": "콘테스트코리아",
-   "title": "VIVID RE:PLAY 2.5 AI 영상 공모전",
-   "host": "(주)아캐인 (ARKAIN)",
-   "fields": [
-    "사진·영상·영화제"
-   ],
-   "start": "2026-12-21",
-   "deadline": "2027-01-11",
-   "deadlineEstimated": false,
-   "target": "중학생, 고등학생, 대학생, 대학원생, 일반인, 해당자",
-   "prizeText": "",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026",
-   "alt": [],
-   "detailed": 0
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1003
   },
   {
    "id": "wv-112965",
@@ -1096,7 +1255,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180005"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "AI로 만드는 왕건카레 홍보 영상 (자유 주제)",
+   "bodyLen": 794
   },
   {
    "id": "wv-113034",
@@ -1121,7 +1283,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113034",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 737
   },
   {
    "id": "wv-113058",
@@ -1150,12 +1315,15 @@
      "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993"
     },
     {
-     "id": "ck-202612190003",
+     "id": "ck-202612220026",
      "source": "콘테스트코리아",
-     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612190003"
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "성 툴로 영상 제작 (외부 AI 툴은 보조로 사용 가능)",
+   "bodyLen": 1915
   },
   {
    "id": "ck-202612160027",
@@ -1180,7 +1348,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612160027",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 991
   },
   {
    "id": "ck-202612210043",
@@ -1202,7 +1373,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612210043",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 352
   },
   {
    "id": "wv-113046",
@@ -1224,7 +1398,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113046",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 718
   },
   {
    "id": "wv-113088",
@@ -1249,7 +1426,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113088",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1739
   },
   {
    "id": "ck-202612210044",
@@ -1271,7 +1451,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612210044",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 499
   },
   {
    "id": "ck-202612220024",
@@ -1293,7 +1476,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612220024",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 735
   },
   {
    "id": "ck-202612230005",
@@ -1315,7 +1501,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612230005",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1092
   },
   {
    "id": "wv-110179",
@@ -1335,7 +1524,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110179",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 548
   },
   {
    "id": "wv-110750",
@@ -1360,7 +1552,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=110750",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 464
   },
   {
    "id": "wv-112840",
@@ -1378,7 +1573,7 @@
    "prizeTotal": null,
    "prizeFirst": null,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "아이디어"
    ],
@@ -1390,7 +1585,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612130006"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1739
   },
   {
    "id": "wv-112853",
@@ -1414,7 +1612,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112853",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 875
   },
   {
    "id": "wv-112913",
@@ -1432,7 +1633,7 @@
    "prizeTotal": 10000000,
    "prizeFirst": 2000000,
    "prizeIsCap": true,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "슬로건",
     "AI",
@@ -1447,7 +1648,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612210004"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "- 생성형 AI 활용 필수",
+   "bodyLen": 1032
   },
   {
    "id": "wv-112948",
@@ -1469,7 +1673,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112948",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1276
   },
   {
    "id": "wv-113057",
@@ -1497,7 +1704,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612200002"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 383
   },
   {
    "id": "ck-202612190012",
@@ -1521,7 +1731,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612190012",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 305
   },
   {
    "id": "wv-113011",
@@ -1547,7 +1760,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113011",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "- 생성형 AI 기반 영상 또는 이미지 생성 과정 필수",
+   "bodyLen": 4607
   },
   {
    "id": "wv-113061",
@@ -1575,7 +1791,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180001"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 649
   },
   {
    "id": "wv-113096",
@@ -1600,7 +1819,37 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113096",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 587
+  },
+  {
+   "id": "wv-113131",
+   "source": "위비티",
+   "title": "대전청소년수련마을 청소년운영위원회 19기 신규 위원 모집",
+   "host": "대전청소년수련마을",
+   "fields": [
+    "기타"
+   ],
+   "start": "2026-12-22",
+   "deadline": "2027-01-17",
+   "deadlineEstimated": false,
+   "target": "대학생, 청소년, 기타",
+   "prizeText": "다양한 혜택",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "홍보"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113131",
+   "alt": [],
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 847
   },
   {
    "id": "ck-202612220027",
@@ -1622,7 +1871,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612220027",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 899
   },
   {
    "id": "wv-112998",
@@ -1647,7 +1899,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112998",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 986
   },
   {
    "id": "wv-113090",
@@ -1665,7 +1920,7 @@
    "prizeTotal": null,
    "prizeFirst": null,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113090",
    "alt": [
@@ -1675,7 +1930,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612240023"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 970
   },
   {
    "id": "ck-202612210012",
@@ -1700,7 +1958,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612210012",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 859
   },
   {
    "id": "wv-112645",
@@ -1722,7 +1983,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112645",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 27
   },
   {
    "id": "wv-113010",
@@ -1742,7 +2006,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113010",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 200
   },
   {
    "id": "wv-113039",
@@ -1766,7 +2033,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113039",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 327
   },
   {
    "id": "wv-113041",
@@ -1788,7 +2058,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113041",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 942
   },
   {
    "id": "ck-202612240009",
@@ -1810,7 +2083,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612240009",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 652
   },
   {
    "id": "wv-112262",
@@ -1834,7 +2110,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112262",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "될 수 있으며, 이를 위해 AI 또는 PSD 등 수정 가능한 원본 파일을 별도로 제출받습니다.",
+   "bodyLen": 1043
   },
   {
    "id": "ck-202612220009",
@@ -1858,7 +2137,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220009",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 801
   },
   {
    "id": "ck-202612230001",
@@ -1880,7 +2162,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230001",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 309
   },
   {
    "id": "wv-112714",
@@ -1904,7 +2189,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112714",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 23
   },
   {
    "id": "wv-113091",
@@ -1934,7 +2222,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612240026"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ban",
+   "aiNote": "가수 등 타인의 목소리를 AI로 무단 사용한 곡은 제출할 수 없습니다.",
+   "bodyLen": 1422
   },
   {
    "id": "ck-202612160016",
@@ -1958,7 +2249,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160016",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1602
   },
   {
    "id": "wv-113063",
@@ -1980,7 +2274,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113063",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 420
   },
   {
    "id": "ck-202612220028",
@@ -2002,7 +2299,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612220028",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 404
   },
   {
    "id": "ck-202612040007",
@@ -2026,7 +2326,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612040007",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 926
   },
   {
    "id": "ck-202612100032",
@@ -2050,7 +2353,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612100032",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1277
   },
   {
    "id": "ck-202612230006",
@@ -2072,7 +2378,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230006",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 210
   },
   {
    "id": "wv-112300",
@@ -2094,7 +2403,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112300",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 654
   },
   {
    "id": "ck-202612040049",
@@ -2120,7 +2432,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612040049",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "- AI를 사용한 경우 어디에, 어떻게 사용했는지 명시 필수 (많이 사용했다고 불이익 없음)",
+   "bodyLen": 1257
   },
   {
    "id": "ck-202612210036",
@@ -2145,7 +2460,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612210036",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "※ 수상작은 추후 AI 전개도 또는 PSD 원본 파일 제출 필수",
+   "bodyLen": 721
   },
   {
    "id": "wv-109996",
@@ -2165,7 +2483,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=109996",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 547
   },
   {
    "id": "wv-112034",
@@ -2189,7 +2510,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112034",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "- AI 활용 가능 (배경·공간 연출 및 영상 제작)",
+   "bodyLen": 1018
   },
   {
    "id": "wv-112964",
@@ -2212,7 +2536,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112964",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 33
   },
   {
    "id": "wv-112978",
@@ -2230,12 +2557,13 @@
    "prizeTotal": null,
    "prizeFirst": null,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "아이디어",
     "AI",
     "생성형",
-    "숏폼"
+    "숏폼",
+    "홍보"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112978",
    "alt": [
@@ -2245,7 +2573,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612180014"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1308
   },
   {
    "id": "wv-113095",
@@ -2269,7 +2600,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113095",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 906
   },
   {
    "id": "wv-113099",
@@ -2287,7 +2621,7 @@
    "prizeTotal": null,
    "prizeFirst": null,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "AI"
    ],
@@ -2299,7 +2633,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612270001"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "- 인터넷 검색과 ChatGPT 등 AI 도구 사용 가능",
+   "bodyLen": 1118
   },
   {
    "id": "wv-113123",
@@ -2323,7 +2660,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113123",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 979
   },
   {
    "id": "ck-202611230006",
@@ -2351,7 +2691,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202611230006",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ban",
+   "aiNote": "- 생성형 AI가 만든 이미지는 작품 그림으로 쓸 수 없어요.",
+   "bodyLen": 1078
   },
   {
    "id": "wv-112725",
@@ -2373,7 +2716,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112725",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 25
   },
   {
    "id": "wv-113019",
@@ -2395,7 +2741,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113019",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 415
   },
   {
    "id": "wv-113062",
@@ -2410,10 +2759,10 @@
    "deadlineEstimated": false,
    "target": "기타",
    "prizeText": "다양한 혜택",
-   "prizeTotal": null,
-   "prizeFirst": null,
+   "prizeTotal": 10000000,
+   "prizeFirst": 1000000,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "아이디어"
    ],
@@ -2425,7 +2774,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230020"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1511
   },
   {
    "id": "ck-202612110002",
@@ -2451,7 +2803,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612110002",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1409
   },
   {
    "id": "ck-202612210033",
@@ -2473,7 +2828,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031810001&str_no=202612210033",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 314
   },
   {
    "id": "ck-202612220004",
@@ -2497,7 +2855,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612220004",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1245
   },
   {
    "id": "wv-112905",
@@ -2521,7 +2882,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112905",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 326
   },
   {
    "id": "wv-112933",
@@ -2551,7 +2915,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612150008"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 341
   },
   {
    "id": "wv-113127",
@@ -2579,7 +2946,35 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612290001"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 821
+  },
+  {
+   "id": "wv-113134",
+   "source": "위비티",
+   "title": "[2027 남이섬세계책나라축제] 국제 어린이 미술 공모전",
+   "host": "세계책나라축제위원회(남이섬) / 남이섬교육문화그룹",
+   "fields": [
+    "예체능/미술/음악"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-12",
+   "deadlineEstimated": false,
+   "target": "어린이",
+   "prizeText": "다양한 혜택",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113134",
+   "alt": [],
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 882
   },
   {
    "id": "ck-202612210023",
@@ -2606,7 +3001,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612210023",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ban",
+   "aiNote": "리지널 작품(커버·리믹스, 생성형 AI로 생성한 작품 출품 불가)",
+   "bodyLen": 1178
   },
   {
    "id": "wv-112681",
@@ -2628,7 +3026,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112681",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1082
   },
   {
    "id": "wv-112850",
@@ -2652,7 +3053,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112850",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1301
   },
   {
    "id": "wv-113067",
@@ -2676,7 +3080,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113067",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 27
   },
   {
    "id": "wv-113084",
@@ -2704,7 +3111,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240021"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1780
   },
   {
    "id": "wv-112823",
@@ -2722,13 +3132,16 @@
    "prizeTotal": 20000000,
    "prizeFirst": 10000000,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "유료",
    "keywords": [
     "네이밍"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112823",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 369
   },
   {
    "id": "ck-202612170021",
@@ -2755,7 +3168,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612170021",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ban",
+   "aiNote": "(+캡션 20단어), 연출·AI 생성 불가",
+   "bodyLen": 1827
   },
   {
    "id": "ck-202612240007",
@@ -2777,7 +3193,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612240007",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 202
   },
   {
    "id": "wv-111899",
@@ -2797,7 +3216,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=111899",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 415
   },
   {
    "id": "wv-112687",
@@ -2821,7 +3243,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112687",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ban",
+   "aiNote": "※ AI 제작 작품은 응모할 수 없습니다.",
+   "bodyLen": 1220
   },
   {
    "id": "wv-113045",
@@ -2843,7 +3268,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113045",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 21
   },
   {
    "id": "wv-112646",
@@ -2865,7 +3293,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112646",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1274
   },
   {
    "id": "wv-112693",
@@ -2896,7 +3327,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612040009"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "AI는 자료 조사, 맞춤법 다듬기 같은 보조 용도로만 쓸 수 있고, AI가 쓴 글을 본문으로 올릴",
+   "bodyLen": 1174
   },
   {
    "id": "wv-112816",
@@ -2920,7 +3354,10 @@
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112816",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 325
   },
   {
    "id": "ck-202612020002",
@@ -2946,7 +3383,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612020002",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1961
   },
   {
    "id": "wv-113078",
@@ -2974,7 +3414,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612240008"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 2121
   },
   {
    "id": "ck-202612250002",
@@ -2996,7 +3439,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612250002",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1437
   },
   {
    "id": "wv-113085",
@@ -3014,7 +3460,7 @@
    "prizeTotal": 2000000,
    "prizeFirst": 1000000,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "AI",
     "생성형",
@@ -3029,7 +3475,10 @@
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612250003"
     }
    ],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "ok",
+   "aiNote": "투하우스를 홍보할 수 있는 AI 영상",
+   "bodyLen": 1200
   },
   {
    "id": "ck-202612140029",
@@ -3053,7 +3502,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612140029",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1867
   },
   {
    "id": "wv-112800",
@@ -3075,7 +3527,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112800",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 649
   },
   {
    "id": "ck-202612160024",
@@ -3099,7 +3554,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030810001&str_no=202612160024",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 342
   },
   {
    "id": "ck-202611040026",
@@ -3125,7 +3583,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202611040026",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 2456
   },
   {
    "id": "wv-113044",
@@ -3147,7 +3608,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113044",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 482
   },
   {
    "id": "ck-202612240029",
@@ -3169,7 +3633,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612240029",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 777
   },
   {
    "id": "ck-202612240005",
@@ -3193,7 +3660,10 @@
    ],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240005",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1461
   },
   {
    "id": "ck-202612240030",
@@ -3215,7 +3685,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240030",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 594
   },
   {
    "id": "ck-202612240031",
@@ -3237,7 +3710,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612240031",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 535
   },
   {
    "id": "ck-202612280033",
@@ -3259,7 +3735,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612280033",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 747
   },
   {
    "id": "ck-202612240011",
@@ -3281,7 +3760,10 @@
    "keywords": [],
    "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612240011",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1553
   },
   {
    "id": "wv-113055",
@@ -3303,7 +3785,10 @@
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113055",
    "alt": [],
-   "detailed": 2
+   "detailed": 3,
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 140
   }
  ]
 }
