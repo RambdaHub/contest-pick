@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-30T10:57:28+09:00",
- "count": 913,
+ "updatedAt": "2026-12-30T11:02:47+09:00",
+ "count": 912,
  "contests": [
   {
    "id": "ck-202612150025",
@@ -9257,6 +9257,11 @@
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113058",
    "alt": [
     {
+     "id": "wv-112993",
+     "source": "위비티",
+     "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993"
+    },
+    {
      "id": "ck-202612220026",
      "source": "콘테스트코리아",
      "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612220026"
@@ -9672,42 +9677,6 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 129
-  },
-  {
-   "id": "wv-112993",
-   "source": "위비티",
-   "title": "VIVID RE:PLAY 2.5 AI 영상 창작 공모전",
-   "host": "(주)아캐인",
-   "fields": [
-    "영상/UCC/사진"
-   ],
-   "start": null,
-   "deadline": "2027-01-12",
-   "deadlineEstimated": true,
-   "target": "",
-   "prizeText": "",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112993",
-   "alt": [],
-   "detailed": 0,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 0
   },
   {
    "id": "wv-113146",
