@@ -1,6 +1,6 @@
 {
- "updatedAt": "2026-12-30T11:02:47+09:00",
- "count": 912,
+ "updatedAt": "2026-12-30T13:18:15+09:00",
+ "count": 915,
  "contests": [
   {
    "id": "ck-202612150025",
@@ -13380,6 +13380,44 @@
    "bodyLen": 90
   },
   {
+   "id": "wv-113152",
+   "source": "위비티",
+   "title": "마포구학교밖청소년지원센터 정서멘토링 온기종기 6기 멘토 모집",
+   "host": "마포구학교밖청소년지원센터",
+   "fields": [
+    "기타"
+   ],
+   "start": "2026-12-30",
+   "deadline": "2027-01-25",
+   "deadlineEstimated": false,
+   "target": "대학생",
+   "prizeText": "다양한 혜택",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113152",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [],
+   "onsite": true,
+   "ocr": true,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "작품 공모보다 함께 활동할 사람을 뽑는 모집으로 보여요."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 704
+  },
+  {
    "id": "kg-binary-battle-ml-bank-customer-churn-challenge",
    "source": "Kaggle",
    "title": "Binary Battle ML: Bank Customer Churn Challenge",
@@ -15048,6 +15086,47 @@
    "bodyLen": 979
   },
   {
+   "id": "wv-113151",
+   "source": "위비티",
+   "title": "이비터짐 서포터즈(앱 테스터) 모집",
+   "host": "주식회사 갈라랩스",
+   "fields": [
+    "기타"
+   ],
+   "start": "2026-12-30",
+   "deadline": "2027-01-31",
+   "deadlineEstimated": false,
+   "target": "일반인, 대학생, 청소년",
+   "prizeText": "다양한 혜택",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113151",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "문구·이름"
+   ],
+   "onsite": true,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "작품 공모보다 함께 활동할 사람을 뽑는 모집으로 보여요.",
+    "소개: 이비터짐 서포터즈(앱 테스터)를 모집합니다"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 961
+  },
+  {
    "id": "kg-arc-forge-compositional-abstraction-under-shift",
    "source": "Kaggle",
    "title": "ARC-Forge: Compositional Abstraction Under Shift",
@@ -15089,6 +15168,50 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 172
+  },
+  {
+   "id": "kg-beyond-limits-2027",
+   "source": "Kaggle",
+   "title": "BEYOND LIMITS 2027",
+   "host": "Kaggle",
+   "fields": [
+    "AI/ML",
+    "커뮤니티"
+   ],
+   "start": "2026-12-30",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.kaggle.com/competitions/beyond-limits-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T05:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "원문 소개: Build innovative projects in AI, science, software, and…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 87
   },
   {
    "id": "kg-earth-breathing",
