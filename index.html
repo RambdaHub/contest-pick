@@ -204,7 +204,7 @@ body.wsediting .toast{bottom:calc(76px + var(--kb,0px) + env(safe-area-inset-bot
   <div id="listView">
   <div class="tools">
     <input class="field" type="search" id="q" placeholder="제목·주최 검색" aria-label="제목·주최 검색">
-    <select class="field" id="sort" aria-label="정렬"><option value="score">추천순</option><option value="deadline">마감 임박순</option><option value="prize">상금순</option></select>
+    <select class="field" id="sort" aria-label="정렬"><option value="score">추천순</option><option value="deadline">마감 임박순</option><option value="prize">상금순</option><option value="easy">난이도순</option></select>
     <select class="field" id="minPrize" aria-label="총상금 필터"><option value="0">상금 전체</option><option value="500000">50만원 이상</option><option value="1000000">100만원 이상</option><option value="3000000">300만원 이상</option><option value="5000000">500만원 이상</option><option value="10000000">1,000만원 이상</option></select>
     <button class="toggle" id="openOnly">제한없음만</button>
     <button class="toggle" id="smallOk">소액 포함</button>
@@ -321,7 +321,7 @@ function cleanSet(s){
     likes:list(s.likes,x=>({k:x.k,w:Math.min(3,Math.max(0,x.w|0))}))||d.likes,
     bans:(b=>b?[...b,...d.bans.filter(x=>!b.some(y=>y.k===x.k))]:d.bans)(list(s.bans,x=>({k:x.k,on:!!x.on}))), // 새로 생긴 기본 제외어는 기존 설정에도 켠다
     banMode:s.banMode==='minus'?'minus':'hide',openOnly:!!s.openOnly,smallOk:s.smallOk!==false,minPrize:Number(s.minPrize)||0,
-    unknownPrize:s.unknownPrize!==false,unknownTarget:s.unknownTarget!==false,sort:['score','deadline','prize'].includes(s.sort)?s.sort:'score'};
+    unknownPrize:s.unknownPrize!==false,unknownTarget:s.unknownTarget!==false,sort:['score','deadline','prize','easy'].includes(s.sort)?s.sort:'score'};
 }
 function cleanMarks(m){
   const out={}; if(m&&typeof m==='object')for(const[id,v]of Object.entries(m))
@@ -550,7 +550,8 @@ function lists(){
   return L;
 }
 const SORT={score:(x,y)=>y.score-x.score||(x.d??999)-(y.d??999),
-  deadline:(x,y)=>rank(x.d)-rank(y.d)||y.score-x.score,prize:(x,y)=>(y.a??-1)-(x.a??-1)||y.score-x.score};
+  deadline:(x,y)=>rank(x.d)-rank(y.d)||y.score-x.score,prize:(x,y)=>(y.a??-1)-(x.a??-1)||y.score-x.score,
+  easy:(x,y)=>(x.lv||9)-(y.lv||9)||y.score-x.score};              // 쉬운 것부터, 난이도 미확인은 맨 뒤
 const rank=d=>d==null?9e3:d<0?1e4-d:d;
 
 /* ───────── 화면 ───────── */
