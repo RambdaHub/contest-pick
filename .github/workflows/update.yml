@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # Actions 탭에서 직접 실행
   push:
     branches: [main]
-    paths: [index.html, scraper.py, briefs.json, .github/workflows/update.yml]
+    paths: [index.html, manifest.json, "*.png", scraper.py, briefs.json, .github/workflows/update.yml]
 
 concurrency:
   group: contest-pick
@@ -68,7 +68,7 @@ jobs:
           ref: main
       - run: |
           mkdir -p _site
-          cp index.html _site/
+          cp index.html manifest.json apple-touch-icon.png icon-192.png icon-512.png favicon.png _site/
           cp -r data _site/ 2>/dev/null || echo "아직 수집된 데이터 없음"
       - uses: actions/upload-pages-artifact@v5
         with:
