@@ -1,2744 +1,7 @@
 {
- "updatedAt": "2026-12-31T13:29:50+09:00",
- "count": 948,
+ "updatedAt": "2027-01-01T13:46:29+09:00",
+ "count": 922,
  "contests": [
-  {
-   "id": "ck-202611270004",
-   "source": "콘테스트코리아",
-   "title": "제1회 기프트하다 슬로건 공모전",
-   "host": "기프트하다/기프트하다",
-   "fields": [
-    "네이밍·슬로건"
-   ],
-   "start": "2026-12-01",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "누구나, 유치원, 초등학생, 중학생, 고등학생, 대학생, 대학원생, 일반인, 외국인",
-   "prizeText": "상금(총상금 : 5만원 / 1위 : 5만원)",
-   "prizeTotal": 50000,
-   "prizeFirst": 50000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "슬로건",
-    "이미지",
-    "홍보"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030210001&str_no=202611270004",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "문구·이름"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "짧은 문구(슬로건·표어)를 내는 공모예요.",
-    "주제: 기프트하다 브랜드 슬로건 (판촉물·기념품·답례품을 쉽고 빠르게 주문하는…",
-    "형식: 내용: 슬로건(20자 이내), 짧은 설명(3줄 이내), 이름, 연락처"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 759
-  },
-  {
-   "id": "ck-202611270039",
-   "source": "콘테스트코리아",
-   "title": "도리당 사진리뷰 공모전",
-   "host": "주식회사 도리당",
-   "fields": [
-    "사진·영상·영화제"
-   ],
-   "start": "2026-12-01",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "누구나, 유치원, 초등학생, 중학생, 고등학생, 대학생, 대학원생, 일반인, 외국인",
-   "prizeText": "상금+상품(총상금 : 500만원 / 1위 : 100만원 / 배달의민족 상품권 2만원권)",
-   "prizeTotal": 5000000,
-   "prizeFirst": 1000000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "슬로건"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202611270039",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "사진을 내는 공모예요.",
-    "소개: 도리당은 ‘닭도리탕은 역시, 도리당’이라는 슬로건을 바탕으로 고객에게…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 1416
-  },
-  {
-   "id": "ck-202612130008",
-   "source": "콘테스트코리아",
-   "title": "AI 온이음 DREAM 챌린지 - AI 경진대회",
-   "host": "교육부, 한국장학재단",
-   "fields": [
-    "학문·과학·IT"
-   ],
-   "start": "2026-11-24",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "고등학생",
-   "prizeText": "상금+상품(총상금 : 3,000만원 / 1위 : 500만원 / 상장 )",
-   "prizeTotal": 30000000,
-   "prizeFirst": 5000000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "아이디어",
-    "AI",
-    "홍보"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612130008",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "낼 작품을 본문에서 찾지 못했어요. 원문을 확인하세요."
-   ],
-   "ai": "",
-   "aiNote": "AI 온이음 DREAM 챌린지 - AI 경진대회",
-   "bodyLen": 1077
-  },
-  {
-   "id": "ck-202612150004",
-   "source": "콘테스트코리아",
-   "title": "이머시브 뮤지컬 < Dear. > 배우 모집",
-   "host": "(주)스테이지랩코리아",
-   "fields": [
-    "요리·뷰티·배우·오디션"
-   ],
-   "start": "2026-12-14",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "일반인",
-   "prizeText": "없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612150004",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "작품을 내기보다 직접 참가하는 행사나 대회로 보여요."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 471
-  },
-  {
-   "id": "ck-202612160015",
-   "source": "콘테스트코리아",
-   "title": "대경문화예술협회 실버가요제",
-   "host": "대경문화예술협회",
-   "fields": [
-    "음악·콩쿠르·댄스"
-   ],
-   "start": "2026-12-03",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "일반인",
-   "prizeText": "기타 :상금 및 상장, 트로피",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612160015",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": true,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "작품을 내기보다 직접 참가하는 행사나 대회로 보여요."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 193
-  },
-  {
-   "id": "ck-202612170007",
-   "source": "콘테스트코리아",
-   "title": "나는 이렇게 공부했다! 회계·세법 비밀 노트 공모전",
-   "host": "세종사이버대학교",
-   "fields": [
-    "학문·과학·IT"
-   ],
-   "start": "2026-11-01",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "일반인",
-   "prizeText": "상금(총상금 : 150만원 / 1위 : 50만원)",
-   "prizeTotal": 1500000,
-   "prizeFirst": 500000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "수기"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612170007",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "글쓰기"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "글을 내는 공모예요.",
-    "형식: 학습 수기 (한글 워드 PPT 무관)"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 424
-  },
-  {
-   "id": "ck-202612210045",
-   "source": "콘테스트코리아",
-   "title": "2027 상주곶감 디저트 다식 경연대회",
-   "host": "상주시 /상주시곶감축제추진위원회",
-   "fields": [
-    "요리·뷰티·배우·오디션"
-   ],
-   "start": "2026-12-09",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "누구나, 유치원, 초등학생, 중학생, 고등학생, 대학생, 대학원생, 일반인, 외국인",
-   "prizeText": "상금(총상금 : 560만원 / 1위 : 200만원)",
-   "prizeTotal": 5600000,
-   "prizeFirst": 2000000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "아이디어"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031610001&str_no=202612210045",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": true,
-   "ocr": true,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "상주 곶감으로 만든 디저트를 겨루는 요리 대회예요.",
-    "형식: 참가신청서, 작품설명서, 작품사진 3장 이상"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 943
-  },
-  {
-   "id": "ck-202612210048",
-   "source": "콘테스트코리아",
-   "title": "워홀메이트 홍보영상 공모전",
-   "host": "워홀메이트",
-   "fields": [
-    "사진·영상·영화제"
-   ],
-   "start": "2026-12-13",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "누구나, 유치원, 초등학생, 중학생, 고등학생, 대학생, 대학원생, 일반인, 외국인",
-   "prizeText": "상금(총상금 : 50만원 / 1위 : 30만원)",
-   "prizeTotal": 500000,
-   "prizeFirst": 300000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "아이디어",
-    "AI",
-    "숏폼",
-    "홍보"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031210001&str_no=202612210048",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "영상"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "영상을 내는 공모예요.",
-    "소개: 워홀 경험이 없어도 참여할 수 있어요. 직접 찍거나 AI로 만든 40초…"
-   ],
-   "ai": "ok",
-   "aiNote": "직접 찍거나 AI로 만든 40초 내외 릴스도 가능합니다.",
-   "bodyLen": 820
-  },
-  {
-   "id": "ck-202612220029",
-   "source": "콘테스트코리아",
-   "title": "함께 쓰는 기후 웹소설 「소개팅 상대가 멸종위기종인데요, 애프터 조건이 서식지 지키기랍니다」",
-   "host": "환경재단",
-   "fields": [
-    "문학·문예"
-   ],
-   "start": "2026-12-15",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "고등학생, 대학생, 대학원생, 일반인, 외국인",
-   "prizeText": "상금(총상금 : 20만원 / 1위 : 10만원)",
-   "prizeTotal": 200000,
-   "prizeFirst": 100000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "웹소설"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220029",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "글(문학 작품)을 내는 공모예요.",
-    "소개: 앞 장의 마지막 장면에서 바로 이어 써 주세요. 이야기가 자연스럽게…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 473
-  },
-  {
-   "id": "ck-202612220040",
-   "source": "콘테스트코리아",
-   "title": "KIMUN WORKSHOP 2027",
-   "host": "경희대학교 모의유엔 사무국",
-   "fields": [
-    "학문·과학·IT"
-   ],
-   "start": "2026-11-16",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "중학생, 고등학생",
-   "prizeText": "없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612220040",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "낼 작품을 본문에서 찾지 못했어요. 원문을 확인하세요."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 257
-  },
-  {
-   "id": "kg-2026-12-16-prompt-engineering-competition",
-   "source": "Kaggle",
-   "title": "2026/12/16 Prompt Engineering Competition",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-14",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/2026-12-16-prompt-engineering-competition",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T00:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Challenge Your Prompting Skills"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 88
-  },
-  {
-   "id": "kg-2026-2-4-001",
-   "source": "Kaggle",
-   "title": "사용하지 않는 대회입니다.",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-10-23",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/2026-2-4-001",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "ko",
-   "deadline_at": "2026-12-31T00:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: 사용하지 않는 대회입니다."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 44
-  },
-  {
-   "id": "kg-2026-2-ai-1020-digitss-22011926",
-   "source": "Kaggle",
-   "title": "[2026-2][AI-1020] DIGITSS (22011926)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-10-27",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "AI"
-   ],
-   "url": "https://www.kaggle.com/competitions/2026-2-ai-1020-digitss-22011926",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "ko",
-   "deadline_at": "2026-12-31T11:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: 캐글 리더보드 따라 만들기"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 66
-  },
-  {
-   "id": "kg-2026-2-ai-1027-disease-pridiction-22011926",
-   "source": "Kaggle",
-   "title": "[2026-2][AI-1027]disease pridiction(22011926)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-10-31",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "AI"
-   ],
-   "url": "https://www.kaggle.com/competitions/2026-2-ai-1027-disease-pridiction-22011926",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T23:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: 분류 문제 만들기"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 70
-  },
-  {
-   "id": "kg-2026-2-ai-1027-house-price-22011926",
-   "source": "Kaggle",
-   "title": "[2026-2][AI-1027] house price (22011926)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-10-31",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "AI"
-   ],
-   "url": "https://www.kaggle.com/competitions/2026-2-ai-1027-house-price-22011926",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "ko",
-   "deadline_at": "2026-12-31T23:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: 회귀 문제 리더보드 만들기"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 74
-  },
-  {
-   "id": "kg-2026-2-ai-student-alcohol-consumption-24014055",
-   "source": "Kaggle",
-   "title": "[2026-2][AI]Student Alcohol Consumption(24014055)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-11-04",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "AI"
-   ],
-   "url": "https://www.kaggle.com/competitions/2026-2-ai-student-alcohol-consumption-24014055",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "ko",
-   "deadline_at": "2026-12-31T23:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: [2026-2][AI][W9P1]MLP 분류 캐글리더보드 직접 만들기 실습(1)"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 109
-  },
-  {
-   "id": "kg-26-2-intro2deeplearning-project",
-   "source": "Kaggle",
-   "title": "26-2 기초 딥러닝 자연어처리 프로젝트",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-08",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/26-2-intro2deeplearning-project",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "ko",
-   "deadline_at": "2026-12-31T12:05+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: 기초 딥러닝 과목 수시3을 대체하는 프로젝트입니다."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 66
-  },
-  {
-   "id": "kg-a-cloned-airbnb-booking-prediction-competition-k-353",
-   "source": "Kaggle",
-   "title": "A Cloned Airbnb Prediction Competition - K353",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-02-23",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/a-cloned-airbnb-booking-prediction-competition-k-353",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T15:11+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: This competition is shared with instructors of K353"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 116
-  },
-  {
-   "id": "kg-ai-team-msk-delivery-catboost-regression",
-   "source": "Kaggle",
-   "title": "[ai-team-msk] delivery (catboost regression)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-12-16",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/ai-team-msk-delivery-catboost-regression",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T06:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: try to solve it"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 114
-  },
-  {
-   "id": "kg-ai-team-msk-devices-catboost-classification",
-   "source": "Kaggle",
-   "title": "[ai-team-msk] devices (catboost classification)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-12-16",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/ai-team-msk-devices-catboost-classification",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T06:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: try solve it"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 74
-  },
-  {
-   "id": "kg-asia-2027-sci-rehab-recovery-prediction-challenge",
-   "source": "Kaggle",
-   "title": "ASIA 2027: SCIRehab Recovery Prediction Challenge",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-11-12",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/asia-2027-sci-rehab-recovery-prediction-challenge",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T15:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Using the SCIRehab dataset, predict the FIM motor scores in…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 130
-  },
-  {
-   "id": "kg-atvaiv-2026-2027",
-   "source": "Kaggle",
-   "title": "ATVAIV 2026-2027",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-11-26",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/atvaiv-2026-2027",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T07:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: In this competition you will develop a system based on deep…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 162
-  },
-  {
-   "id": "kg-aviation-forecasting-challenge",
-   "source": "Kaggle",
-   "title": "Aviation forecasting challenge",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-08-26",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/aviation-forecasting-challenge",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Een omgeving voor de docententraining Aviation om de…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 141
-  },
-  {
-   "id": "kg-balancing-a-card-game-cooperation-deduction-bluffing",
-   "source": "Kaggle",
-   "title": "Balancing a card game (cooperation, deduction, bluffing)",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-09",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/balancing-a-card-game-cooperation-deduction-bluffing",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: I created a micro game (30 cards) and need you to find out…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 209
-  },
-  {
-   "id": "kg-bank-customer-churn-prediction-challeng-zhenliu",
-   "source": "Kaggle",
-   "title": "Bank Customer Churn Prediction Challenge",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-07-03",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/bank-customer-churn-prediction-challeng-zhenliu",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Build machine learning models to predict whether a bank…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 222
-  },
-  {
-   "id": "kg-cohen-kappa-wine-quality",
-   "source": "Kaggle",
-   "title": "QWK - Wine Quality (DA-심화)",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-06",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/cohen-kappa-wine-quality",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T00:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: QWK - wine quality"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 80
-  },
-  {
-   "id": "kg-cuoc-thi-phat-hien-te-nga-thang12",
-   "source": "Kaggle",
-   "title": "CUỘC THI PHÁT HIỆN TÉ NGÃ QUA ẢNH TĨNH",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-15",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/cuoc-thi-phat-hien-te-nga-thang12",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T02:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Thử thách đặt ra cho các đội thi là xây dựng mô hình Thị…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 173
-  },
-  {
-   "id": "kg-digit-recognizer-mktc",
-   "source": "Kaggle",
-   "title": "Digit Recognizer MKTC",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-12-09",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/digit-recognizer-mktc",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:31+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Пикселийн утгыг ашиглан гараар бичсэн цифрийг таньж…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 138
-  },
-  {
-   "id": "kg-duality-course-6-geospatial-object-detection-duality-ai-lunate-ai",
-   "source": "Kaggle",
-   "title": "Duality Course 6: Geospatial Object Detection, DualityAI<>LunateAI",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-03-26",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/duality-course-6-geospatial-object-detection-duality-ai-lunate-ai",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T16:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Challenge #6 on your way to learning about Kaggle, object…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 169
-  },
-  {
-   "id": "kg-dup-kurs-statistisches-lernen-ws-22-23",
-   "source": "Kaggle",
-   "title": "DupKurs Statistisches Lernen WS22/23",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-21",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/dup-kurs-statistisches-lernen-ws-22-23",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Testen"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 47
-  },
-  {
-   "id": "kg-eliva-26-image-restoration",
-   "source": "Kaggle",
-   "title": "ELIVA26-ImageRestoration",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-02-19",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/eliva-26-image-restoration",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: ELIVA 26/27 class challenge on image enhancement and…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 103
-  },
-  {
-   "id": "kg-flag-os-open-computing-global-challenge-season-2",
-   "source": "Kaggle",
-   "title": "FlagOS Open Computing Global Challenge (Season 2)",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-08-18",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "14,925 USD",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/flag-os-open-computing-global-challenge-season-2",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": 14925,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "원문 소개: The FlagOS Open Computing Global Challenge is a multi-season"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 110
-  },
-  {
-   "id": "kg-flag-os-open-computing-global-challenge-track-1",
-   "source": "Kaggle",
-   "title": "FlagOS Open Computing Global Challenge – Track 1",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-08-18",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "5,925 USD",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/flag-os-open-computing-global-challenge-track-1",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": 5925,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "원문 소개: Track 1: Performance Optimization of SGLang Framework…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 130
-  },
-  {
-   "id": "kg-flag-os-open-computing-global-challenge-track-2",
-   "source": "Kaggle",
-   "title": "FlagOS Open Computing Global Challenge – Track 2",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-08-18",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "9,000 USD",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/flag-os-open-computing-global-challenge-track-2",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": 9000,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "원문 소개: Track 2: Inference Throughput Performance Optimization for…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 119
-  },
-  {
-   "id": "kg-floppy-diet-challenge",
-   "source": "Kaggle",
-   "title": "The FLOPpy Diet Challenge: How Lean Can You Get?",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-10-23",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/floppy-diet-challenge",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "이미지·영상 데이터를 읽는 AI 모델을 만들어 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Hit 80% accuracy on CIFAR-100 while minimizing BOPs.…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 206
-  },
-  {
-   "id": "kg-ghost-of-machine",
-   "source": "Kaggle",
-   "title": "Ghost of the Machine (IOAI 2026) Mirror (Unofficial)",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-09-15",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "AI"
-   ],
-   "url": "https://www.kaggle.com/competitions/ghost-of-machine",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "글 데이터를 다루는 AI 모델을 만들어 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Find where human-written text turns into AI-generated…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 152
-  },
-  {
-   "id": "kg-grinch-brings-back-christmas",
-   "source": "Kaggle",
-   "title": "Гринч возвращает Рождество!",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-28",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/grinch-brings-back-christmas",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T16:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Помогите ему с этим"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 62
-  },
-  {
-   "id": "kg-growmark-x-illinois-state-competition-2026",
-   "source": "Kaggle",
-   "title": "GROWMARK x Illinois State Competition 2026 TEST",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-07-31",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/growmark-x-illinois-state-competition-2026",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T15:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Corn Kernel Detection Challenge"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 99
-  },
-  {
-   "id": "kg-housing-price-prediction-2026",
-   "source": "Kaggle",
-   "title": "Housing Price Prediction-2026",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-10",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/housing-price-prediction-2026",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Use house features to predict their values"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 91
-  },
-  {
-   "id": "kg-k-iptab-korean-patent-invalidation-prediction",
-   "source": "Kaggle",
-   "title": "K-IPTAB: Korean Patent Invalidation Prediction",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-06-21",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/k-iptab-korean-patent-invalidation-prediction",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T00:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Predict INVALID vs VALID from patent claims and prior art."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 119
-  },
-  {
-   "id": "kg-kdd-26-competition",
-   "source": "Kaggle",
-   "title": "KDD26-competition",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-11-30",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/kdd-26-competition",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T09:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: MAPI - KDD competition"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 55
-  },
-  {
-   "id": "kg-l-pcm-mini-grand-challange-gasal-2026-2027-binary",
-   "source": "Kaggle",
-   "title": "L - PCM Mini Grand Challange Gasal 2026/2027 (Binary)",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-22",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/l-pcm-mini-grand-challange-gasal-2026-2027-binary",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T02:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: PCM Mini Grand Challange Gasal 2026/2027 (Binary) - L"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 116
-  },
-  {
-   "id": "kg-mooc-test",
-   "source": "Kaggle",
-   "title": "MLLMs for Healthcare Final Assessment Test",
-   "host": "Kaggle",
-   "fields": [
-    "AI/ML",
-    "커뮤니티"
-   ],
-   "start": "2026-06-23",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/mooc-test",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T09:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Multimodal Large Language Models for Healthcare Final…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 162
-  },
-  {
-   "id": "kg-mri-segmentation-challenge",
-   "source": "Kaggle",
-   "title": "MRI Segmentation Challenge",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-08-15",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/mri-segmentation-challenge",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T18:56+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Segment organs in medical scans"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 63
-  },
-  {
-   "id": "kg-onemistake",
-   "source": "Kaggle",
-   "title": "Что-то тут не так",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-25",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/onemistake",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T06:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Ваша задача разобрать некую проблему некого датасета"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 90
-  },
-  {
-   "id": "kg-pcm-mini-grand-challange-gasal-2026-2027-multiclass-l",
-   "source": "Kaggle",
-   "title": "L - PCM Mini Grand Challange Gasal 2026/2027 (Multiclass)",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-22",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/pcm-mini-grand-challange-gasal-2026-2027-multiclass-l",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T02:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: PCM Mini Grand Challange Gasal 2026/2027 (Multiclass) - L"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 138
-  },
-  {
-   "id": "kg-playground-joai-competition-2026",
-   "source": "Kaggle",
-   "title": "[Playground]JOAI Competition 2026",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-02-27",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/playground-joai-competition-2026",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T23:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: JOAI Competition 2026 と同様のコンペページです"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 87
-  },
-  {
-   "id": "kg-predice-quienes-son-introvertidos-y-quienes-extrovertidos",
-   "source": "Kaggle",
-   "title": "Predice quiénes son introvertidos y quiénes extrovertidos",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-02",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/predice-quienes-son-introvertidos-y-quienes-extrovertidos",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T14:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: "
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 120
-  },
-  {
-   "id": "kg-predict-software-maintainability-from-code-metrics",
-   "source": "Kaggle",
-   "title": "Predict Software Maintainability from Code Metrics",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-04-06",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/predict-software-maintainability-from-code-metrics",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T02:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Predict software maintainability using code complexity and…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 134
-  },
-  {
-   "id": "kg-predict-spotify-track-popularity",
-   "source": "Kaggle",
-   "title": "predict Spotify track popularity",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-25",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/predict-spotify-track-popularity",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T08:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: You'll have to predict the popularity of music tracks based…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 118
-  },
-  {
-   "id": "kg-predicting-the-beats-per-minute-of-songs",
-   "source": "Kaggle",
-   "title": "Predicting the Beats-per-Minute of Songs",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2025-12-31",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/predicting-the-beats-per-minute-of-songs",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T03:30+09:00",
-   "entry_at": "",
-   "brief": [
-    "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: YOUR SUPPOSED TO : Predict the Beats-per-Minute of Songs"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 133
-  },
-  {
-   "id": "kg-regressionraidenei",
-   "source": "Kaggle",
-   "title": "testtest",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-03-25",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/regressionraidenei",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: testtest"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 36
-  },
-  {
-   "id": "kg-salary-prediction-sbornaya-moskvi",
-   "source": "Kaggle",
-   "title": "Salary prediction",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-03-07",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/salary-prediction-sbornaya-moskvi",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T06:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Sbornaya moskvi"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 52
-  },
-  {
-   "id": "kg-student-performance-24014055",
-   "source": "Kaggle",
-   "title": "Student -_Performance_24014055_박승인",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-11-04",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/student-performance-24014055",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "ko",
-   "deadline_at": "2026-12-31T23:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "소개: W9P1 (2)번쨰 회귀 분류 과제"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 73
-  },
-  {
-   "id": "kg-three-dimensional-full-waveform-inversion-optimization",
-   "source": "Kaggle",
-   "title": "Three-Dimensional Full Waveform Inversion Optimization",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-07-03",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/three-dimensional-full-waveform-inversion-optimization",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T01:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "원문 소개: Participants design advanced optimization algorithms to…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 194
-  },
-  {
-   "id": "kg-titanic-mth-3302-a-26",
-   "source": "Kaggle",
-   "title": "Titanic-MTH3302_A26",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-09-19",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/titanic-mth-3302-a-26",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T14:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: Prédire la survie des passagers du Titanic"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 85
-  },
-  {
-   "id": "kg-uy-narxini-bashorat-qilish",
-   "source": "Kaggle",
-   "title": "Uy narxini bashorat qilish",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "커뮤니티"
-   ],
-   "start": "2026-12-14",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "상금 없음",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/uy-narxini-bashorat-qilish",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
-   "lang": "en",
-   "deadline_at": "2026-12-31T04:00+09:00",
-   "entry_at": "",
-   "brief": [
-    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
-    "제출물은 점수로 자동 채점해요.",
-    "원문 소개: o'rta daraja"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 47
-  },
-  {
-   "id": "st-b90925b6921b4beab276cb8f93fa2466",
-   "source": "소통24",
-   "title": "우리가 쓰는 국민추천제 첫 문장! - 국민추천제 홍보 문구 공모",
-   "host": "인사혁신처",
-   "fields": [],
-   "start": "2026-11-30",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "AI",
-    "홍보"
-   ],
-   "url": "https://modu.go.kr/front/epilogue/epilogueNewViewPage.do?menu_id=527&bbs_id=b90925b6921b4beab276cb8f93fa2466&pagetype=bbs",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "문구·이름"
-   ],
-   "onsite": false,
-   "ocr": true,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "짧은 문구나 이름을 내는 공모예요.",
-    "소개: 새롭게 단장한 국민추천제 누리집 첫 화면에 들어갈 첫 문장을 국민…",
-    "형식: 대표 문구(20자 내외), 부가 문구(50자 내외), 제안…"
-   ],
-   "ai": "",
-   "aiNote": "AI 무자",
-   "bodyLen": 2098
-  },
-  {
-   "id": "wv-112330",
-   "source": "위비티",
-   "title": "대만의 동쪽 23.5°N 국제 관광 시간제한 영상 창작 공모전 East of Taiwan 23.5°N: International Tourism Film limited-time Challenge",
-   "host": "교통부 관광서 화둥종곡 국가풍경구 관리처 / 타이양런 문화커뮤니케이션 유한회사 (SUNMEN MEDIA)",
-   "fields": [
-    "영상/UCC/사진",
-    "해외"
-   ],
-   "start": "2026-10-26",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "일반인, 청소년",
-   "prizeText": "총 1천만원이하",
-   "prizeTotal": 10000000,
-   "prizeFirst": null,
-   "prizeIsCap": true,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112330",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "영상"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "en",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "대만 동부 화롄·타이둥을 알리는 여행 영상을 내요.",
-    "1차는 촬영 기획안 심사예요. 뽑힌 6팀이 현지에서 5일 동안 찍고 편집해 4~8분 영상과 짧은 영상, 사진을 내요."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 2499
-  },
-  {
-   "id": "wv-112588",
-   "source": "위비티",
-   "title": "창업천재를 찾습니다. 3억원의 주인공이 되세요",
-   "host": "창업천재단 주식회사",
-   "fields": [],
-   "start": "2026-12-01",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "대학생, 청소년",
-   "prizeText": "총 5천만원이상",
-   "prizeTotal": 50000000,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [
-    "아이디어"
-   ],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112588",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "사업 계획(창업 아이디어)을 내는 공모예요.",
-    "소개: 스펙이 아니라 몰입을 봅니다."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 722
-  },
-  {
-   "id": "wv-113042",
-   "source": "위비티",
-   "title": "2026 한국여성건축가협회 학생공모전 (IMAGINING NEW ARCHITECTURE + AI)",
-   "host": "(사)한국여성건축가협회 (KIFA)",
-   "fields": [
-    "건축/건설/인테리어"
-   ],
-   "start": "2026-11-02",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "대학생",
-   "prizeText": "총 1천만원이하 · 1등 300만원",
-   "prizeTotal": 10000000,
-   "prizeFirst": 3000000,
-   "prizeIsCap": true,
-   "fee": "",
-   "keywords": [
-    "AI",
-    "홍보"
-   ],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113042",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "건축·공간 설계안을 내는 공모예요.",
-    "주제: AI로 여는 새로운 건축의 상상",
-    "형식: 패널 A1 1장(JPG), 설계 작품 설명서 A4 3장(PDF)…"
-   ],
-   "ai": "",
-   "aiNote": "ARCHITECTURE + AI)",
-   "bodyLen": 744
-  },
-  {
-   "id": "wv-113050",
-   "source": "위비티",
-   "title": "[세종사이버대학교 세무·회계·금융학과] 회계·세법 비밀 노트 공모전",
-   "host": "세종사이버대학교 세무·회계·금융학과",
-   "fields": [
-    "논문/리포트"
-   ],
-   "start": "2026-11-01",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "일반인",
-   "prizeText": "총 1천만원이하 · 1등 50만원",
-   "prizeTotal": 10000000,
-   "prizeFirst": 500000,
-   "prizeIsCap": true,
-   "fee": "",
-   "keywords": [
-    "AI",
-    "수기"
-   ],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113050",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": true,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "나만의 회계·세법 공부 방법을 글로 써서 내요.",
-    "노트 정리법, 암기법, 시간 관리, 슬럼프 극복 같은 경험이면 돼요.",
-    "형식: 학습 수기(한글·워드·PPT 무관)"
-   ],
-   "ai": "",
-   "aiNote": "홈페이지에서 확인하세요 - AI",
-   "bodyLen": 965
-  },
-  {
-   "id": "wv-113113",
-   "source": "위비티",
-   "title": "스마트플레이 로블록스 윈터 잼 (로블록스 게임 개발 공모전)",
-   "host": "스마트플레이",
-   "fields": [
-    "게임/소프트웨어"
-   ],
-   "start": "2026-12-18",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "일반인, 대학생, 청소년",
-   "prizeText": "다양한 혜택",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113113",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "전 세계 가능",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "게임을 내는 공모예요.",
-    "주제: 로블록스에서 플레이할 수 있는 게임 (장르 자유)"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 1101
-  },
-  {
-   "id": "wv-113125",
-   "source": "위비티",
-   "title": "[국립경국대학교 글로컬대학추진단] 2027 AI 활용 융합인문 연구캠프 참가자 모집",
-   "host": "국립경국대학교",
-   "fields": [
-    "기타"
-   ],
-   "start": "2026-12-22",
-   "deadline": "2026-12-31",
-   "deadlineEstimated": false,
-   "target": "기타",
-   "prizeText": "다양한 혜택",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "AI",
-    "생성형"
-   ],
-   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113125",
-   "alt": [
-    {
-     "id": "ck-202612280001",
-     "source": "콘테스트코리아",
-     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612280001"
-    }
-   ],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "작품을 내기보다 직접 참가하는 행사나 대회로 보여요."
-   ],
-   "ai": "ok",
-   "aiNote": "- 생성형 AI를 활용한 연구방법 교육과 안동 지역 현장조사, 대학 간 공동연구를 경험할 수 있는 2박",
-   "bodyLen": 367
-  },
   {
    "id": "kg-amati-angka",
    "source": "Kaggle",
@@ -3819,48 +1082,6 @@
    "bodyLen": 111
   },
   {
-   "id": "kg-playground-series-s6e12",
-   "source": "Kaggle",
-   "title": "Predicting Employee Attrition",
-   "host": "Kaggle",
-   "fields": [
-    "ML/Data",
-    "연습"
-   ],
-   "start": "2026-12-01",
-   "deadline": "2027-01-01",
-   "deadlineEstimated": false,
-   "target": "",
-   "prizeText": "3 Swag",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "",
-   "keywords": [],
-   "url": "https://www.kaggle.com/competitions/playground-series-s6e12",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "데이터·개발"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "global",
-   "currency": "USD",
-   "prize_usd": null,
-   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
-   "lang": "en",
-   "deadline_at": "2027-01-01T08:59+09:00",
-   "entry_at": "",
-   "brief": [
-    "직원이 회사를 그만둘지 예측한 결과를 내요.",
-    "표 데이터를 쓰는 초보자용 연습 대회이고, 상금 대신 기념품을 줘요."
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 100
-  },
-  {
    "id": "kg-predict-university-student-success-and-retention-rate",
    "source": "Kaggle",
    "title": "Predict University Student Success and Retention Rate",
@@ -4692,14 +1913,20 @@
    "prizeTotal": null,
    "prizeFirst": null,
    "prizeIsCap": false,
-   "fee": "",
+   "fee": "무료",
    "keywords": [
     "아이디어",
     "AI",
     "생성형"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113157",
-   "alt": [],
+   "alt": [
+    {
+     "id": "ck-202612300007",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300007"
+    }
+   ],
    "detailed": 7,
    "tasks": [
     "의견·아이디어"
@@ -4717,9 +1944,9 @@
     "아이디어 제안서를 내는 공모예요.",
     "주제: 생성형 AI를 활용한 사업 / 서비스 / 콘텐츠 아이디어"
    ],
-   "ai": "",
-   "aiNote": "2027년 인문사회·예체능 AI 아이디어 경진대회",
-   "bodyLen": 761
+   "ai": "ok",
+   "aiNote": "생성형 AI를 활용한 사업·서비스·콘텐츠 아이디어(자유 주제)",
+   "bodyLen": 864
   },
   {
    "id": "kg-86251-2",
@@ -5355,6 +2582,44 @@
    "bodyLen": 369
   },
   {
+   "id": "ck-202612300044",
+   "source": "콘테스트코리아",
+   "title": "1:1 전문가 멘토링부터 상품 전시까지! 해피마을 예비창업자 인큐베이팅 모집",
+   "host": "한국경영디자인컨설팅",
+   "fields": [
+    "아이디어·건축·창업"
+   ],
+   "start": "2026-12-30",
+   "deadline": "2027-01-05",
+   "deadlineEstimated": false,
+   "target": "대학생, 대학원생, 일반인, 외국인",
+   "prizeText": "기타 :전문가 1:1 멘토링 / 현장 전시 기회",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "무료",
+   "keywords": [],
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300044",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "작품 공모보다 함께 활동할 사람을 뽑는 모집으로 보여요."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 259
+  },
+  {
    "id": "kg-classification-of-goods-2026-winter",
    "source": "Kaggle",
    "title": "平台商品分类",
@@ -5870,6 +3135,50 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 810
+  },
+  {
+   "id": "ck-202612300012",
+   "source": "콘테스트코리아",
+   "title": "평화시장 닭똥집명물거리 로컬창업자 모집",
+   "host": "(재)대구전통시장진흥재단",
+   "fields": [
+    "아이디어·건축·창업"
+   ],
+   "start": "2026-12-16",
+   "deadline": "2027-01-06",
+   "deadlineEstimated": false,
+   "target": "일반인",
+   "prizeText": "기타 :팀(명)당 900만원 + 창업컨설팅",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "무료",
+   "keywords": [
+    "아이디어"
+   ],
+   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300012",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "의견·아이디어"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "작품 공모보다 함께 활동할 사람을 뽑는 모집으로 보여요.",
+    "소개: 단순 아이디어뿐 아니라 기존 점포와의 협업·시제품 개발·시장검증까지…",
+    "형식: [공고문] 평화시장 닭똥집명물거리 로컬창업자 모집 공고.pdf"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 481
   },
   {
    "id": "kg-115-discrete-data-analysis-hw-1-1",
@@ -11688,6 +8997,49 @@
    "bodyLen": 680
   },
   {
+   "id": "kg-air-quality-prediction-mic",
+   "source": "Kaggle",
+   "title": "Air Quality Prediction | MIC AIML",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-01-20",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/air-quality-prediction-mic",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-01-20T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Kickstart 2027 with a 20-day intra-department machine…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 164
+  },
+  {
    "id": "kg-bakery-sales-prediction-winter-2026-27",
    "source": "Kaggle",
    "title": "Bakery Sales Prediction Winter 2026/27",
@@ -12326,48 +9678,6 @@
    "bodyLen": 942
   },
   {
-   "id": "ck-202612220041",
-   "source": "콘테스트코리아",
-   "title": "제 1회 키움증권 AI 트레이딩 에이전트 해커톤",
-   "host": "키움증권",
-   "fields": [
-    "학문·과학·IT"
-   ],
-   "start": "2026-12-17",
-   "deadline": "2027-01-22",
-   "deadlineEstimated": false,
-   "target": "대학생, 대학원생",
-   "prizeText": "상금(총상금 : 1,000만원 / 1위 : 500만원)",
-   "prizeTotal": 10000000,
-   "prizeFirst": 5000000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "AI"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612220041",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "의견·아이디어"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "프로그램(앱·웹 서비스)을 내는 공모예요."
-   ],
-   "ai": "",
-   "aiNote": "제 1회 키움증권 AI 트레이딩 에이전트 해커톤",
-   "bodyLen": 519
-  },
-  {
    "id": "ck-202612240009",
    "source": "콘테스트코리아",
    "title": "제149회 한국영재클래식 전국음악콩쿠르",
@@ -12704,6 +10014,54 @@
    "bodyLen": 860
   },
   {
+   "id": "wv-113148",
+   "source": "위비티",
+   "title": "제 1회 키움증권 AI 트레이딩 에이전트 해커톤",
+   "host": "키움증권",
+   "fields": [
+    "웹/모바일/IT"
+   ],
+   "start": "2026-12-17",
+   "deadline": "2027-01-22",
+   "deadlineEstimated": false,
+   "target": "대학생, 기타",
+   "prizeText": "총 1천만원이하 · 1등 500만원",
+   "prizeTotal": 10000000,
+   "prizeFirst": 5000000,
+   "prizeIsCap": true,
+   "fee": "무료",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113148",
+   "alt": [
+    {
+     "id": "ck-202612220041",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030310001&str_no=202612220041"
+    }
+   ],
+   "detailed": 7,
+   "tasks": [
+    "의견·아이디어"
+   ],
+   "onsite": false,
+   "ocr": true,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "프로그램(앱·웹 서비스)을 내는 공모예요."
+   ],
+   "ai": "",
+   "aiNote": "제 1회 키움증권 AI 트레이딩 에이전트 해커톤",
+   "bodyLen": 1719
+  },
+  {
    "id": "kg-statistisches-lernen-ws-26-27",
    "source": "Kaggle",
    "title": "Statistisches Lernen WS26/27",
@@ -12874,50 +10232,6 @@
    "ai": "ok",
    "aiNote": "물 촬영, 디지털 디자인, AI 생성 이미지 모두 가능합니다.",
    "bodyLen": 2629
-  },
-  {
-   "id": "ck-202612300003",
-   "source": "콘테스트코리아",
-   "title": "홈앤쇼핑 2027 중소기업 상품 오픈소싱",
-   "host": "홈앤쇼핑/홈앤쇼핑",
-   "fields": [
-    "아이디어·건축·창업"
-   ],
-   "start": "2027-01-04",
-   "deadline": "2027-01-24",
-   "deadlineEstimated": false,
-   "target": "일반인",
-   "prizeText": "기타 :방송판매, 생산자금 선지급, 직매입 등 상품 특성에 따른 맞춤 프로그램 지원",
-   "prizeTotal": null,
-   "prizeFirst": null,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [
-    "아이디어"
-   ],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300003",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [
-    "의견·아이디어",
-    "영상"
-   ],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "아이디어 제안서 또는 영상을 내는 공모예요.",
-    "소개: 홈앤쇼핑은 중소기업과 함께 새로운 상품을 발굴하고, 차별화된…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 1139
   },
   {
    "id": "kg-ads-ii-2026-final-competition-1",
@@ -13185,6 +10499,56 @@
    "ai": "ok",
    "aiNote": "상업적 이용 권한이 있는 AI 유료 플랜으로 만든 곡만 가능 (수상 시 결제 내역 증빙을 요청할 수 있음)",
    "bodyLen": 1422
+  },
+  {
+   "id": "wv-113149",
+   "source": "위비티",
+   "title": "홈앤쇼핑 2027 중소기업 상품 오픈소싱",
+   "host": "홈앤쇼핑",
+   "fields": [
+    "기타"
+   ],
+   "start": "2027-01-04",
+   "deadline": "2027-01-24",
+   "deadlineEstimated": false,
+   "target": "기타",
+   "prizeText": "다양한 혜택",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "무료",
+   "keywords": [
+    "아이디어"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113149",
+   "alt": [
+    {
+     "id": "ck-202612300003",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=031410001&str_no=202612300003"
+    }
+   ],
+   "detailed": 7,
+   "tasks": [
+    "의견·아이디어",
+    "영상"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "아이디어 제안서 또는 영상을 내는 공모예요.",
+    "주제: “좋은 아이디어가 있다면 제안해 주세요. 홈앤쇼핑이 함께…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1169
   },
   {
    "id": "wv-113178",
@@ -14210,6 +11574,45 @@
    "bodyLen": 1277
   },
   {
+   "id": "wv-113142",
+   "source": "위비티",
+   "title": "한국NGO신문 창사 25주년 기념, 2027년 제11회 신춘문예 시(詩) 공모",
+   "host": "한국NGO신문",
+   "fields": [
+    "문학/글/시나리오"
+   ],
+   "start": "2027-01-04",
+   "deadline": "2027-01-29",
+   "deadlineEstimated": false,
+   "target": "제한없음, 기타",
+   "prizeText": "총 1천만원이하 · 1등 200만원",
+   "prizeTotal": 10000000,
+   "prizeFirst": 2000000,
+   "prizeIsCap": true,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113142",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "글(문학 작품)을 내는 공모예요.",
+    "형식: 수와 방법 : 시 5편 제출"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 259
+  },
+  {
    "id": "kg-open-cv-py-torch-project-2-classification-round-4",
    "source": "Kaggle",
    "title": "OpenCV PyTorch Project-2 Classification - Round 4",
@@ -14799,6 +12202,49 @@
    "bodyLen": 81
   },
   {
+   "id": "kg-docu-graph-document-layout-challenge-2027",
+   "source": "Kaggle",
+   "title": "DocuGraph Document Layout Challenge 2027",
+   "host": "AI Asset Management",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-01-31",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "기념품",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/docu-graph-document-layout-challenge-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-01-31T16:00+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Build the best model for understanding research paper…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 156
+  },
+  {
    "id": "kg-hidden-signal-rebuild-the-data-generating-process",
    "source": "Kaggle",
    "title": "Hidden Signal: Rebuild the Data-Generating Process",
@@ -15361,6 +12807,52 @@
    "bodyLen": 961
   },
   {
+   "id": "wv-113180",
+   "source": "위비티",
+   "title": "[피자먹다] 생성형 AI 영상 공모전 - 1인 피자 과거시험",
+   "host": "(주)피자이노베이션 (피자먹다)",
+   "fields": [
+    "영상/UCC/사진"
+   ],
+   "start": "2026-12-28",
+   "deadline": "2027-01-31",
+   "deadlineEstimated": false,
+   "target": "일반인, 대학생, 청소년",
+   "prizeText": "다양한 혜택 · 상품권",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI",
+    "생성형",
+    "숏폼"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113180",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "영상"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "AI로 만든 영상을 내는 공모예요.",
+    "주제: 긴 네모 1인 피자를 맛있게 먹여라!",
+    "형식: 10~60초 세로형 9:16 MP4, AI로 제작한 영상입니다 문구…"
+   ],
+   "ai": "ok",
+   "aiNote": "장르와 AI 프로그램에는 제한이 없습니다.",
+   "bodyLen": 1134
+  },
+  {
    "id": "kg-arc-forge-compositional-abstraction-under-shift",
    "source": "Kaggle",
    "title": "ARC-Forge: Compositional Abstraction Under Shift",
@@ -15446,6 +12938,348 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 87
+  },
+  {
+   "id": "kg-deimos-crash-detective-2027",
+   "source": "Kaggle",
+   "title": "Crash Detective",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-crash-detective-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: A Mars rover crashed. What went wrong first, and when?"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 85
+  },
+  {
+   "id": "kg-deimos-dark-cave-2027",
+   "source": "Kaggle",
+   "title": "Lost in the Cave",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-dark-cave-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: No GPS, icy ground, 12 laser beams. Where was the rover?"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 93
+  },
+  {
+   "id": "kg-deimos-first-frost-2027",
+   "source": "Kaggle",
+   "title": "The First Frost",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-first-frost-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Five tables, one drive. Which sensors are frozen?"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 80
+  },
+  {
+   "id": "kg-deimos-frozen-wheel-2027",
+   "source": "Kaggle",
+   "title": "The Frozen Wheel",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-frozen-wheel-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Something is broken. Where will this rover drive next?"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 91
+  },
+  {
+   "id": "kg-deimos-hand-in-2027",
+   "source": "Kaggle",
+   "title": "Rover Challenges 2027: Hand In",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-hand-in-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "원문 소개: This is where you hand in your programs, prompts, log and…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 94
+  },
+  {
+   "id": "kg-deimos-lying-sensor-2027",
+   "source": "Kaggle",
+   "title": "The Lying Sensor",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-lying-sensor-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: One of five rover sensors lies. Which one?"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 74
+  },
+  {
+   "id": "kg-deimos-polar-night-2027",
+   "source": "Kaggle",
+   "title": "The Polar Night",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-polar-night-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Teach a network that only knows the day to see at night."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 87
+  },
+  {
+   "id": "kg-deimos-rover-challenges-2027",
+   "source": "Kaggle",
+   "title": "Old page, please use the new hand-in",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/deimos-rover-challenges-2027",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "원문 소개: You can't hand in anything here. Use kaggle.com…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 125
   },
   {
    "id": "kg-earth-breathing",
@@ -15707,6 +13541,49 @@
    "bodyLen": 68
   },
   {
+   "id": "kg-playground-predict-rental-price",
+   "source": "Kaggle",
+   "title": "Predict Rental Price",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "연습"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "기념품",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/playground-predict-rental-price",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "전 세계 가능(일부 지역 제외, 대회 규칙 확인)",
+   "lang": "en",
+   "deadline_at": "2027-02-01T08:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "표 데이터를 학습한 모델로 예측 결과를 내는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Predict rental price."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 66
+  },
+  {
    "id": "kg-predict-lebrons-shots",
    "source": "Kaggle",
    "title": "Predict LeBron's Shots",
@@ -15936,13 +13813,7 @@
     "아이디어"
    ],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113062",
-   "alt": [
-    {
-     "id": "ck-202612230020",
-     "source": "콘테스트코리아",
-     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030610001&str_no=202612230020"
-    }
-   ],
+   "alt": [],
    "detailed": 7,
    "tasks": [],
    "onsite": false,
@@ -16889,6 +14760,48 @@
    "bodyLen": 725
   },
   {
+   "id": "wv-113187",
+   "source": "위비티",
+   "title": "[광주 신세계안과] 제48회 빛창공모전 봄편 공모",
+   "host": "신세계안과",
+   "fields": [
+    "문학/글/시나리오"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-10",
+   "deadlineEstimated": false,
+   "target": "제한없음",
+   "prizeText": "총 1천만원이하 · 1등 30만원 · 상품권",
+   "prizeTotal": 10000000,
+   "prizeFirst": 300000,
+   "prizeIsCap": true,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113187",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "낼 작품을 본문에서 찾지 못했어요. 원문을 확인하세요.",
+    "주제: ‘봄’과 관련된 자유 주제, (1인당 3편, 1편당 20~30글자 내외…",
+    "형식: (1인당 3편, 1편당 20~30글자 내외 / 띄어쓰기 제외)"
+   ],
+   "ai": "ban",
+   "aiNote": "- ChatGPT 등 인공지능(AI) 생성 작품 제출 불가합니다.",
+   "bodyLen": 644
+  },
+  {
    "id": "kg-bank-churn-spoonvolay",
    "source": "Kaggle",
    "title": "Bank Churn Prediction - Binary Classification",
@@ -17411,6 +15324,46 @@
    "ai": "",
    "aiNote": "교육의 미래 방향 제시, AI 시대 동서양의 가치를 조화롭게 통합하는 창의적 인재 발굴",
    "bodyLen": 1501
+  },
+  {
+   "id": "wv-113141",
+   "source": "위비티",
+   "title": "제1회 송송책방 페이지 만화 공모전",
+   "host": "송송책방",
+   "fields": [
+    "디자인/캐릭터/웹툰"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-14",
+   "deadlineEstimated": false,
+   "target": "제한없음",
+   "prizeText": "총 1천만원이하 · 1등 500만원",
+   "prizeTotal": 10000000,
+   "prizeFirst": 5000000,
+   "prizeIsCap": true,
+   "fee": "",
+   "keywords": [
+    "AI"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113141",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [],
+   "onsite": false,
+   "ocr": true,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "웹툰·만화를 내는 공모예요."
+   ],
+   "ai": "",
+   "aiNote": "AS(AI)S 활용하여 전면적으로 만들어진",
+   "bodyLen": 2837
   },
   {
    "id": "kg-promethean-challenge",
@@ -18651,46 +16604,6 @@
    "bodyLen": 139
   },
   {
-   "id": "ck-202612220047",
-   "source": "콘테스트코리아",
-   "title": "제10회 ZA 문학 공모전",
-   "host": "(주)민음인",
-   "fields": [
-    "문학·문예"
-   ],
-   "start": "2027-01-01",
-   "deadline": "2027-02-28",
-   "deadlineEstimated": false,
-   "target": "일반인",
-   "prizeText": "상금(총상금 : 450만원 / 1위 : 300만원)",
-   "prizeTotal": 4500000,
-   "prizeFirst": 3000000,
-   "prizeIsCap": false,
-   "fee": "무료",
-   "keywords": [],
-   "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220047",
-   "alt": [],
-   "detailed": 7,
-   "tasks": [],
-   "onsite": false,
-   "ocr": false,
-   "region": "domestic",
-   "currency": "KRW",
-   "prize_usd": null,
-   "eligibility_note": "",
-   "lang": "ko",
-   "deadline_at": "",
-   "entry_at": "",
-   "brief": [
-    "글을 내는 공모예요.",
-    "소개: 장편(200자 원고지 500매 이상-최대 1500매 이하) : 결말까지…",
-    "형식: 완결된 내용의 단편 혹은 장편 원고 + 전체 내용을 담은 A4 한 장…"
-   ],
-   "ai": "",
-   "aiNote": "",
-   "bodyLen": 1397
-  },
-  {
    "id": "kg-2026pwxc00-public",
    "source": "Kaggle",
    "title": "2026第一届“蛋蛋杯”零基础深度学习大赛",
@@ -19094,6 +17007,51 @@
    "bodyLen": 1410
   },
   {
+   "id": "wv-113147",
+   "source": "위비티",
+   "title": "제10회 ZA 문학 공모전",
+   "host": "민음인",
+   "fields": [
+    "문학/글/시나리오"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-28",
+   "deadlineEstimated": false,
+   "target": "일반인",
+   "prizeText": "총 1천만원이하 · 1등 300만 원(선인세 개념, 중단편 소설의 경우 100만 원)",
+   "prizeTotal": 10000000,
+   "prizeFirst": 3000000,
+   "prizeIsCap": true,
+   "fee": "무료",
+   "keywords": [],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113147",
+   "alt": [
+    {
+     "id": "ck-202612220047",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030110001&str_no=202612220047"
+    }
+   ],
+   "detailed": 7,
+   "tasks": [],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "글을 내는 공모예요.",
+    "형식: 완결된 내용의 단편 혹은 장편 원고 + 전체 내용을 담은 A4 한 장…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 1397
+  },
+  {
    "id": "wv-113173",
    "source": "위비티",
    "title": "2027 건설 아이디어 공모전",
@@ -19137,6 +17095,97 @@
    "ai": "",
    "aiNote": "학생들의 창의적인 상상력과 AI 등 새로운 기술의 적극적인 활용을 통해 건설사업과 기업의 다양한 당면 현안에 대한 혁신적인 해",
    "bodyLen": 277
+  },
+  {
+   "id": "wv-113183",
+   "source": "위비티",
+   "title": "제1회 PICK 쇼츠 어워즈",
+   "host": "픽엔터테인먼트",
+   "fields": [
+    "광고/마케팅"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-28",
+   "deadlineEstimated": false,
+   "target": "일반인, 대학생, 기타",
+   "prizeText": "총 1천만원이하 · 1등 80만원",
+   "prizeTotal": 10000000,
+   "prizeFirst": 800000,
+   "prizeIsCap": true,
+   "fee": "",
+   "keywords": [
+    "아이디어",
+    "AI",
+    "숏폼",
+    "홍보"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113183",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "영상"
+   ],
+   "onsite": true,
+   "ocr": true,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "짧은 세로 영상(숏폼)을 내는 공모예요.",
+    "소개: 60초 안에 담아내는 당신만의 창의적인 아이디어!"
+   ],
+   "ai": "",
+   "aiNote": "개최합니다.직접 촬영부터 AI, 애니메이션, 상황극까지! 형식에 얽매이지 않고 여러분만의 개성과 아이디어로 픽엔터테인먼트를",
+   "bodyLen": 1541
+  },
+  {
+   "id": "wv-113191",
+   "source": "위비티",
+   "title": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+   "host": "AI 아트시티 (개인 운영)",
+   "fields": [
+    "예체능/미술/음악"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-02-28",
+   "deadlineEstimated": false,
+   "target": "일반인, 대학생, 청소년",
+   "prizeText": "다양한 혜택 · 상품권",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "AI",
+    "이미지"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113191",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "이미지·디자인",
+    "영상"
+   ],
+   "onsite": true,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "AI로 만든 영상을 내는 공모예요.",
+    "소개: 음악, 그림, 영상, 실사 이미지. 주제는 자유입니다."
+   ],
+   "ai": "",
+   "aiNote": "제1회 AI 아트시티 경연 - AI 음악, 그림, 영상, 실사 이미지 공모",
+   "bodyLen": 814
   },
   {
    "id": "kg-artamatch-astrology",
@@ -20288,7 +18337,13 @@
    "fee": "유료",
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113159",
-   "alt": [],
+   "alt": [
+    {
+     "id": "ck-202612300049",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612300049"
+    }
+   ],
    "detailed": 7,
    "tasks": [],
    "onsite": false,
@@ -21399,7 +19454,13 @@
    "fee": "유료",
    "keywords": [],
    "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=113160",
-   "alt": [],
+   "alt": [
+    {
+     "id": "ck-202612300051",
+     "source": "콘테스트코리아",
+     "url": "https://www.contestkorea.com/sub/view.php?int_gbn=1&Txt_bcode=030910001&str_no=202612300051"
+    }
+   ],
    "detailed": 7,
    "tasks": [],
    "onsite": false,
@@ -21417,6 +19478,48 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 727
+  },
+  {
+   "id": "kg-break-build-swades-v-0-1-0",
+   "source": "Kaggle",
+   "title": "Break & Build Swades v0.1.0",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-04-06",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/break-build-swades-v-0-1-0",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-04-06T03:29+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "원문 소개: Stress-test & extend Swades v0.1.0 via Break Swades, Build…"
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 160
   },
   {
    "id": "kg-legaleval-extract",
@@ -22312,6 +20415,50 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 104
+  },
+  {
+   "id": "wv-112749",
+   "source": "위비티",
+   "title": "제03회 문예지 시울 원고 공모전",
+   "host": "문화출판 더하다",
+   "fields": [
+    "문학/글/시나리오"
+   ],
+   "start": "2027-01-01",
+   "deadline": "2027-04-30",
+   "deadlineEstimated": false,
+   "target": "제한없음",
+   "prizeText": "다양한 혜택",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [
+    "슬로건"
+   ],
+   "url": "https://www.wevity.com/?c=find&s=1&gub=1&gbn=view&ix=112749",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "글쓰기"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "domestic",
+   "currency": "KRW",
+   "prize_usd": null,
+   "eligibility_note": "",
+   "lang": "ko",
+   "deadline_at": "",
+   "entry_at": "",
+   "brief": [
+    "글을 내는 공모예요.",
+    "주제: 책과 독서에 관한 모든 이야기., 평론 외 시, 소설, 수필은 자유…",
+    "형식: 2) 시 : 200자 원고지 1매 이상 분량, 최대 3편."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 2289
   },
   {
    "id": "ck-202611040026",
@@ -24544,6 +22691,264 @@
    "bodyLen": 93
   },
   {
+   "id": "kg-tab30-cls05-invoice-paid",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Оплата счёта",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-cls05-invoice-paid",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "ko",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Оцените вероятность оплаты счёта в срок."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 84
+  },
+  {
+   "id": "kg-tab30-cls06-tile-defect",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Дефект плитки",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-cls06-tile-defect",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "ko",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Отметьте плитки с дефектом."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 72
+  },
+  {
+   "id": "kg-tab30-cls07-invoice-review",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Ошибочная накладная",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-cls07-invoice-review",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Ранжируйте накладные по вероятности ошибки."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 109
+  },
+  {
+   "id": "kg-tab30-cls08-load-class",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Класс нагрузки",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-cls08-load-class",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "ko",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Предскажите вероятности трёх классов нагрузки."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 92
+  },
+  {
+   "id": "kg-tab30-cls09-ticket-type",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Тип обращения",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-cls09-ticket-type",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Определите категорию обращения в поддержку."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 103
+  },
+  {
+   "id": "kg-tab30-cls10-booking-confirmed",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Подтверждённая бронь",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-cls10-booking-confirmed",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Оцените вероятность подтверждения бронирования."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 107
+  },
+  {
    "id": "kg-tab30-clu01-ceramic-batches",
    "source": "Kaggle",
    "title": "Табличные пайплайны — Партии керамики",
@@ -24673,6 +23078,307 @@
    "bodyLen": 126
   },
   {
+   "id": "kg-tab30-clu04-light-profiles",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Профили освещения",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu04-light-profiles",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Разделите режимы освещения по откликам датчиков."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 108
+  },
+  {
+   "id": "kg-tab30-clu05-radio-modes",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Радиоканалы",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu05-radio-modes",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Сгруппируйте записи измерений радиоканалов."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 104
+  },
+  {
+   "id": "kg-tab30-clu06-basket-profiles",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Покупательские корзины",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu06-basket-profiles",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Разделите корзины покупателей по характеристикам заказа."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 121
+  },
+  {
+   "id": "kg-tab30-clu07-substrate-types",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Типы субстрата",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu07-substrate-types",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Найдите группы проб субстрата по числовым анализам."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 117
+  },
+  {
+   "id": "kg-tab30-clu08-motor-stands",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Стенды микромоторов",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu08-motor-stands",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Разделите измерения приводов по профилям работы."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 117
+  },
+  {
+   "id": "kg-tab30-clu09-acoustic-profiles",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Акустические профили",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu09-acoustic-profiles",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Объедините акустические замеры со схожими профилями."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 115
+  },
+  {
+   "id": "kg-tab30-clu10-glass-samples",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Образцы стекла",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-clu10-glass-samples",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Разделите партии стекла по оптическим измерениям."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 106
+  },
+  {
    "id": "kg-tab30-reg01-lubricant-demand",
    "source": "Kaggle",
    "title": "Табличные пайплайны — Расход смазки",
@@ -24714,6 +23420,49 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 110
+  },
+  {
+   "id": "kg-tab30-reg02-packing-duration",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Время комплектации",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-reg02-packing-duration",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "ko",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Предскажите время комплектации заказа в минутах."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 94
   },
   {
    "id": "kg-tab30-reg03-stock-left",
@@ -24759,6 +23508,49 @@
    "bodyLen": 80
   },
   {
+   "id": "kg-tab30-reg04-greenhouse-heat",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Тепло в теплице",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-reg04-greenhouse-heat",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Предскажите расход тепла за сутки."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 92
+  },
+  {
    "id": "kg-tab30-reg05-listing-views",
    "source": "Kaggle",
    "title": "Табличные пайплайны — Просмотры объявления",
@@ -24800,6 +23592,49 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 85
+  },
+  {
+   "id": "kg-tab30-reg06-rental-demand",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Спрос на прокат",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-reg06-rental-demand",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "ko",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Предскажите число заказов на прокат."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 80
   },
   {
    "id": "kg-tab30-reg07-panel-output",
@@ -24845,6 +23680,49 @@
    "bodyLen": 93
   },
   {
+   "id": "kg-tab30-reg08-material-use",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Расход сырья",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-reg08-material-use",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "ko",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Предскажите расход сырья на производственную партию."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 96
+  },
+  {
    "id": "kg-tab30-reg09-delivery-upper",
    "source": "Kaggle",
    "title": "Табличные пайплайны — Верхняя оценка доставки",
@@ -24886,6 +23764,49 @@
    "ai": "",
    "aiNote": "",
    "bodyLen": 123
+  },
+  {
+   "id": "kg-tab30-reg10-dried-mass",
+   "source": "Kaggle",
+   "title": "Табличные пайплайны — Масса сушёной партии",
+   "host": "Kaggle",
+   "fields": [
+    "ML/Data",
+    "커뮤니티"
+   ],
+   "start": "2026-12-31",
+   "deadline": "2027-07-01",
+   "deadlineEstimated": false,
+   "target": "",
+   "prizeText": "상금 없음",
+   "prizeTotal": null,
+   "prizeFirst": null,
+   "prizeIsCap": false,
+   "fee": "",
+   "keywords": [],
+   "url": "https://www.kaggle.com/competitions/tab30-reg10-dried-mass",
+   "alt": [],
+   "detailed": 7,
+   "tasks": [
+    "데이터·개발"
+   ],
+   "onsite": false,
+   "ocr": false,
+   "region": "global",
+   "currency": "USD",
+   "prize_usd": null,
+   "eligibility_note": "대회마다 다름(수업·모임 전용일 수 있음)",
+   "lang": "en",
+   "deadline_at": "2027-07-01T05:59+09:00",
+   "entry_at": "",
+   "brief": [
+    "데이터나 AI 모델로 주어진 문제를 푸는 대회예요.",
+    "제출물은 점수로 자동 채점해요.",
+    "원문 소개: Предскажите массу партии после сушки."
+   ],
+   "ai": "",
+   "aiNote": "",
+   "bodyLen": 102
   },
   {
    "id": "kg-uz-stage2-1-canal-shift",
